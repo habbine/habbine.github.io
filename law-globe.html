@@ -111,6 +111,10 @@ input[type=date]{color-scheme:dark}
 .onescreen .right{overflow:auto;display:grid;gap:10px;align-content:start;padding-right:4px;scrollbar-width:thin}
 .onescreen .right .panel{padding:10px 12px}
 header{padding:14px 0 0}
+#rs-wide{justify-self:end;min-height:40px}#rs-what{margin:0}
+@media(max-width:939px){#rs-wide{display:none}}
+#p-research.wide{position:fixed;left:12px;right:12px;top:12px;bottom:84px;z-index:60;overflow:auto;box-shadow:0 0 0 100vmax rgba(4,6,20,.78);max-height:none}
+#scope-note{margin:0;font-size:13px}
 .def{border:1px solid var(--line);border-radius:10px;padding:0 12px;min-width:0}
 .def>summary{cursor:pointer;min-height:44px;padding:6px 0;display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;font-weight:500;list-style:none;overflow-wrap:anywhere}
 .def>summary::-webkit-details-marker{display:none}.def>summary::after{content:"▸";margin-left:auto;color:var(--mute)}.def[open]>summary::after{content:"▾"}
@@ -275,6 +279,8 @@ ol,ul.plain{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px;max-w
   </div>
   <div class="panel" id="p-research">
     <h2 id="rs-title" data-dyn>Legal findings: sea, air and space</h2>
+    <p class="note" id="rs-what" data-dyn></p>
+    <button type="button" class="mini" id="rs-wide" data-dyn></button>
     <div class="seg modes" id="rs-mode" role="group" aria-label="What to do with the search">
       <button type="button" data-m="texts" aria-pressed="true">Texts</button>
       <button type="button" data-m="answer" aria-pressed="false">Answer</button>
@@ -296,6 +302,7 @@ ol,ul.plain{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px;max-w
     <div id="rs-hist" data-dyn style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"></div>
     <div id="rs-out" data-dyn style="display:grid;gap:12px"></div>
   </div>
+  <p class="note" id="scope-note" data-h="scope">The marks on the globe count legal instruments in every field (labour, investment and human rights treaties, EU acts, French codes). The parties to the sea, air and space treaties, country by country, are not loaded yet.</p>
   <div class="panel" id="p-defs">
     <h2 id="defs-title" data-dyn>Definitions: sea, air, space, ranks of norms</h2>
     <div class="togs" id="defs-seg" data-dyn></div>
@@ -387,7 +394,7 @@ ol,ul.plain{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px;max-w
     </div>
     <form class="ask" id="askform">
       <button class="btn" id="mic" type="button" hidden aria-pressed="false">Speak</button>
-      <input type="text" id="q" placeholder="Ask the assistant: a country, a ranking, a source…" autocomplete="off" aria-label="Question for the assistant">
+      <input type="text" id="q" placeholder="Ask about the globe: a country, a ranking, a source…" autocomplete="off" aria-label="Question for the assistant">
       <button class="btn" id="spk" type="button" data-dyn aria-pressed="false">Voice: off</button>
       <button class="btn pri" id="askbtn" type="submit">Ask</button>
     </form>
@@ -533,6 +540,9 @@ let LANG="en";
 const L = s => (LANG!=="en" && I18N[LANG][s]) || s;
 const I18N={
 fr:{
+"h:scope":"Les marques du globe comptent les textes de tous les domaines (traités du travail, d'investissement et des droits de l'homme, actes de l'Union, codes français). Les États parties aux traités de la mer, de l'air et de l'espace, pays par pays, ne sont pas encore chargés.",
+"Wide view":"Vue large","Close wide view":"Fermer la vue large",
+"This box searches the law of the sea, air law and space law. The bar at the bottom answers questions about the globe itself.":"Ce champ interroge le droit de la mer, le droit aérien et le droit spatial. La barre du bas répond aux questions sur le globe lui-même.",
 "Live search, answers and summaries run only inside Claude, not on this public page.":"La recherche en direct, les réponses et les synthèses ne fonctionnent que dans Claude, pas sur cette page publique.",
 "Legal findings: sea, air and space":"Recherche juridique : mer, air, espace",
 "This page covers the law of the sea, air law and space law only.":"Cette page ne couvre que le droit de la mer, le droit aérien et le droit spatial.",
@@ -761,7 +771,7 @@ fr:{
 "List of instruments, with status and source links":"Liste des instruments, avec statut et liens vers la source","Status checked at the source on 16 Nov 2026.":"Statut vérifié à la source le 16 novembre 2026.",
 "Tap a country on the globe, or pick one in Settings, to see its breakdown and the list of its instruments.":"Touchez un pays sur le globe, ou choisissez-en un dans les réglages, pour voir le détail et la liste de ses instruments.",
 "Type a keyword, or pick a jurisdiction to list everything loaded for it.":"Saisissez un mot-clé, ou choisissez une juridiction pour lister tout ce qui est chargé pour elle.",
-"Ask the assistant: a country, a ranking, a source…":"Interrogez l'assistant : un pays, un classement, une source…","maritime, travail, torture, tax…":"maritime, travail, torture, fiscal…",
+"Ask about the globe: a country, a ranking, a source…":"Question sur le globe : un pays, un classement, une source…","maritime, travail, torture, tax…":"maritime, travail, torture, fiscal…",
 "Ask me about a country, a ranking, a source or a setting. I answer from the figures on this page, move the globe, and point at what to look at.":"Posez-moi une question sur un pays, un classement, une source ou un réglage. Je réponds à partir des chiffres de cette page, je déplace le globe et je vous montre où regarder.",
 "What has the United States only signed?":"Qu'est-ce que les États-Unis ont seulement signé ?","Loi, décret, arrêté in France":"Loi, décret, arrêté en France","Hide repealed acts":"Masquer les actes abrogés",
 "Compare France and South Korea":"Comparer la France et la Corée du Sud","US federal versus state regulation":"États-Unis : réglementation fédérale et des États","How do you count?":"Comment comptez-vous ?",
@@ -778,6 +788,9 @@ fr:{
 "h:lib":"Recherche dans les instruments chargés sur cette page : codes français, traités détaillés et chapitres de l'UE. Ce n'est pas une base en direct : les textes en attente de vote et leur calendrier ne sont pas chargés, et les actes de l'UE ou les textes français non codifiés se consultent par les liens vers les sources."
 },
 ko:{
+"h:scope":"지구본의 표시는 모든 분야의 법령(노동·투자·인권 조약, EU 법령, 프랑스 법전)을 셉니다. 해양·항공·우주 조약의 국가별 당사국 자료는 아직 싣지 않았습니다.",
+"Wide view":"넓게 보기","Close wide view":"넓게 보기 닫기",
+"This box searches the law of the sea, air law and space law. The bar at the bottom answers questions about the globe itself.":"이 입력란은 해양법, 항공법, 우주법을 검색합니다. 아래쪽 막대는 지구본 자체에 대한 질문에 답합니다.",
 "Live search, answers and summaries run only inside Claude, not on this public page.":"실시간 검색, 답변, 요약은 Claude 안에서만 작동하며 이 공개 페이지에서는 작동하지 않습니다.",
 "Legal findings: sea, air and space":"법률 검색: 해양, 항공, 우주",
 "This page covers the law of the sea, air law and space law only.":"이 페이지는 해양법, 항공법, 우주법만 다룹니다.",
@@ -956,7 +969,7 @@ ko:{
 "List of instruments, with status and source links":"문서 목록 (상태 및 출처 링크 포함)","Status checked at the source on 16 Nov 2026.":"2026년 11월 16일 출처에서 상태 확인.",
 "Tap a country on the globe, or pick one in Settings, to see its breakdown and the list of its instruments.":"지구본에서 국가를 누르거나 설정에서 선택하면 세부 내역과 문서 목록을 볼 수 있습니다.",
 "Type a keyword, or pick a jurisdiction to list everything loaded for it.":"키워드를 입력하거나, 관할을 선택해 불러온 모든 문서를 확인하세요.",
-"Ask the assistant: a country, a ranking, a source…":"어시스턴트에게 질문: 국가, 순위, 출처…","maritime, travail, torture, tax…":"maritime, travail, torture, tax…",
+"Ask about the globe: a country, a ranking, a source…":"지구본에 대해 질문: 국가, 순위, 출처…","maritime, travail, torture, tax…":"maritime, travail, torture, tax…",
 "Ask me about a country, a ranking, a source or a setting. I answer from the figures on this page, move the globe, and point at what to look at.":"국가, 순위, 출처, 설정에 대해 물어보세요. 이 페이지의 수치로만 답하고, 지구본을 움직여 봐야 할 곳을 가리켜 드립니다.",
 "The globe":"지구본","Status switch":"상태 필터","Hierarchy shells":"위계 층","Key figures":"주요 수치","List of instruments":"문서 목록","EU acts by chapter":"장별 EU 법령",
 "Federal and state":"연방과 주","Comparison":"비교","Counting rules":"집계 규칙","Sources":"출처",
@@ -2483,7 +2496,8 @@ function rsWire(out){
   const ex=$("rs-exp"); if(ex){ ex.ontoggle=()=>{ EXP.open=ex.open }; $("ex-what").onchange=e=>{ EXP.user=e.target.value; EXP.open=true; rsRender() };
     ["firm","author"].forEach(k=>{ const i=$("br-"+k); if(i) i.onchange=()=>{ BRAND[k]=i.value.slice(0,80); try{ localStorage.setItem("ldg-brand",JSON.stringify(BRAND)) }catch(e){} } });
     const dl=$("ex-dl"); if(dl) dl.onclick=()=>rsExport(dl); const cp=$("ex-copy"); if(cp) cp.onclick=()=>copyText(expText(),cp) } }
-function rsRender(){ const out=$("rs-out"); if(!out) return; try{ rsFsum(); rsModeUi() }catch(e){} const ti=$("rs-title"); if(ti) ti.textContent=L("Legal findings: sea, air and space");
+function rsRender(){ const out=$("rs-out"); if(!out) return; try{ rsFsum(); rsModeUi() }catch(e){} const ti=$("rs-title"); if(ti) ti.textContent=L("Legal findings: sea, air and space"); const wh=$("rs-what"); if(wh) wh.textContent=L("This box searches the law of the sea, air law and space law. The bar at the bottom answers questions about the globe itself.");
+  const wb=$("rs-wide"), pr=$("p-research"); if(wb&&pr){ wb.textContent=L(pr.classList.contains("wide")? "Close wide view" : "Wide view"); wb.setAttribute("aria-pressed",String(pr.classList.contains("wide"))); wb.onclick=()=>{ pr.classList.toggle("wide"); rsRender(); try{ document.querySelectorAll("#rs-out .tl-strip").forEach(s=>{ delete s.dataset.set }); tlScroll() }catch(e){} } }
   if(RS.q&&!rsScope(RS.q)){ out.innerHTML=rsScopeHtml(); return }
   out.innerHTML = RS.mode==="timeline"? rsTlHtml() : RS.mode==="answer"? rsAnsHtml() : rsTextsHtml();
   rsWire(out); rsHist(); tlScroll() }
@@ -2904,7 +2918,8 @@ function fitGlobe(){ placeTabs(); const g=$("tab-globe"), st=g.querySelector(".s
   if(!fitGlobe.kept){ if(set&&!set.classList.contains("folded")&&spill()){ foldPanel(set,true); if(tiles){ foldPanel(tiles,false); if(spill()) foldPanel(tiles,true) } } }
   fitGlobe.kept=true; trim(); resize() }
 (function(){ const narrow=!(window.matchMedia&&matchMedia("(min-width:940px)").matches), rt=document.querySelector("#tab-globe .right");
-  if(rt) rt.prepend($("craftbtns"),$("p-craft"),$("p-research"),$("settings"),$("p-defs"));
+  if(rt){ if(narrow) rt.prepend($("p-research"),$("scope-note"),$("craftbtns"),$("p-craft"),$("settings"),$("p-defs")); else rt.prepend($("scope-note"),$("craftbtns"),$("p-craft"),$("p-research"),$("settings"),$("p-defs")) }
+  document.addEventListener("keydown",e=>{ const p=$("p-research"); if(e.key==="Escape"&&p&&p.classList.contains("wide")){ p.classList.remove("wide"); rsRender() } });
   FOLDS.forEach(id=>{ const p=$(id), h=p&&p.querySelector(":scope>h2"); if(!h) return; h.classList.add("foldh"); h.setAttribute("role","button"); h.tabIndex=0;
     const t=()=>{ foldPanel(p,!p.classList.contains("folded")); if(p.id==="settings") fitGlobe.kept=true }; h.addEventListener("click",t); h.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); t() } });
     foldPanel(p, narrow&&(id==="p-shells"||id==="p-compare"||id==="p-defs")) });
