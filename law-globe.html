@@ -115,6 +115,13 @@ header{padding:14px 0 0}
 @media(max-width:939px){#rs-wide{display:none}}
 #p-research.wide{position:fixed;left:12px;right:12px;top:12px;bottom:84px;z-index:60;overflow:auto;box-shadow:0 0 0 100vmax rgba(4,6,20,.78);max-height:none}
 #scope-note{margin:0;font-size:13px}
+.scopebox{display:grid;gap:8px;min-width:0}
+#scope-seg button{font-size:14px;line-height:1.25;padding:6px 8px;min-width:0;overflow-wrap:anywhere}
+#tab-globe.sc-sas .gen-only{display:none!important}
+#tp-out{min-width:0}#tp-out .ilist li{grid-template-columns:18px minmax(0,1fr)}#tp-out small,#tp-out b{overflow-wrap:anywhere}
+.tp-st{display:inline-block;font-size:12px;line-height:1.5;border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-left:6px;color:var(--mute);white-space:nowrap}
+#tp-out li.s0 .tp-st{color:#9af0b8;border-color:rgba(110,220,150,.45)}#tp-out li.s1 .tp-st{color:var(--warn);border-color:#5a4324}
+.tp-src{display:inline-block;padding:6px 0}
 .def{border:1px solid var(--line);border-radius:10px;padding:0 12px;min-width:0}
 .def>summary{cursor:pointer;min-height:44px;padding:6px 0;display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;font-weight:500;list-style:none;overflow-wrap:anywhere}
 .def>summary::-webkit-details-marker{display:none}.def>summary::after{content:"▸";margin-left:auto;color:var(--mute)}.def[open]>summary::after{content:"▾"}
@@ -235,7 +242,7 @@ ol,ul.plain{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px;max-w
     <p class="note tagline" data-h="tagline">Legal instruments by rank, and the law of the sea, the air and outer space.</p>
     <p class="hdr-tz"><span id="tzclock" data-dyn></span><button type="button" class="lnk" id="tz-open">Change</button></p>
   </div>
-  <p data-h="intro">Legal instruments counted per jurisdiction, stacked by rank in the hierarchy of norms. One mark is one instrument, or a fixed bundle. Altitude and colour show the rank; the shape of the mark shows whether the State is bound, has only signed, or the text is no longer in force.</p>
+  <p data-h="intro" data-hx="-sas">The parties to ten sea, air and space treaties, State by State. One mark is one treaty for one State: its colour shows the field (sea, air or space) and its shape shows whether the State is a party or has only signed. The marks sit on the shell of international treaties in the hierarchy of norms.</p>
 </header>
 <div id="tz-dlg" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="tz-dlg-h">
   <div class="modal-box">
@@ -245,7 +252,7 @@ ol,ul.plain{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px;max-w
     <p class="note" id="tz-note" data-dyn></p>
   </div>
 </div>
-<div class="grid" id="tab-globe">
+<div class="grid sc-sas" id="tab-globe">
 <div class="left">
   <div class="stage" id="stage">
     <canvas id="globe" tabindex="0" aria-label="Globe. Drag or use the arrow keys to rotate it. Marks show legal instruments for each jurisdiction; rings show the ranks of the hierarchy of norms." role="img"></canvas>
@@ -302,7 +309,13 @@ ol,ul.plain{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px;max-w
     <div id="rs-hist" data-dyn style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"></div>
     <div id="rs-out" data-dyn style="display:grid;gap:12px"></div>
   </div>
-  <p class="note" id="scope-note" data-h="scope">The marks on the globe count legal instruments in every field (labour, investment and human rights treaties, EU acts, French codes). The parties to the sea, air and space treaties, country by country, are not loaded yet.</p>
+  <div class="scopebox" id="scope-box">
+    <div class="seg" id="scope-seg" role="group" aria-label="Data shown on the globe">
+      <button type="button" id="sc-sas" data-sc="sas" aria-pressed="true">Sea, air and space treaties</button>
+      <button type="button" id="sc-gen" data-sc="general" aria-pressed="false">All fields (general dataset)</button>
+    </div>
+    <p class="note" id="scope-note" data-h="scope">The globe shows the parties to ten sea, air and space treaties: one solid mark for each treaty a State is party to, one hollow mark for each treaty it has only signed. Details are in the panel <b>Treaty parties: sea, air, space</b>. Sources: UN Treaty Collection, ICAO and UNOOSA, each at its own date.</p>
+  </div>
   <div class="panel" id="p-defs">
     <h2 id="defs-title" data-dyn>Definitions: sea, air, space, ranks of norms</h2>
     <div class="togs" id="defs-seg" data-dyn></div>
@@ -339,19 +352,24 @@ ol,ul.plain{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px;max-w
     <div class="tiles" id="tiles" data-dyn></div>
   </div>
 
+  <div class="panel" id="p-parties">
+    <h2 id="tp-title">Treaty parties: sea, air, space</h2>
+    <div id="tp-out" data-dyn style="display:grid;gap:12px"></div>
+  </div>
+
   <div class="panel" id="p-shells">
     <h2>Hierarchy of norms</h2>
     <div class="shells" id="shells" data-dyn></div>
     <p class="note" data-h="order">Shell order follows the <b>French internal order</b>. A treaty or agreement duly ratified or approved has an authority superior to that of <i>lois</i> (Constitution, art. 55), and France takes part in the European Union under art. 88-1. Matters outside the domain of <i>loi</i> are regulatory (arts. 34 and 37). These articles do not themselves state the place of the Constitution above treaties, which was not re-checked. Other systems place treaties differently, so read the order as a model. Higher rank sits on a higher orbit and burns hotter. In a federation the federal layer sits just above the state layer in the same shell. Non-binding instruments and administrative doctrine have no rank, so they float outside the hierarchy. Collective agreements are drawn lowest: they may improve on the law but cannot depart from public-order provisions (Code du travail, art. L. 2251-1).</p>
   </div>
 
-  <div class="panel" id="profile-panel">
+  <div class="panel gen-only" id="profile-panel">
     <h2 id="profile-title">Profile</h2>
     <div class="bars" id="bars" data-dyn></div>
     <div id="detail" data-dyn style="display:grid;gap:12px"></div>
   </div>
 
-  <div class="panel" id="p-compare">
+  <div class="panel gen-only" id="p-compare">
     <h2>Compare two jurisdictions</h2>
     <div class="controls">
       <label for="cmpa">First<select id="cmpa" data-dyn></select></label>
@@ -428,7 +446,10 @@ const FAMS = [
   {id:"tra", name:"Transport and energy", hue:18},
   {id:"jus", name:"Justice, security and institutions", hue:300},
   {id:"sci", name:"Regions, science, technology and culture", hue:230},
-  {id:"non", name:"Not broken down by matière", hue:0}
+  {id:"non", name:"Not broken down by matière", hue:0},
+  {id:"sea", name:"Law of the sea", hue:200},   /* 11-13: fields of the sea, air and space scope (never listed in the general mode) */
+  {id:"air", name:"Air law", hue:46},
+  {id:"spc", name:"Space law", hue:285}
 ];
 const F_NON=10, NFAM=10;
 const CH_FAM = {"01":8,"02":1,"03":3,"04":3,"05":0,"06":5,"07":7,"08":5,"09":6,"10":6,"11":1,"12":7,"13":5,"14":9,"15":4,"16":9,"17":5,"18":8,"19":8,"20":8};
@@ -460,6 +481,9 @@ const URLS = {
   frSearch: q=>"https://www.legifrance.gouv.fr/search/all?tab_selection=all&searchField=ALL&query="+encodeURIComponent(q), euSearch: q=>"https://eur-lex.europa.eu/search.html?scope=EURLEX&type=quick&lang=en&text="+encodeURIComponent(q), ecfr:"https://www.ecfr.gov/", states:"https://www.mercatus.org/regsnapshots24"
 };
 const SOURCES = [
+  {shell:"International treaties", name:"Parties to ten sea, air and space treaties: UN Treaty Collection, ICAO current lists of parties, UNOOSA status table", url:"https://treaties.un.org/Pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XXI-6&chapter=21&Temp=mtdsg3&clang=_en", date:"read on 20 Dec 2026; as stated by each source: UN Treaty Collection 19-12-2026 10:15:36 EDT (UNCLOS) and 20-12-2026 12:15:30 EDT (BBNJ Agreement, Registration Convention, Moon Agreement); ICAO lists: no “as at” date (PDF files dated 2025-06-19, 2025-04-03 and 2026-07-07); UNOOSA table: 1 January 2026",
+   counts:"Parties (ratification, accession, succession, acceptance, approval or formal confirmation) and signature-only States, treaty by treaty. Parties / signed only: UNCLOS 173 (172 with an ISO country code + European Union) / 11; BBNJ Agreement 137 (136 with an ISO country code + European Union) / 25; Chicago Convention 193 / signatures not listed; Tokyo Convention 188 / 1; Montreal Convention (1999) 145 (144 with an ISO country code + European Union) / 3; Outer Space Treaty 118 / 22; Rescue Agreement 100 / 23; Liability Convention 100 / 18; Registration Convention 78 / 3; Moon Agreement 17 / 4. On the globe one mark is one treaty for one State. UNCLOS, BBNJ, Registration and Moon come from the UN Treaty Collection; Chicago, Tokyo and Montreal 1999 from ICAO; Outer Space Treaty, Rescue and Liability from the UNOOSA table. Each treaty's own source link is in the panel “Treaty parties: sea, air, space”.",
+   caveat:"The three ICAO PDF lists state no “as at” date. Two totals disagree inside the UNOOSA document: Outer Space Treaty, 22 signature-only States listed against 23 in its total row; Registration Convention, 78 parties listed against 77 in its total row (the UN Treaty Collection states 78). The page keeps the entries actually listed. The UNOOSA figures stop at 1 January 2026. The Chicago list has no signature column. Parties without an ISO country code (European Union) are counted and not drawn; organizations that declared acceptance of a space treaty are not counted. Saudi Arabia's withdrawal from the Moon Agreement (effective 5 January 2024) is shown as not a party. “Naoero” on the UN pages is coded as Nauru. Deposit dates, reservations, declarations and territorial application are not loaded."},
   {shell:"International treaties", name:"ILO NORMLEX, ratifications by country, and the fundamental and governance matrices", url:"https://normlex.ilo.org/dyn/nrmlx_en/f?p=1000:10015:::NO:10015:P10015_DISPLAY_BY,P10015_CONVENTION_TYPE_CODE:1,U", date:"retrieved 16 Nov 2026; one ratification added on 27 Nov 2026 from the ILO's own announcement (Netherlands, Convention No. 190, deposited 19 Nov 2026)",
    counts:"Ratifications per member State. The 11 fundamental and 4 governance instruments are itemised with dates.",
    caveat:"NORMLEX totals count ratifications, including conventions later denounced: the matrices show this for Malaysia and Singapore (C105), which are corrected here. Denunciations among technical conventions are not visible in the table and are not corrected. NORMLEX could not be re-read on 27 Nov 2026, so any other ratification registered after 16 Nov is missing."},
@@ -540,7 +564,63 @@ let LANG="en";
 const L = s => (LANG!=="en" && I18N[LANG][s]) || s;
 const I18N={
 fr:{
-"h:scope":"Les marques du globe comptent les textes de tous les domaines (traités du travail, d'investissement et des droits de l'homme, actes de l'Union, codes français). Les États parties aux traités de la mer, de l'air et de l'espace, pays par pays, ne sont pas encore chargés.",
+"h:scope":"Le globe montre les parties à dix traités de la mer, de l'air et de l'espace : une marque pleine pour chaque traité auquel un État est partie, une marque creuse pour chaque traité qu'il a seulement signé. Le détail figure dans le panneau <b>États parties aux traités : mer, air, espace</b>. Sources : Collection des traités des Nations Unies, OACI et UNOOSA, chacune à sa date.",
+"h:intro-sas":"Les parties à dix traités de la mer, de l'air et de l'espace, État par État. Une marque vaut un traité pour un État : sa couleur indique le domaine (mer, air ou espace) et sa forme indique si l'État est partie ou a seulement signé. Les marques sont placées sur la couche des traités internationaux de la hiérarchie des normes.",
+"h:scope-gen":"Les marques du globe comptent les textes de tous les domaines (traités du travail, d'investissement et des droits de l'homme, actes de l'Union, codes français). Les États parties aux traités de la mer, de l'air et de l'espace, pays par pays, figurent dans le panneau <b>États parties aux traités : mer, air, espace</b>.",
+"Treaty parties: sea, air, space":"États parties aux traités : mer, air, espace",
+"Sea, air and space treaties":"Traités de la mer, de l'air et de l'espace",
+"All fields (general dataset)":"Tous les domaines (jeu de données général)",
+"Law of the sea":"Droit de la mer",
+"All fields":"Tous les domaines",
+"Party":"Partie",
+"Signed only":"Signé seulement",
+"Not a party":"Non partie",
+"Not listed":"Non répertorié",
+"party":"partie",
+"signed only":"signé seulement",
+"Parties":"Parties",
+"{a} with an ISO country code + {b} other: {o}":"{a} avec un code pays ISO + {b} autre : {o}",
+"the source states":"la source indique",
+"signatures not listed by this source":"signatures non indiquées par cette source",
+"As at":"Situation au",
+"not stated in the document":"non indiquée dans le document",
+"PDF file dated":"fichier PDF daté du",
+"latest deposit listed":"dernier dépôt mentionné",
+"UN Treaty Collection":"Collection des traités des Nations Unies",
+"ICAO, current list of parties":"OACI, liste actuelle des parties",
+"UNOOSA, status of international agreements":"UNOOSA, état des accords internationaux",
+"UNCLOS":"CNUDM",
+"BBNJ Agreement":"Accord BBNJ",
+"Chicago Convention":"Convention de Chicago",
+"Tokyo Convention":"Convention de Tokyo",
+"Montreal Convention (1999)":"Convention de Montréal (1999)",
+"Outer Space Treaty":"Traité sur l'espace extra-atmosphérique",
+"Rescue Agreement":"Accord sur le sauvetage",
+"Liability Convention":"Convention sur la responsabilité",
+"Registration Convention":"Convention sur l'immatriculation",
+"Moon Agreement":"Accord sur la Lune",
+"{n} treaties":"{n} traités",
+"party to {p} of the {n} treaties; {s} signed only.":"partie à {p} des {n} traités ; {s} signé(s) seulement.",
+"{n} treaties, with the parties counted in each source. Select a jurisdiction on the globe or in Settings to see its status under each one.":"{n} traités, avec le nombre de parties relevé dans chaque source. Sélectionnez une juridiction sur le globe ou dans les Réglages pour voir sa situation au regard de chacun.",
+"“Not a party” means only that the source's list, at the date shown, does not include the State. Parties without an ISO country code ({o}) are counted in the totals and not drawn on the globe.":"« Non partie » signifie seulement que la liste de la source, à la date indiquée, ne mentionne pas cet État. Les parties sans code pays ISO ({o}) sont comptées dans les totaux et ne sont pas dessinées sur le globe.",
+"Two totals do not agree inside the UNOOSA document. Outer Space Treaty: its table lists {a} signature-only States, its total row prints {b}. Registration Convention: its table lists {c} parties, its total row prints {e}; the UN Treaty Collection states {f}. The page keeps the entries actually listed.":"Deux totaux ne concordent pas dans le document de l'UNOOSA. Traité sur l'espace extra-atmosphérique : le tableau recense {a} États seulement signataires, la ligne de total en indique {b}. Convention sur l'immatriculation : le tableau recense {c} parties, la ligne de total en indique {e} ; la Collection des traités des Nations Unies en indique {f}. La page retient les mentions effectivement relevées.",
+"{c} is in none of the lists read. For a territory, a treaty may apply through the State responsible for its international relations; territorial application is not loaded.":"{c} ne figure dans aucune des listes consultées. Pour un territoire, un traité peut s'appliquer par l'intermédiaire de l'État chargé de ses relations internationales ; l'application territoriale n'est pas chargée.",
+"sea, air and space treaties with their parties loaded":"traités de la mer, de l'air et de l'espace dont les parties sont chargées",
+"treaties by field: sea · air · space":"traités par domaine : mer · air · espace",
+"States and entities party to at least one of them":"États et entités parties à au moins l'un d'eux",
+"marks on the globe: party · signed only":"marques sur le globe : partie · signé seulement",
+"sea, air and space treaties: party":"traités de la mer, de l'air et de l'espace : partie",
+"signed only, not a party":"signés seulement, sans être partie",
+"party, by field: sea · air · space":"partie, par domaine : mer · air · espace",
+"in none of the lists of parties read":"dans aucune des listes de parties consultées",
+"1 mark = 1 treaty · UN Treaty Collection, ICAO, UNOOSA":"1 marque = 1 traité · Collection des traités des Nations Unies, OACI, UNOOSA",
+"No marks in this scope":"Aucune marque dans ce périmètre",
+"1 mark = 1 treaty":"1 marque = 1 traité",
+"Brighter country = party to more of the treaties":"Pays plus lumineux = partie à davantage de traités",
+"Parties to ten sea, air and space treaties: UN Treaty Collection, ICAO current lists of parties, UNOOSA status table":"Parties à dix traités de la mer, de l'air et de l'espace : Collection des traités des Nations Unies, listes actuelles des parties de l'OACI, tableau d'état de l'UNOOSA",
+"read on 20 Dec 2026; as stated by each source: UN Treaty Collection 19-12-2026 10:15:36 EDT (UNCLOS) and 20-12-2026 12:15:30 EDT (BBNJ Agreement, Registration Convention, Moon Agreement); ICAO lists: no “as at” date (PDF files dated 2025-06-19, 2025-04-03 and 2026-07-07); UNOOSA table: 1 January 2026":"consulté le 20 déc. 2026 ; selon chaque source : Collection des traités des Nations Unies 19-12-2026 10:15:36 EDT (CNUDM) et 20-12-2026 12:15:30 EDT (Accord BBNJ, Convention sur l'immatriculation, Accord sur la Lune) ; listes de l'OACI : aucune date de situation indiquée (fichiers PDF datés du 2025-06-19, du 2025-04-03 et du 2026-07-07) ; tableau de l'UNOOSA : 1er janvier 2026",
+"Parties (ratification, accession, succession, acceptance, approval or formal confirmation) and signature-only States, treaty by treaty. Parties / signed only: UNCLOS 173 (172 with an ISO country code + European Union) / 11; BBNJ Agreement 137 (136 with an ISO country code + European Union) / 25; Chicago Convention 193 / signatures not listed; Tokyo Convention 188 / 1; Montreal Convention (1999) 145 (144 with an ISO country code + European Union) / 3; Outer Space Treaty 118 / 22; Rescue Agreement 100 / 23; Liability Convention 100 / 18; Registration Convention 78 / 3; Moon Agreement 17 / 4. On the globe one mark is one treaty for one State. UNCLOS, BBNJ, Registration and Moon come from the UN Treaty Collection; Chicago, Tokyo and Montreal 1999 from ICAO; Outer Space Treaty, Rescue and Liability from the UNOOSA table. Each treaty's own source link is in the panel “Treaty parties: sea, air, space”.":"Parties (ratification, adhésion, succession, acceptation, approbation ou confirmation formelle) et États seulement signataires, traité par traité. Parties / signé seulement : CNUDM 173 (172 avec un code pays ISO + Union européenne) / 11 ; Accord BBNJ 137 (136 avec un code pays ISO + Union européenne) / 25 ; Convention de Chicago 193 / signatures non indiquées ; Convention de Tokyo 188 / 1 ; Convention de Montréal (1999) 145 (144 avec un code pays ISO + Union européenne) / 3 ; Traité sur l'espace extra-atmosphérique 118 / 22 ; Accord sur le sauvetage 100 / 23 ; Convention sur la responsabilité 100 / 18 ; Convention sur l'immatriculation 78 / 3 ; Accord sur la Lune 17 / 4. Sur le globe, une marque vaut un traité pour un État. CNUDM, BBNJ, immatriculation et Lune proviennent de la Collection des traités des Nations Unies ; Chicago, Tokyo et Montréal 1999 de l'OACI ; espace extra-atmosphérique, sauvetage et responsabilité du tableau de l'UNOOSA. Le lien vers la source de chaque traité figure dans le panneau « États parties aux traités : mer, air, espace ».",
+"The three ICAO PDF lists state no “as at” date. Two totals disagree inside the UNOOSA document: Outer Space Treaty, 22 signature-only States listed against 23 in its total row; Registration Convention, 78 parties listed against 77 in its total row (the UN Treaty Collection states 78). The page keeps the entries actually listed. The UNOOSA figures stop at 1 January 2026. The Chicago list has no signature column. Parties without an ISO country code (European Union) are counted and not drawn; organizations that declared acceptance of a space treaty are not counted. Saudi Arabia's withdrawal from the Moon Agreement (effective 5 January 2024) is shown as not a party. “Naoero” on the UN pages is coded as Nauru. Deposit dates, reservations, declarations and territorial application are not loaded.":"Les trois listes PDF de l'OACI n'indiquent aucune date de situation. Deux totaux ne concordent pas dans le document de l'UNOOSA : Traité sur l'espace extra-atmosphérique, 22 États seulement signataires recensés contre 23 dans la ligne de total ; Convention sur l'immatriculation, 78 parties recensées contre 77 dans la ligne de total (la Collection des traités des Nations Unies en indique 78). La page retient les mentions effectivement relevées. Les chiffres de l'UNOOSA s'arrêtent au 1er janvier 2026. La liste de Chicago n'a pas de colonne des signatures. Les parties sans code pays ISO (Union européenne) sont comptées et ne sont pas dessinées ; les organisations ayant déclaré accepter un traité spatial ne sont pas comptées. Le retrait de l'Arabie saoudite de l'Accord sur la Lune (effet au 5 janvier 2024) apparaît comme « non partie ». « Naoero », sur les pages des Nations Unies, est codé comme Nauru. Les dates de dépôt, les réserves, les déclarations et l'application territoriale ne sont pas chargées.",
 "Wide view":"Vue large","Close wide view":"Fermer la vue large",
 "This box searches the law of the sea, air law and space law. The bar at the bottom answers questions about the globe itself.":"Ce champ interroge le droit de la mer, le droit aérien et le droit spatial. La barre du bas répond aux questions sur le globe lui-même.",
 "Live search, answers and summaries run only inside Claude, not on this public page.":"La recherche en direct, les réponses et les synthèses ne fonctionnent que dans Claude, pas sur cette page publique.",
@@ -788,7 +868,63 @@ fr:{
 "h:lib":"Recherche dans les instruments chargés sur cette page : codes français, traités détaillés et chapitres de l'UE. Ce n'est pas une base en direct : les textes en attente de vote et leur calendrier ne sont pas chargés, et les actes de l'UE ou les textes français non codifiés se consultent par les liens vers les sources."
 },
 ko:{
-"h:scope":"지구본의 표시는 모든 분야의 법령(노동·투자·인권 조약, EU 법령, 프랑스 법전)을 셉니다. 해양·항공·우주 조약의 국가별 당사국 자료는 아직 싣지 않았습니다.",
+"h:scope":"지구본은 해양·항공·우주 조약 10건의 당사국 현황을 보여 줍니다. 국가가 당사국인 조약마다 채워진 표시 1개, 서명만 한 조약마다 빈 표시 1개입니다. 자세한 내용은 <b>조약 당사국: 해양·항공·우주</b> 패널에 있습니다. 출처: 유엔 조약집, ICAO, UNOOSA(출처마다 기준일이 다릅니다).",
+"h:intro-sas":"해양·항공·우주 조약 10건의 당사국 현황을 국가별로 보여 줍니다. 표시 1개는 한 국가의 조약 1건입니다. 색은 분야(해양·항공·우주)를, 모양은 당사국인지 서명만 했는지를 나타냅니다. 표시는 규범 위계에서 국제조약 층에 놓입니다.",
+"h:scope-gen":"지구본의 표시는 모든 분야의 법령(노동·투자·인권 조약, EU 법령, 프랑스 법전)을 셉니다. 해양·항공·우주 조약의 국가별 당사국 현황은 <b>조약 당사국: 해양·항공·우주</b> 패널에 있습니다.",
+"Treaty parties: sea, air, space":"조약 당사국: 해양·항공·우주",
+"Sea, air and space treaties":"해양·항공·우주 조약",
+"All fields (general dataset)":"모든 분야 (일반 데이터)",
+"Law of the sea":"해양법",
+"All fields":"모든 분야",
+"Party":"당사국",
+"Signed only":"서명만 함",
+"Not a party":"비당사국",
+"Not listed":"목록에 없음",
+"party":"당사국",
+"signed only":"서명만 함",
+"Parties":"당사국 수",
+"{a} with an ISO country code + {b} other: {o}":"ISO 국가코드 보유 {a} + 기타 {b}: {o}",
+"the source states":"출처 기재",
+"signatures not listed by this source":"이 출처에는 서명 정보가 없음",
+"As at":"기준일",
+"not stated in the document":"문서에 기재 없음",
+"PDF file dated":"PDF 파일 날짜",
+"latest deposit listed":"기재된 최근 기탁",
+"UN Treaty Collection":"유엔 조약집",
+"ICAO, current list of parties":"ICAO 당사국 현황 목록",
+"UNOOSA, status of international agreements":"UNOOSA 국제협정 현황표",
+"UNCLOS":"유엔해양법협약",
+"BBNJ Agreement":"BBNJ 협정",
+"Chicago Convention":"시카고 협약",
+"Tokyo Convention":"도쿄 협약",
+"Montreal Convention (1999)":"몬트리올 협약(1999)",
+"Outer Space Treaty":"우주조약",
+"Rescue Agreement":"구조협정",
+"Liability Convention":"책임협약",
+"Registration Convention":"등록협약",
+"Moon Agreement":"달협정",
+"{n} treaties":"조약 {n}건",
+"party to {p} of the {n} treaties; {s} signed only.":"조약 {n}건 중 {p}건의 당사국, 서명만 한 조약 {s}건.",
+"{n} treaties, with the parties counted in each source. Select a jurisdiction on the globe or in Settings to see its status under each one.":"조약 {n}건과 출처별로 확인한 당사국 수입니다. 지구본이나 설정에서 관할을 선택하면 조약별 지위를 볼 수 있습니다.",
+"“Not a party” means only that the source's list, at the date shown, does not include the State. Parties without an ISO country code ({o}) are counted in the totals and not drawn on the globe.":"‘비당사국’은 표시된 기준일의 출처 목록에 해당 국가가 없다는 뜻일 뿐입니다. ISO 국가코드가 없는 당사자({o})는 합계에는 포함되지만 지구본에는 표시되지 않습니다.",
+"Two totals do not agree inside the UNOOSA document. Outer Space Treaty: its table lists {a} signature-only States, its total row prints {b}. Registration Convention: its table lists {c} parties, its total row prints {e}; the UN Treaty Collection states {f}. The page keeps the entries actually listed.":"UNOOSA 문서 안에서 합계 두 건이 맞지 않습니다. 우주조약: 표에는 서명만 한 국가가 {a}개국인데 합계 행에는 {b}로 적혀 있습니다. 등록협약: 표에는 당사국이 {c}개국인데 합계 행에는 {e}로 적혀 있고, 유엔 조약집은 {f}로 적고 있습니다. 이 페이지는 실제로 기재된 항목을 따릅니다.",
+"{c} is in none of the lists read. For a territory, a treaty may apply through the State responsible for its international relations; territorial application is not loaded.":"{c}: 확인한 어느 목록에도 없습니다. 속령의 경우 대외관계를 책임지는 국가를 통해 조약이 적용될 수 있으나, 영역적 적용 범위는 싣지 않았습니다.",
+"sea, air and space treaties with their parties loaded":"당사국 자료를 실은 해양·항공·우주 조약",
+"treaties by field: sea · air · space":"분야별 조약 수: 해양 · 항공 · 우주",
+"States and entities party to at least one of them":"이 가운데 하나 이상의 당사국인 국가·실체",
+"marks on the globe: party · signed only":"지구본의 표시: 당사국 · 서명만 함",
+"sea, air and space treaties: party":"해양·항공·우주 조약: 당사국",
+"signed only, not a party":"서명만 하고 당사국이 아닌 조약",
+"party, by field: sea · air · space":"분야별 당사국 수: 해양 · 항공 · 우주",
+"in none of the lists of parties read":"확인한 당사국 목록 어디에도 없음",
+"1 mark = 1 treaty · UN Treaty Collection, ICAO, UNOOSA":"표시 1개 = 조약 1건 · 유엔 조약집, ICAO, UNOOSA",
+"No marks in this scope":"이 범위에는 표시 없음",
+"1 mark = 1 treaty":"표시 1개 = 조약 1건",
+"Brighter country = party to more of the treaties":"밝은 국가일수록 더 많은 조약의 당사국",
+"Parties to ten sea, air and space treaties: UN Treaty Collection, ICAO current lists of parties, UNOOSA status table":"해양·항공·우주 조약 10건의 당사국: 유엔 조약집, ICAO 당사국 현황 목록, UNOOSA 현황표",
+"read on 20 Dec 2026; as stated by each source: UN Treaty Collection 19-12-2026 10:15:36 EDT (UNCLOS) and 20-12-2026 12:15:30 EDT (BBNJ Agreement, Registration Convention, Moon Agreement); ICAO lists: no “as at” date (PDF files dated 2025-06-19, 2025-04-03 and 2026-07-07); UNOOSA table: 1 January 2026":"2026년 12월 20일 열람. 출처별 기준일: 유엔 조약집 19-12-2026 10:15:36 EDT(유엔해양법협약), 20-12-2026 12:15:30 EDT(BBNJ 협정, 등록협약, 달협정); ICAO 목록: 기준일 기재 없음(PDF 파일 날짜 2025-06-19, 2025-04-03, 2026-07-07); UNOOSA 현황표: 2026년 1월 1일",
+"Parties (ratification, accession, succession, acceptance, approval or formal confirmation) and signature-only States, treaty by treaty. Parties / signed only: UNCLOS 173 (172 with an ISO country code + European Union) / 11; BBNJ Agreement 137 (136 with an ISO country code + European Union) / 25; Chicago Convention 193 / signatures not listed; Tokyo Convention 188 / 1; Montreal Convention (1999) 145 (144 with an ISO country code + European Union) / 3; Outer Space Treaty 118 / 22; Rescue Agreement 100 / 23; Liability Convention 100 / 18; Registration Convention 78 / 3; Moon Agreement 17 / 4. On the globe one mark is one treaty for one State. UNCLOS, BBNJ, Registration and Moon come from the UN Treaty Collection; Chicago, Tokyo and Montreal 1999 from ICAO; Outer Space Treaty, Rescue and Liability from the UNOOSA table. Each treaty's own source link is in the panel “Treaty parties: sea, air, space”.":"조약별 당사국(비준, 가입, 승계, 수락, 승인 또는 공식확인)과 서명만 한 국가입니다. 당사국 / 서명만 함: 유엔해양법협약 173(ISO 국가코드 보유 172 + 유럽연합) / 11; BBNJ 협정 137(ISO 국가코드 보유 136 + 유럽연합) / 25; 시카고 협약 193 / 서명 정보 없음; 도쿄 협약 188 / 1; 몬트리올 협약(1999) 145(ISO 국가코드 보유 144 + 유럽연합) / 3; 우주조약 118 / 22; 구조협정 100 / 23; 책임협약 100 / 18; 등록협약 78 / 3; 달협정 17 / 4. 지구본의 표시 1개는 한 국가의 조약 1건입니다. 유엔해양법협약, BBNJ 협정, 등록협약, 달협정은 유엔 조약집에서, 시카고·도쿄·몬트리올(1999) 협약은 ICAO에서, 우주조약·구조협정·책임협약은 UNOOSA 현황표에서 가져왔습니다. 조약별 출처 링크는 ‘조약 당사국: 해양·항공·우주’ 패널에 있습니다.",
+"The three ICAO PDF lists state no “as at” date. Two totals disagree inside the UNOOSA document: Outer Space Treaty, 22 signature-only States listed against 23 in its total row; Registration Convention, 78 parties listed against 77 in its total row (the UN Treaty Collection states 78). The page keeps the entries actually listed. The UNOOSA figures stop at 1 January 2026. The Chicago list has no signature column. Parties without an ISO country code (European Union) are counted and not drawn; organizations that declared acceptance of a space treaty are not counted. Saudi Arabia's withdrawal from the Moon Agreement (effective 5 January 2024) is shown as not a party. “Naoero” on the UN pages is coded as Nauru. Deposit dates, reservations, declarations and territorial application are not loaded.":"ICAO의 PDF 목록 3건에는 기준일이 적혀 있지 않습니다. UNOOSA 문서 안에서 합계 두 건이 맞지 않습니다. 우주조약은 서명만 한 국가가 표에 22개국, 합계 행에 23로 적혀 있고, 등록협약은 당사국이 표에 78개국, 합계 행에 77로 적혀 있습니다(유엔 조약집은 78). 이 페이지는 실제로 기재된 항목을 따릅니다. UNOOSA 수치는 2026년 1월 1일 기준입니다. 시카고 협약 목록에는 서명란이 없습니다. ISO 국가코드가 없는 당사자(유럽연합)는 합계에 포함되지만 지구본에는 표시되지 않으며, 우주 조약의 수락을 선언한 국제기구는 세지 않았습니다. 사우디아라비아의 달협정 탈퇴(2024년 1월 5일 발효)는 ‘비당사국’으로 표시됩니다. 유엔 페이지의 ‘Naoero’는 나우루로 처리했습니다. 기탁일, 유보, 선언, 영역적 적용 범위는 싣지 않았습니다.",
 "Wide view":"넓게 보기","Close wide view":"넓게 보기 닫기",
 "This box searches the law of the sea, air law and space law. The bar at the bottom answers questions about the globe itself.":"이 입력란은 해양법, 항공법, 우주법을 검색합니다. 아래쪽 막대는 지구본 자체에 대한 질문에 답합니다.",
 "Live search, answers and summaries run only inside Claude, not on this public page.":"실시간 검색, 답변, 요약은 Claude 안에서만 작동하며 이 공개 페이지에서는 작동하지 않습니다.",
@@ -1024,6 +1160,28 @@ const sum = f => MEASURED.reduce((t,c)=>t+f(c),0);
 const WORLD = {ilo:sum(c=>c.iloT), bit:sum(c=>c.bit), tip:sum(c=>c.tip), hr:sum(c=>c.hrP), signed:sum(c=>c.signed), soft:sum(c=>c.soft)};
 WORLD.int = WORLD.ilo+WORLD.bit+WORLD.tip+WORLD.hr;
 
+/* ---------- sea, air and space treaty parties ----------
+   Built from parties.json (extracted 2026-12-20 from the UN Treaty Collection, the ICAO lists of parties and the UNOOSA status table).
+   p = parties, s = signature only (ISO 3166-1 alpha-3, the same codes as DATA.countries[].a3), o = parties without an ISO code,
+   u = source, d = the source's own "as at", st = total printed by the source, et = entries extracted (p + o). Nothing here is typed by hand. */
+const TP = {"generated":"2026-12-20","t":{"unclos":{"k":"UNCLOS","n":"United Nations Convention on the Law of the Sea (Montego Bay, 10 December 1982)","f":"sea","p":"AGO ALB ARG ARM ATG AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BWA CAN CHE CHL CHN CIV CMR COD COG COK COM CPV CRI CUB CYP CZE DEU DJI DMA DNK DOM DZA ECU EGY ESP EST FIN FJI FRA FSM GAB GBR GEO GHA GIN GMB GNB GNQ GRC GRD GTM GUY HND HRV HTI HUN IDN IND IRL IRQ ISL ITA JAM JOR JPN KEN KGZ KHM KIR KNA KOR KWT LAO LBN LBR LCA LKA LSO LTU LUX LVA MAR MCO MDA MDG MDV MEX MHL MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NER NGA NIC NIU NLD NOR NPL NRU NZL OMN PAK PAN PHL PLW PNG POL PRT PRY PSE QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SMR SOM SRB STP SUR SVK SVN SWE SWZ SYC TCD TGO THA TLS TON TTO TUN TUV TZA UGA UKR URY VCT VNM VUT WSM YEM ZAF ZMB ZWE","s":"AFG ARE BTN CAF COL ETH IRN LBY LIE PRK SLV","o":["European Union"],"u":"https://treaties.un.org/Pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XXI-6&chapter=21&Temp=mtdsg3&clang=_en","d":"19-12-2026 10:15:36 EDT","st":173,"et":173},"bbnj":{"k":"BBNJ Agreement","n":"Agreement under the United Nations Convention on the Law of the Sea on the Conservation and Sustainable Use of Marine Biological Diversity of Areas beyond National Jurisdiction (New York, 19 June 2023)","f":"sea","p":"AGO ALB ARM ATG AUS AUT BDI BEL BEN BFA BGD BHS BLZ BRA BRB BRN BWA CAF CAN CHL CHN CIV COG COK COM CPV CRI CUB CYP DEU DJI DMA DNK DOM ECU ESP EST FIN FJI FRA FSM GAB GBR GEO GHA GIN GMB GNB GNQ GRC GRD GUY HND HRV HUN IDN IND IRL ISL JAM JOR JPN KEN KGZ KHM KIR KNA KOR LAO LBN LBR LCA LKA LSO LTU LUX LVA MAR MCO MDA MDG MDV MEX MHL MLT MOZ MRT MUS MWI MYS NGA NIC NIU NLD NOR NPL NRU OMN PAK PAN PHL PLW PNG PRK PRT PSE QAT ROU SDN SEN SGP SLB SLE SOM SRB SVN SWE SYC TCD TGO THA TJK TLS TON TTO TUR TUV UGA URY UZB VCT VNM VUT WSM ZMB ZWE","s":"AND ARG BGR BOL CHE CMR COL CZE DZA EGY ITA MKD MNE NZL PER POL PRY STP SUR SVK TZA UKR USA YEM ZAF","o":["European Union"],"u":"https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXI-10&chapter=21&clang=_en","d":"20-12-2026 12:15:30 EDT","st":137,"et":137},"chicago":{"k":"Chicago Convention","n":"Convention on International Civil Aviation (Chicago, 7 December 1944)","f":"air","p":"AFG AGO ALB AND ARE ARG ARM ATG AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAF CAN CHE CHL CHN CIV CMR COD COG COK COL COM CPV CRI CUB CYP CZE DEU DJI DMA DNK DOM DZA ECU EGY ERI ESP EST ETH FIN FJI FRA FSM GAB GBR GEO GHA GIN GMB GNB GNQ GRC GRD GTM GUY HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KIR KNA KOR KWT LAO LBN LBR LBY LCA LKA LSO LTU LUX LVA MAR MCO MDA MDG MDV MEX MHL MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NER NGA NIC NLD NOR NPL NRU NZL OMN PAK PAN PER PHL PLW PNG POL PRK PRT PRY QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SMR SOM SRB SSD STP SUR SVK SVN SWE SWZ SYC SYR TCD TGO THA TJK TKM TLS TON TTO TUN TUR TUV TZA UGA UKR URY USA UZB VCT VEN VNM VUT WSM YEM ZAF ZMB ZWE","s":"","o":[],"u":"https://www.icao.int/sites/default/files/secretariat/legal/CurrentListofParties/Chicago_EN.pdf","d":"not stated in the document (PDF file dated 2025-06-19; latest deposit listed 2019-03-14)","st":193,"et":193,"nosig":1},"tokyo":{"k":"Tokyo Convention","n":"Convention on Offences and Certain Other Acts Committed on Board Aircraft (Tokyo, 14 September 1963)","f":"air","p":"AFG AGO ALB AND ARE ARG ARM ATG AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAF CAN CHE CHL CHN CIV CMR COD COG COK COL COM CPV CRI CUB CYP CZE DEU DJI DNK DOM DZA ECU EGY ESP EST ETH FIN FJI FRA GAB GBR GEO GHA GIN GMB GNB GNQ GRC GRD GTM GUY HND HRV HTI HUN IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KNA KOR KWT LAO LBN LBR LBY LCA LIE LKA LSO LTU LUX LVA MAR MCO MDA MDG MDV MEX MHL MKD MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NER NGA NIC NIU NLD NOR NPL NRU NZL OMN PAK PAN PER PHL PLW PNG POL PRK PRT PRY QAT ROU RUS RWA SAU SDN SEN SGP SLB SLE SLV SMR SOM SRB STP SUR SVK SVN SWE SWZ SYC SYR TCD TGO THA TJK TKM TON TTO TUN TUR TZA UGA UKR URY USA UZB VCT VEN VNM VUT WSM YEM ZAF ZMB ZWE","s":"VAT","o":[],"u":"https://www.icao.int/sites/default/files/secretariat/legal/CurrentListofParties/Tokyo_EN.pdf","d":"not stated in the document (PDF file dated 2025-04-03; latest deposit listed 2025-04-01)","st":188,"et":188},"montreal99":{"k":"Montreal Convention (1999)","n":"Convention for the Unification of Certain Rules for International Carriage by Air (Montreal, 28 May 1999)","f":"air","p":"AGO ALB ARE ARG ARM AUS AUT AZE BEL BEN BFA BGD BGR BHR BIH BLZ BOL BRA BRB BRN BWA CAN CHE CHL CHN CIV CMR COD COG COK COL CPV CRI CUB CYP CZE DEU DNK DOM ECU EGY ESP EST ETH FIN FJI FRA GAB GBR GEO GHA GMB GNQ GRC GRD GTM GUY HND HRV HUN IDN IND IRL ISL ISR ITA JAM JOR JPN KAZ KEN KHM KOR KWT LBN LCA LKA LTU LUX LVA MAR MCO MDA MDG MDV MEX MKD MLI MLT MNE MNG MOZ MUS MYS NAM NER NGA NIC NLD NOR NPL NZL OMN PAK PAN PER PHL POL PRT PRY QAT ROU RUS RWA SAU SDN SEN SGP SLE SLV SRB SVK SVN SWE SWZ SYC SYR TCD TGO THA TKM TON TUN TUR TZA UGA UKR URY USA VCT VNM VUT ZAF ZWE","s":"BHS CAF ZMB","o":["European Union"],"u":"https://www.icao.int/sites/default/files/secretariat/legal/CurrentListofParties/Mtl99_EN.pdf","d":"not stated in the document (PDF file dated 2026-07-07; latest deposit listed 2026-06-08)","st":145,"et":145},"ost":{"k":"Outer Space Treaty","n":"Treaty on Principles Governing the Activities of States in the Exploration and Use of Outer Space, including the Moon and Other Celestial Bodies (Outer Space Treaty, 1967)","f":"space","p":"AFG ARE ARG ARM ATG AUS AUT AZE BEL BEN BFA BGD BGR BHR BHS BIH BLR BRA BRB CAN CHE CHL CHN COL CUB CYP CZE DEU DNK DOM DZA ECU EGY ESP EST FIN FJI FRA GBR GNB GNQ GRC HRV HUN IDN IND IRL IRQ ISL ISR ITA JAM JPN KAZ KEN KOR KWT LAO LBN LBY LKA LTU LUX LVA MAR MDG MEX MLI MLT MMR MNG MUS MYS NER NGA NIC NLD NOR NPL NZL OMN PAK PAN PER PNG POL PRK PRT PRY QAT ROU RUS SAU SGP SLE SLV SMR SVK SVN SWE SYC SYR TGO THA TON TUN TUR UGA UKR URY USA UZB VCT VEN VNM YEM ZAF ZMB","s":"BDI BOL BWA CAF CMR COD ETH GHA GMB GUY HND HTI IRN JOR LSO MNE PHL RWA SOM SRB TTO VAT","o":[],"u":"https://www.unoosa.org/res/oosadoc/data/documents/2026/aac_105c_22026crp/aac_105c_22026crp_9rev_1_0_html/AC105_C2_2026_CRP09Rev01E.pdf","d":"1 January 2026","st":118,"et":118,"ss":23},"rescue":{"k":"Rescue Agreement","n":"Agreement on the Rescue of Astronauts, the Return of Astronauts and the Return of Objects Launched into Outer Space (Rescue Agreement, 1968)","f":"space","p":"ARE ARG ARM ATG AUS AUT BEL BGR BHS BIH BLR BRA BRB BWA CAN CHE CHL CHN CMR CUB CYP CZE DEU DNK ECU EGY ESP FIN FJI FRA GAB GBR GEO GMB GNB GRC GUY HRV HUN IDN IND IRL IRN IRQ ISL ISR ITA JPN KAZ KOR KWT LAO LBN LBY LTU MAR MDG MDV MEX MNE MNG MUS NER NGA NIC NLD NOR NPL NZL PAK PAN PER PNG POL PRK PRT QAT ROU RUS SAU SGP SLV SMR SRB SVK SVN SWE SWZ SYC SYR THA TON TUN TUR UKR URY USA VCT ZAF ZMB","s":"BOL COD COL CRI DOM GHA HTI JAM JOR LSO LUX MCO MLT MMR MYS PHL RWA SEN SLE SOM VEN VNM YEM","o":[],"u":"https://www.unoosa.org/res/oosadoc/data/documents/2026/aac_105c_22026crp/aac_105c_22026crp_9rev_1_0_html/AC105_C2_2026_CRP09Rev01E.pdf","d":"1 January 2026","st":100,"et":100,"ss":23},"liability":{"k":"Liability Convention","n":"Convention on International Liability for Damage Caused by Space Objects (Liability Convention, 1972)","f":"space","p":"ARE ARG ARM ATG AUS AUT BEL BEN BGR BHR BIH BLR BRA BWA CAN CHE CHL CHN COL CUB CYP CZE DEU DNK DOM DZA ECU ESP FIN FJI FRA GAB GBR GRC HRV HUN IDN IND IRL IRN IRQ ISR ITA JPN KAZ KEN KOR KWT LAO LBN LBY LIE LKA LTU LUX MAR MEX MLI MLT MNE MNG NER NGA NIC NLD NOR NZL OMN PAK PAN PER PNG POL PRK PRT PRY QAT ROU RUS SAU SEN SGP SLV SRB SVK SVN SWE SYC SYR TGO TTO TUN TUR UKR URY USA VCT VEN ZAF ZMB","s":"BDI CAF COD CRI EGY GHA GMB GTM HND HTI ISL JOR KHM NPL PHL RWA SLE TZA","o":[],"u":"https://www.unoosa.org/res/oosadoc/data/documents/2026/aac_105c_22026crp/aac_105c_22026crp_9rev_1_0_html/AC105_C2_2026_CRP09Rev01E.pdf","d":"1 January 2026","st":100,"et":100,"ss":18},"registration":{"k":"Registration Convention","n":"Convention on Registration of Objects Launched into Outer Space (Registration Convention, 1975)","f":"space","p":"ARE ARG ARM ATG AUS AUT BEL BGR BHR BLR BRA CAN CHE CHL CHN COL CRI CUB CYP CZE DEU DJI DNK DZA ECU ESP FIN FRA GBR GRC HUN IDN IND ITA JPN KAZ KOR KWT LBN LBY LIE LTU LUX MAR MEX MNE MNG MYS NER NGA NIC NLD NOR NZL OMN PAK PER PHL POL PRK PRT PRY QAT ROU RUS SAU SRB SVK SVN SWE SYC TUR UKR URY USA VCT VEN ZAF","s":"BDI IRN SGP","o":[],"u":"https://treaties.un.org/Pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XXIV-1&chapter=24&Temp=mtdsg3&clang=_en","d":"20-12-2026 12:15:30 EDT","st":78,"et":78,"x":{"st":77,"et":78,"d":"1 January 2026"}},"moon":{"k":"Moon Agreement","n":"Agreement Governing the Activities of States on the Moon and Other Celestial Bodies (Moon Agreement, 1979)","f":"space","p":"ARM AUS AUT BEL CHL KAZ KWT LBN MAR MEX NLD PAK PER PHL TUR URY VEN","s":"FRA GTM IND ROU","o":[],"u":"https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XXIV-2&chapter=24&clang=_en","d":"20-12-2026 12:15:30 EDT","st":17,"et":17,"x":{"st":17,"et":17,"d":"1 January 2026"}}}};
+const TP_IDS = Object.keys(TP.t), TP_FIELDS = ["sea","air","space"], TP_FAM = {sea:11,air:12,space:13};
+TP_IDS.forEach(id=>{ const t=TP.t[id]; t.id=id; t.p=t.p?t.p.split(" "):[]; t.s=t.s?t.s.split(" "):[]; t.P=new Set(t.p); t.S=new Set(t.s) });
+const TPW = {p:0, s:0, any:0, listed:0, unmapped:[]};
+CS.forEach(c=>{ const st={}; let np=0, ns=0;
+  TP_IDS.forEach(id=>{ const t=TP.t[id]; if(t.P.has(c.a3)){ st[id]=1; np++ } else if(t.S.has(c.a3)){ st[id]=2; ns++ } else st[id]=0 });
+  c.tp={st,np,ns,listed:np+ns>0}; TPW.p+=np; TPW.s+=ns; if(np) TPW.any++; if(np+ns) TPW.listed++ });
+(function(){ const known=new Set(CS.map(c=>c.a3)), miss=new Set(); TP_IDS.forEach(id=>TP.t[id].p.concat(TP.t[id].s).forEach(a=>{ if(!known.has(a)) miss.add(a) })); TPW.unmapped=[...miss].sort() })();
+/* Scope of the globe: "sas" = parties to the sea, air and space treaties (default); "general" = the general dataset, as before.
+   Kept for the tab's session only, so every new visit opens on the page's own scope. */
+let SCOPE = "sas";
+try{ if(sessionStorage.getItem("ldg-scope")==="general") SCOPE="general" }catch(e){}
+const stName = i => SCOPE==="sas"&&i===0? "Party" : SCOPE==="sas"&&i===1? "Signed only" : STATUS[i].name;
+function entriesSas(c){ const e=[];
+  TP_FIELDS.forEach(f=>{ let p=0, s=0; TP_IDS.forEach(id=>{ if(TP.t[id].f!==f) return; const v=c.tp.st[id]; if(v===1) p++; else if(v===2) s++ });
+    if(p) e.push({t:T_INT,st:0,f:TP_FAM[f],n:p}); if(s) e.push({t:T_INT,st:1,f:TP_FAM[f],n:s}) });
+  return e }
+
 const ALIAS = {};
 CS.forEach(c=>{ALIAS[norm(c.n)]=c; ALIAS[c.a3.toLowerCase()]=c});
 Object.entries({"korea":"KOR","south korea":"KOR","republic of korea":"KOR","north korea":"PRK","usa":"USA","us":"USA","united states of america":"USA","america":"USA","uk":"GBR","britain":"GBR","great britain":"GBR","england":"GBR","russia":"RUS","russian federation":"RUS","czechia":"CZE","czech republic":"CZE","turkiye":"TUR","turkey":"TUR","viet nam":"VNM","vietnam":"VNM","ivory coast":"CIV","cote d ivoire":"CIV","holland":"NLD","the netherlands":"NLD","uae":"ARE","emirates":"ARE","drc":"COD","dr congo":"COD","iran":"IRN","syria":"SYR","laos":"LAO","moldova":"MDA","tanzania":"TZA","bolivia":"BOL","venezuela":"VEN","allemagne":"DEU","espagne":"ESP","italie":"ITA","coree":"KOR","coree du sud":"KOR","etats unis":"USA","royaume uni":"GBR","japon":"JPN","chine":"CHN","bresil":"BRA","inde":"IND","suisse":"CHE","belgique":"BEL","pays bas":"NLD"})
@@ -1066,6 +1224,7 @@ function fullLists(c){
 
 /* ---------- marks ---------- */
 function entriesFor(c){
+  if(SCOPE==="sas") return entriesSas(c);
   const e=[];
   if(c.iloT) e.push({t:T_INT,st:0,f:0,n:c.iloT});
   if(c.bit) e.push({t:T_INT,st:0,f:1,n:c.bit}); if(c.tip) e.push({t:T_INT,st:0,f:1,n:c.tip});
@@ -1101,10 +1260,11 @@ function samplePoint(c,rnd,n){
 let ux,uy,uz,dci,groups=[],byCountry=[],NDOTS=0;
 const gkey=(t,lv,st,f)=>(((t*2+lv)*5+st)*16+f);
 function buildDots(){
+  groups.length=0;
   const tmp=[]; const usa=CS.find(c=>c.a3==="USA");
   CS.forEach(c=>{ prepGeo(c); const es=entriesFor(c); if(!es.length) return; const rnd=rng32(seed(c.a3)); const tot=es.reduce((t,e)=>t+e.n,0);
     es.forEach(e=>{ for(let k=0;k<e.n;k++){ const p=samplePoint(c,rnd,tot); tmp.push({g:gkey(e.t,0,e.st,e.f),c:c.i,x:p[0],y:p[1]}); } }); });
-  DATA.us.forEach(s=>{ prepGeo(s); if(!s.r||!usa) return; const rnd=rng32(seed("US-"+s.n)); const n=Math.max(1,Math.round(s.r/US_UNIT));
+  DATA.us.forEach(s=>{ prepGeo(s); if(SCOPE==="sas"||!s.r||!usa) return; const rnd=rng32(seed("US-"+s.n)); const n=Math.max(1,Math.round(s.r/US_UNIT));
     for(let k=0;k<n;k++){ const p=samplePoint(s,rnd,n); tmp.push({g:gkey(T_REG,1,0,F_NON),c:usa.i,x:p[0],y:p[1]}); } });
   tmp.sort((a,b)=>a.g-b.g);
   NDOTS=tmp.length; ux=new Float32Array(NDOTS);uy=new Float32Array(NDOTS);uz=new Float32Array(NDOTS);dci=new Uint16Array(NDOTS);
@@ -1162,7 +1322,7 @@ function draw(time){
     return any };
   ctx.lineWidth=DPR*.8;
   for(const c of CS){ if(!c.out) continue; const isSel=c.i===S.sel; if(!poly(c)) continue;
-    ctx.fillStyle = isSel? "rgba(127,212,255,.2)" : c.has? `rgba(96,132,255,${(.05+.24*c.pct/100).toFixed(3)})` : "rgba(60,70,120,.06)";
+    ctx.fillStyle = isSel? "rgba(127,212,255,.2)" : (SCOPE==="sas"? c.tp.listed : c.has)? `rgba(96,132,255,${(.05+.24*(SCOPE==="sas"? c.tp.np/TP_IDS.length : c.pct/100)).toFixed(3)})` : "rgba(60,70,120,.06)";
     ctx.fill("evenodd");
     ctx.strokeStyle = isSel? "rgba(190,235,255,.95)" : "rgba(140,160,240,.3)"; ctx.stroke(); }
   const usSel = S.sel>=0 && CS[S.sel].a3==="USA";
@@ -1184,7 +1344,7 @@ function draw(time){
   // marks
   const dim = S.sel>=0 ? .3 : 1; ctx.lineWidth=DPR*.9;
   for(const gp of groups){ if(!gShown(gp)) continue;
-    const T=TIERS[gp.t], r=gAlt(gp), s=T.sz*DPR*Math.sqrt(S.zoom);
+    const T=TIERS[gp.t], r=gAlt(gp), s=T.sz*DPR*Math.sqrt(S.zoom)*(SCOPE==="sas"?1.5:1);
     ctx.fillStyle=ctx.strokeStyle=dotCss(gp,dim*(gp.st===3?.5:1));
     for(let i=gp.s;i<gp.e;i++){ if(dci[i]===S.sel) continue;
       const x=ux[i],y=uy[i],z=uz[i]; const x1=x*cl-z*sl,z1=x*sl+z*cl,y2=y*cp-z1*sp,z2=y*sp+z1*cp; const px=x1*r,py=y2*r;
@@ -1194,7 +1354,7 @@ function draw(time){
   if(S.sel>=0){
     const c=CS[S.sel], pulse=REDUCED?1:1+.25*Math.sin(time/380);
     for(const gp of groups){ if(!gShown(gp)) continue;
-      const T=TIERS[gp.t], r=gAlt(gp), s=(T.sz+.5)*DPR*Math.sqrt(S.zoom)*pulse;
+      const T=TIERS[gp.t], r=gAlt(gp), s=(T.sz+.5)*DPR*Math.sqrt(S.zoom)*pulse*(SCOPE==="sas"?1.5:1);
       ctx.fillStyle=ctx.strokeStyle=dotCss(gp,gp.st===3?.7:1.25);
       for(const i of byCountry[S.sel]){ if(i<gp.s||i>=gp.e) continue;
         const x=ux[i],y=uy[i],z=uz[i]; const x1=x*cl-z*sl,z1=x*sl+z*cl,y2=y*cp-z1*sp,z2=y*sp+z1*cp; const px=x1*r,py=y2*r;
@@ -1204,7 +1364,7 @@ function draw(time){
     if(time<S.reticle){ const v=vec(c.ll); const x1=v[0]*cl-v[2]*sl,z1=v[0]*sl+v[2]*cl,y2=v[1]*cp-z1*sp,z2=v[1]*sp+z1*cp;
       if(z2>0){ const ph=(time%1200)/1200; ctx.strokeStyle="rgba(255,255,255,"+(1-ph).toFixed(2)+")"; ctx.lineWidth=DPR*2; ctx.beginPath(); ctx.arc(cx+x1*R,cy-y2*R,(14+46*ph)*DPR,0,6.2832); ctx.stroke();
         ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.lineWidth=DPR*1.5; ctx.beginPath(); ctx.arc(cx+x1*R,cy-y2*R,12*DPR,0,6.2832); ctx.stroke() } }
-    const arcs=[]; if(S.tiers[T_INT]){ if(c.ilo) arcs.push(HUBS.ilo); if(c.hr) arcs.push(HUBS.un) } if(c.eu&&S.tiers[T_EU]) arcs.push(HUBS.eu);
+    const arcs=[]; if(SCOPE!=="sas"){ if(S.tiers[T_INT]){ if(c.ilo) arcs.push(HUBS.ilo); if(c.hr) arcs.push(HUBS.un) } if(c.eu&&S.tiers[T_EU]) arcs.push(HUBS.eu) }
     for(const hb of arcs){ const A=vec(c.ll), B=vec(hb.ll); const om=Math.acos(Math.max(-1,Math.min(1,A[0]*B[0]+A[1]*B[1]+A[2]*B[2])));
       ctx.strokeStyle=tierCss(hb.t,1); ctx.lineWidth=DPR*1.2; ctx.setLineDash([5*DPR,4*DPR]); ctx.lineDashOffset=REDUCED?0:-time/60; ctx.beginPath(); let pen=false;
       for(let k=0;k<=32;k++){ const u=k/32; let v;
@@ -1247,7 +1407,7 @@ function pick(ex,ey){
   const y=y2*cp+z2*sp, z1=-y2*sp+z2*cp, x=x1*cl+z1*sl, z=-x1*sl+z1*cl;
   const lat=Math.asin(y)/D2R, lon=Math.atan2(x,z)/D2R;
   for(const c of CS){ if(!c.rings) continue; for(const r of c.rings){ if(lon<r.x0||lon>r.x1||lat<r.y0||lat>r.y1) continue; if(inRing(r,lon,lat)) return c } }
-  let best=null,bd=2.5; for(const c of CS){ if(c.rings||!c.has) continue; const d=Math.hypot((c.ll[0]-lon)*Math.cos(lat*D2R),c.ll[1]-lat); if(d<bd){bd=d;best=c} }
+  let best=null,bd=2.5; for(const c of CS){ if(c.rings||!(SCOPE==="sas"? c.tp.listed : c.has)) continue; const d=Math.hypot((c.ll[0]-lon)*Math.cos(lat*D2R),c.ll[1]-lat); if(d<bd){bd=d;best=c} }
   return best;
 }
 const ptr=new Map(); let moved=0, pinch0=0, zoom0=1, lastMove=0;
@@ -1286,24 +1446,25 @@ $("b-air").onclick=()=>openPlane();
 function renderLibChips(){}
 
 function select(i,fly){
-  try{ if(i>=0&&i!==S.sel&&$("tab-globe").classList.contains("onescreen")) setTimeout(()=>foldPanel($("profile-panel"),false),0) }catch(e){}
+  try{ if(i>=0&&i!==S.sel){ if($("tab-globe").classList.contains("onescreen")) setTimeout(()=>{ const sas=SCOPE==="sas", p=$(sas?"p-parties":"profile-panel"); foldPanel(p,false); if(sas){ try{ const rt=p.parentNode; rt.scrollTop+=p.getBoundingClientRect().top-rt.getBoundingClientRect().top-4 }catch(e){} } },0); else if(SCOPE==="sas") foldPanel($("p-parties"),false) } }catch(e){}
   if(i>=0) setMe("land",i); else if(S.me&&S.me.kind==="land") setMe(null);
   S.sel=i; $("country").value = i<0? "" : CS[i].a3;
   if(i>=0 && fly!==false){ const c=CS[i]; S.lon=c.ll[0]; S.lat=Math.max(-70,Math.min(70,c.ll[1])); setAuto(false); S.vlon=S.vlat=0;
     let ext=3; if(c.rings){ const big=c.rings.reduce((m,r)=>r.w>m.w?r:m,c.rings[0]); ext=Math.max(big.x1-big.x0,big.y1-big.y0,3) } S.zoom=Math.max(1,Math.min(3.2,35/ext));
     if(c.a3==="USA"){ S.lon=-97; S.lat=38; S.zoom=1.9 } }
   if(i>=0 && CS[i].has){ $("cmpa").value=CS[i].a3; renderCompare() }
-  renderTiles(); renderProfile(); dirty=true;
+  renderTiles(); renderProfile(); renderParties(); dirty=true;
 }
-function setFam(f){ S.fam=f; $("fam").value=String(f); renderLegend(); renderProfile(); dirty=true }
+function setFam(f){ if(SCOPE==="sas"&&f>=0&&f<=NFAM){ try{ setScope("general",true) }catch(e){} } S.fam=f; $("fam").value=String(f); renderLegend(); renderProfile(); dirty=true }
 function setMode(m){ S.mode=m; $("m-rank").setAttribute("aria-pressed",m==="rank"); $("m-fam").setAttribute("aria-pressed",m==="fam"); renderLegend(); dirty=true }
 
 /* ---------- panels ---------- */
 function renderControls(){
   const opts=MEASURED.map(c=>`<option value="${c.a3}">${esc(c.n)}</option>`).join("");
-  const cs=$("country"); cs.innerHTML=`<option value="">${esc(L("World (no selection)"))}</option>`+opts;
+  const cs=$("country"); cs.innerHTML=`<option value="">${esc(L("World (no selection)"))}</option>`+(SCOPE==="sas"? CS.filter(c=>c.tp.listed).map(c=>`<option value="${c.a3}">${esc(c.n)}</option>`).join("") : opts);
   cs.onchange=()=>{ const c=CS.find(x=>x.a3===cs.value); select(c?c.i:-1) };
-  const fs=$("fam"); fs.innerHTML=`<option value="-1">${esc(L("All matières"))}</option>`+FAMS.slice(0,NFAM).map((f,i)=>`<option value="${i}">${esc(L(f.name))}</option>`).join("");
+  const fs=$("fam"); fs.innerHTML= SCOPE==="sas"? `<option value="-1">${esc(L("All fields"))}</option>`+TP_FIELDS.map(f=>`<option value="${TP_FAM[f]}">${esc(L(FAMS[TP_FAM[f]].name))}</option>`).join("")
+    : `<option value="-1">${esc(L("All matières"))}</option>`+FAMS.slice(0,NFAM).map((f,i)=>`<option value="${i}">${esc(L(f.name))}</option>`).join("");
   fs.onchange=()=>setFam(+fs.value);
   $("m-rank").onclick=()=>setMode("rank"); $("m-fam").onclick=()=>setMode("fam");
   const ka=$("cmpa").value||"FRA", kb=$("cmpb").value||"USA", kc=cs.dataset.v||""; $("cmpa").innerHTML=opts; $("cmpb").innerHTML=opts; $("cmpa").value=ka; $("cmpb").value=kb; cs.value=S.sel>=0?CS[S.sel].a3:""; fs.value=String(S.fam);
@@ -1311,23 +1472,28 @@ function renderControls(){
 }
 function renderStatus(){
   const n=[0,0,0,0,0]; groups.forEach(g=>{n[g.st]+=g.e-g.s});
-  $("sttogs").innerHTML=STATUS.map((s,i)=>`<button class="tog" data-s="${i}" aria-pressed="${S.st[i]}"><b>${s.mk}</b>${esc(L(s.name))} <span class="num" style="color:var(--mute)">${fmt(n[i])}</span></button>`).join("")
-    +`<button class="tog" disabled aria-pressed="false" style="border-style:dashed;cursor:default"><b>…</b>${esc(L("Being voted: no source loaded"))}</button>`;
+  $("sttogs").innerHTML=STATUS.map((s,i)=>SCOPE==="sas"&&i>1? "" : `<button class="tog" data-s="${i}" aria-pressed="${S.st[i]}"><b>${s.mk}</b>${esc(L(stName(i)))} <span class="num" style="color:var(--mute)">${fmt(n[i])}</span></button>`).join("")
+    +(SCOPE==="sas"? "" : `<button class="tog" disabled aria-pressed="false" style="border-style:dashed;cursor:default"><b>…</b>${esc(L("Being voted: no source loaded"))}</button>`);
   $("sttogs").querySelectorAll("button[data-s]").forEach(b=>b.onclick=()=>{ const i=+b.dataset.s; S.st[i]=!S.st[i]; renderStatus(); renderProfile(); runLib(); dirty=true });
 }
 function renderLegend(){
   const el=$("legend");
+  if(SCOPE==="sas"){ el.innerHTML=(S.mode==="rank"? `<span><i style="background:${tierCss(T_INT,1/TIERS[T_INT].a)}"></i>${TIERS[T_INT].rank} · ${esc(L(TIERS[T_INT].name))}</span>`
+      : TP_FIELDS.map(f=>`<span><i style="background:hsl(${FAMS[TP_FAM[f]].hue},88%,70%)"></i>${esc(L(FAMS[TP_FAM[f]].name))}</span>`).join(""))
+    +`<span><b class="num">■</b>${esc(L("Party"))}</span><span><b class="num">□</b>${esc(L("Signed only"))}</span><span>${esc(L("1 mark = 1 treaty"))}</span><span>${esc(L("Brighter country = party to more of the treaties"))}</span>`; return }
   if(S.mode==="rank") el.innerHTML=TIERS.map((T,t)=>`<span><i style="background:${tierCss(t,1/T.a)}"></i>${T.rank==="—"?"":T.rank+" · "}${esc(L(T.name))}</span>`).join("")+`<span><i style="background:${tierCss(T_REG,2,1)}"></i>${esc(L("State level (US)"))}</span>`;
-  else el.innerHTML=FAMS.map((f,i)=>`<span><i style="background:${i===F_NON?"#beb4aa":`hsl(${f.hue},88%,70%)`}"></i>${esc(L(f.name))}</span>`).join("")+`<span>${esc(L("Lighter and more opaque = higher rank"))}</span>`;
+  else el.innerHTML=FAMS.slice(0,NFAM+1).map((f,i)=>`<span><i style="background:${i===F_NON?"#beb4aa":`hsl(${f.hue},88%,70%)`}"></i>${esc(L(f.name))}</span>`).join("")+`<span>${esc(L("Lighter and more opaque = higher rank"))}</span>`;
 }
 function tierCount(t){ return t===T_CC? FRCC.length+" itemised · ≈"+CC_BRANCHES+" branches" : t===T_SOFT? fmt(WORLD.soft)+" adherences · "+BOFIP.length+" BOFiP series" : t===T_INT? fmt(WORLD.int)+" in force · "+fmt(WORLD.signed)+" signed only" : t===T_EU? fmt(EU_TOTAL)+" in force · "+fmt(EU_NIF_TOTAL)+" no longer" : t===T_LAW? FRC.v.length+" in force · "+FRC.a.length+" repealed" : t===T_REG? "US ≈"+(US.fed/1e6).toFixed(1)+"M federal + "+(US.stateTotal/1e6).toFixed(1)+"M state" : "—" }
 function renderShells(){
-  $("shells").innerHTML=TIERS.map((T,t)=>`<button class="shell" data-t="${t}" aria-pressed="${T.counted?S.tiers[t]:false}" ${T.counted?"":"disabled"} style="color:${tierCss(t,1/T.a)}">
-    <i></i><span style="color:var(--ink)"><span class="nm">${T.rank==="—"?esc(L("No rank")):esc(L("Rank"))+" "+T.rank} · ${esc(L(T.name))}</span><span class="sub">${esc(L(T.sub))}</span></span><span class="ct">${tierCount(t)}</span></button>`).join("");
+  const sas=SCOPE==="sas", on=(T,t)=>sas? t===T_INT : T.counted;
+  $("shells").innerHTML=TIERS.map((T,t)=>`<button class="shell" data-t="${t}" aria-pressed="${on(T,t)?S.tiers[t]:false}" ${on(T,t)?"":"disabled"} style="color:${tierCss(t,1/T.a)}">
+    <i></i><span style="color:var(--ink)"><span class="nm">${T.rank==="—"?esc(L("No rank")):esc(L("Rank"))+" "+T.rank} · ${esc(L(T.name))}</span><span class="sub">${esc(sas? L(t===T_INT? "1 mark = 1 treaty · UN Treaty Collection, ICAO, UNOOSA" : "No marks in this scope") : L(T.sub))}</span></span><span class="ct">${sas? (t===T_INT? esc(fmt(TPW.p)+" "+L("party")+" · "+fmt(TPW.s)+" "+L("signed only")) : "—") : tierCount(t)}</span></button>`).join("");
   $("shells").querySelectorAll("button:not([disabled])").forEach(b=>b.onclick=()=>{ const t=+b.dataset.t; S.tiers[t]=!S.tiers[t]; renderShells(); dirty=true });
 }
 function tile(v,k,est){ return `<div class="tile${est?" est":""}"><span class="v">${v}</span><span class="k">${L(k)}</span></div>` }
 function renderTiles(){
+  if(SCOPE==="sas"){ renderTilesSas(); return }
   if(S.sel<0){
     $("ind-title").textContent=L("World");
     $("tiles").innerHTML = tile(fmt(WORLD.int),"treaty commitments in force (ILO ratifications, investment treaties, core human rights treaties)")
@@ -1422,7 +1588,74 @@ function renderClock(){
     + tile("—","repeals and bills being voted today: no source loaded");
 }
 function renderSources(){
-  $("src").innerHTML=SOURCES.map(x=>`<details class="srcrow"><summary><b>${esc(x.name)}</b><small>${esc(L(x.shell))} · ${esc(x.date)}</small></summary><div><p class="note"><b>${esc(L("What is counted"))}</b>: ${esc(x.counts)}</p><p class="note"><b>${esc(L("Limits"))}</b>: ${esc(x.caveat)}</p><p class="note"><a href="${x.url}">${esc(L("Open the source"))}</a></p></div></details>`).join("");
+  $("src").innerHTML=SOURCES.map(x=>`<details class="srcrow"><summary><b>${esc(L(x.name))}</b><small>${esc(L(x.shell))} · ${esc(L(x.date))}</small></summary><div><p class="note"><b>${esc(L("What is counted"))}</b>: ${esc(L(x.counts))}</p><p class="note"><b>${esc(L("Limits"))}</b>: ${esc(L(x.caveat))}</p><p class="note"><a href="${x.url}">${esc(L("Open the source"))}</a></p></div></details>`).join("");
+}
+
+/* ---------- sea, air and space scope: tiles, panel, switch ---------- */
+function renderTilesSas(){
+  const N=TP_IDS.length, nf=f=>TP_IDS.filter(id=>TP.t[id].f===f).length;
+  if(S.sel<0){
+    $("ind-title").textContent=L("World");
+    $("tiles").innerHTML = tile(String(N),"sea, air and space treaties with their parties loaded")
+      + tile(TP_FIELDS.map(nf).join(" · "),"treaties by field: sea · air · space")
+      + tile(fmt(TPW.any),"States and entities party to at least one of them")
+      + tile(fmt(TPW.p)+" · "+fmt(TPW.s),"marks on the globe: party · signed only");
+    return;
+  }
+  const c=CS[S.sel]; $("ind-title").textContent=c.n;
+  if(!c.tp.listed){ $("tiles").innerHTML=tile("—","in none of the lists of parties read"); return }
+  const pf=f=>TP_IDS.filter(id=>TP.t[id].f===f&&c.tp.st[id]===1).length;
+  $("tiles").innerHTML = tile(c.tp.np+" / "+N,"sea, air and space treaties: party")
+    + tile(String(c.tp.ns),"signed only, not a party")
+    + tile(TP_FIELDS.map(f=>pf(f)+"/"+nf(f)).join(" · "),"party, by field: sea · air · space").replace('class="tile"','class="tile" style="grid-column:1/-1"');
+}
+const tpHttps = u => /^https:\/\//i.test(String(u||""))? String(u) : "";
+function tpAsAt(d){ const m=/^not stated in the document \(PDF file dated (\d{4}-\d{2}-\d{2}); latest deposit listed (\d{4}-\d{2}-\d{2})\)$/.exec(String(d||""));
+  return m? L("not stated in the document")+" ("+L("PDF file dated")+" "+m[1]+"; "+L("latest deposit listed")+" "+m[2]+")" : String(d||"") }
+const tpSrcName = u => /^https:\/\/treaties\.un\.org\//.test(u)? "UN Treaty Collection" : /^https:\/\/www\.icao\.int\//.test(u)? "ICAO, current list of parties" : /^https:\/\/www\.unoosa\.org\//.test(u)? "UNOOSA, status of international agreements" : "Open the source";
+function tpRow(t,c){
+  const v=c? c.tp.st[t.id] : -1, u=tpHttps(t.u);
+  const cls= v===1? "s0" : v===2? "s1" : c? "s9" : "", mk= v===1? "■" : v===2? "□" : c? "·" : "•";
+  const stTxt= v===1? "Party" : v===2? "Signed only" : c&&c.tp.listed? "Not a party" : "Not listed";
+  const col= LANG==="fr"? " : " : ": ";
+  let m=esc(L("Parties"))+col;
+  if(t.o.length) m+=`<b class="num" data-k="total">${t.p.length+t.o.length}</b> (`+esc(L("{a} with an ISO country code + {b} other: {o}")).replace("{a}",()=>`<span class="num" data-k="parties">${t.p.length}</span>`).replace("{b}",()=>`<span class="num" data-k="other">${t.o.length}</span>`).replace("{o}",()=>esc(t.o.map(x=>L(x)).join(", ")))+`)`;
+  else m+=`<b class="num" data-k="parties">${t.p.length}</b>`;
+  if(t.st!==t.p.length+t.o.length) m+=` (${esc(L("the source states"))} ${esc(t.st)})`;
+  m+= t.nosig? ` · ${esc(L("signatures not listed by this source"))}` : ` · ${esc(L("Signed only"))}${col}<span class="num" data-k="signed">${t.s.length}</span>`;
+  m+=` · ${esc(L("As at"))}${col}<span data-k="asat">${esc(tpAsAt(t.d))}</span>`;
+  return `<li class="${cls}" data-tid="${esc(t.id)}"${c?` data-st="${v===1?"party":v===2?"signed":"none"}"`:""}><span class="mk">${mk}</span><span><b style="font-weight:500" class="tp-short">${esc(L(t.k))}</b>${c?`<span class="tp-st">${esc(L(stTxt))}</span>`:""}<small lang="en">${esc(t.n)}</small><small class="tp-meta">${m}</small>${u?`<small><a class="tp-src" href="${esc(u)}" rel="noopener noreferrer">${esc(L(tpSrcName(u)))} ↗</a></small>`:""}</span></li>`;
+}
+function renderParties(){
+  const out=$("tp-out"); if(!out) return;
+  const c=S.sel>=0? CS[S.sel] : null, N=TP_IDS.length, others=[...new Set(TP_IDS.flatMap(id=>TP.t[id].o))];
+  let h= c? `<p class="note" id="tp-sum" data-a3="${esc(c.a3)}" data-np="${c.tp.np}" data-ns="${c.tp.ns}"><b>${esc(c.n)}</b> · ${esc(L("party to {p} of the {n} treaties; {s} signed only.").replace("{p}",c.tp.np).replace("{n}",N).replace("{s}",c.tp.ns))}</p>`
+    : `<p class="note" id="tp-sum">${esc(L("{n} treaties, with the parties counted in each source. Select a jurisdiction on the globe or in Settings to see its status under each one.").replace("{n}",N))}</p>`;
+  if(c&&!c.tp.listed) h+=`<p class="note" id="tp-unlisted">${esc(L("{c} is in none of the lists read. For a territory, a treaty may apply through the State responsible for its international relations; territorial application is not loaded.").replace("{c}",()=>c.n))}</p>`;
+  h+=`<div class="ilist">`+TP_FIELDS.map(f=>{ const ids=TP_IDS.filter(id=>TP.t[id].f===f);
+    return `<div data-field="${f}"><h3>${esc(L(FAMS[TP_FAM[f]].name))} <span style="color:var(--mute);font-weight:400">· ${esc(L("{n} treaties").replace("{n}",ids.length))}</span></h3><ul>`+ids.map(id=>tpRow(TP.t[id],c)).join("")+`</ul></div>` }).join("")+`</div>`;
+  h+=`<p class="note">${esc(L("“Not a party” means only that the source's list, at the date shown, does not include the State. Parties without an ISO country code ({o}) are counted in the totals and not drawn on the globe.").replace("{o}",()=>others.map(x=>L(x)).join(", ")))}</p>`;
+  const o=TP.t.ost, r=TP.t.registration;
+  if(o&&r&&r.x&&typeof o.ss==="number") h+=`<p class="note" id="tp-anomalies">${esc(L("Two totals do not agree inside the UNOOSA document. Outer Space Treaty: its table lists {a} signature-only States, its total row prints {b}. Registration Convention: its table lists {c} parties, its total row prints {e}; the UN Treaty Collection states {f}. The page keeps the entries actually listed.").replace("{a}",o.s.length).replace("{b}",o.ss).replace("{c}",r.x.et).replace("{e}",r.x.st).replace("{f}",r.st))}</p>`;
+  out.innerHTML=h;
+}
+const SCOPE_NOTE = {sas:["scope","The globe shows the parties to ten sea, air and space treaties: one solid mark for each treaty a State is party to, one hollow mark for each treaty it has only signed. Details are in the panel <b>Treaty parties: sea, air, space</b>. Sources: UN Treaty Collection, ICAO and UNOOSA, each at its own date."], general:["scope-gen","The marks on the globe count legal instruments in every field (labour, investment and human rights treaties, EU acts, French codes). The parties to the sea, air and space treaties, country by country, are in the panel <b>Treaty parties: sea, air, space</b>."]};
+const SCOPE_INTRO = {sas:["-sas","The parties to ten sea, air and space treaties, State by State. One mark is one treaty for one State: its colour shows the field (sea, air or space) and its shape shows whether the State is a party or has only signed. The marks sit on the shell of international treaties in the hierarchy of norms."], general:["","Legal instruments counted per jurisdiction, stacked by rank in the hierarchy of norms. One mark is one instrument, or a fixed bundle. Altitude and colour show the rank; the shape of the mark shows whether the State is bound, has only signed, or the text is no longer in force."]};
+function scopeUi(){
+  const g=$("tab-globe"); if(g) g.classList.toggle("sc-sas",SCOPE==="sas");
+  document.querySelectorAll("#scope-seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.sc===SCOPE)));
+  const n=$("scope-note"); if(n){ const k=SCOPE_NOTE[SCOPE]; n.dataset.h=k[0]; n.__h=k[1]; n.innerHTML=(LANG!=="en"&&I18N[LANG]["h:"+k[0]])||k[1] }
+  const it=document.querySelector("[data-h=intro]"); if(it){ const k=SCOPE_INTRO[SCOPE]; it.dataset.hx=k[0]; it.__h=k[1]; it.innerHTML=(LANG!=="en"&&I18N[LANG]["h:intro"+k[0]])||k[1] }
+}
+/* keep=true changes the view without storing the choice (used when the assistant needs the general dataset on screen). */
+function setScope(sc,keep){
+  sc = sc==="general"? "general" : "sas";
+  if(sc===SCOPE){ scopeUi(); return }
+  SCOPE=sc; if(!keep){ try{ sessionStorage.setItem("ldg-scope",sc) }catch(e){} }
+  S.fam=-1; S.tiers=[true,false,true,true,true,true,true]; S.st=[true,true,true,true,true];
+  buildDots(); scopeUi(); renderControls(); setMode(sc==="sas"?"fam":"rank");
+  renderStatus(); renderShells(); renderTiles(); renderProfile(); renderParties(); dirty=true;
+  try{ runLib() }catch(e){} try{ fitGlobe() }catch(e){}
 }
 
 /* ---------- library: keyword search over the loaded instruments ---------- */
@@ -2307,7 +2540,7 @@ function addLog(q){ const log=$("log"); const qe=document.createElement("div"); 
 const POINTS={research:["p-research","Legal findings"],timeline:["p-research","Legal findings"],defs:["p-defs","Definitions"],air:["p-craft","Air law at the aircraft's position"],space:["p-craft","Space law"],sea:["p-craft","Maritime law at the ship's position"],cc:["fr-cc","Collective agreements"],bofip:["fr-bofip","BOFiP tax doctrine"],library:["p-defs","Definitions"],globe:["stage","The globe"],settings:["settings","Settings"],status:["sttogs","Status switch"],shells:["p-shells","Hierarchy shells"],tiles:["p-tiles","Key figures"],profile:["profile-panel","Profile"],instruments:["ilist","List of instruments"],eu:["eu-details","EU acts by chapter"],us:["us-states","Federal and state"],france:["fr-acts","Loi, décret, arrêté"],compare:["p-compare","Comparison"],method:["p-method","Counting rules"],sources:["p-sources","Sources"]};
 let pending=[], spotEl=null, tourTimers=[];
 function P(target,note){ if(!POINTS[target]) return; const e=pending.find(p=>p.target===target); if(e){ if(note) e.note=note } else pending.push({target,note:note||POINTS[target][1]}) }
-function pointTo(p){ const el=$(POINTS[p.target][0])||(p.target==="library"?$("p-research"):null); if(!el) return; const pane=el.closest(".tabpane,#tab-globe"); if(pane&&pane.id) setTab(pane.id.slice(4)); const lg=el.closest("#legal"); if(lg) lg.open=true; if(spotEl) spotEl.classList.remove("spot"); if(el.tagName==="DETAILS") el.open=true; const fp=el.closest(".panel.folded"); if(fp) foldPanel(fp,false);
+function pointTo(p){ const el=$(POINTS[p.target][0])||(p.target==="library"?$("p-research"):null); if(!el) return; try{ if(SCOPE==="sas"&&el.closest(".gen-only")) setScope("general",true) }catch(e){} const pane=el.closest(".tabpane,#tab-globe"); if(pane&&pane.id) setTab(pane.id.slice(4)); const lg=el.closest("#legal"); if(lg) lg.open=true; if(spotEl) spotEl.classList.remove("spot"); if(el.tagName==="DETAILS") el.open=true; const fp=el.closest(".panel.folded"); if(fp) foldPanel(fp,false);
   el.dataset.note="▸ "+L(p.note); el.classList.add("spot"); spotEl=el; if(p.target==="globe") S.reticle=performance.now()+5200;
   try{ el.scrollIntoView({block:"center",behavior:REDUCED?"auto":"smooth"}) }catch(e){ el.scrollIntoView() } }
 function runTour(pts){ tourTimers.forEach(clearTimeout); tourTimers=[]; pts.forEach((p,i)=>tourTimers.push(setTimeout(()=>pointTo(p),300+i*2800)));
@@ -2879,12 +3112,12 @@ function initCapabilities(){
 }
 
 /* ---------- language ---------- */
-function applyLang(){ renderLibChips(); renderMe(); try{ renderDefs() }catch(e){} try{ rsControls(); rsRender(); renderTimelines() }catch(e){} const tzs=$("tz"); if(tzs){ tzs.innerHTML=""; renderTz() }
+function applyLang(){ renderLibChips(); renderMe(); try{ renderTz() }catch(e){} try{ renderDefs() }catch(e){} try{ renderParties() }catch(e){} try{ rsControls(); rsRender(); renderTimelines() }catch(e){} const tzs=$("tz"); if(tzs){ tzs.innerHTML=""; renderTz() }
   document.documentElement.lang=LANG; const ln=$("langname"); if(ln) ln.textContent=LANGS[LANG];
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const p=n.parentElement; if(!p||p.closest("script,style,[data-dyn],[data-h]")) return NodeFilter.FILTER_REJECT; return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT }});
   const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
   nodes.forEach(n=>{ if(n.__o===undefined) n.__o=n.nodeValue; const k=n.__o.trim(); n.nodeValue=n.__o.replace(k,L(k)) });
-  document.querySelectorAll("[data-h]").forEach(el=>{ if(el.__h===undefined) el.__h=el.innerHTML; const t=LANG!=="en"&&I18N[LANG]["h:"+el.dataset.h]; el.innerHTML=t||el.__h });
+  document.querySelectorAll("[data-h]").forEach(el=>{ if(el.__h===undefined) el.__h=el.innerHTML; const t=LANG!=="en"&&I18N[LANG]["h:"+el.dataset.h+(el.dataset.hx||"")]; el.innerHTML=t||el.__h });
   const q=$("q"); if(q.__p===undefined) q.__p=q.placeholder; q.placeholder=L(q.__p);
   voiceBtn();
   renderControls(); renderStatus(); renderLegend(); renderShells(); renderTiles(); renderProfile(); renderCompare(); renderSources(); renderChips(); greet(); runLib();
@@ -2896,10 +3129,14 @@ function setLang(l){ if(!LANGS[l]) return; LANG=l; $("lang").value=l; try{ local
   LANG=l; sel.value=l })();
 
 /* ---------- boot ---------- */
-buildDots(); applyLang();
-const FOLDS=["p-research","settings","p-defs","p-tiles","p-shells","profile-panel","p-compare"];
+buildDots(); applyLang(); scopeUi(); setMode(SCOPE==="sas"?"fam":"rank");
+document.querySelectorAll("#scope-seg button").forEach(b=>{ b.onclick=()=>setScope(b.dataset.sc) });
+const FOLDS=["p-research","settings","p-defs","p-tiles","p-parties","p-shells","profile-panel","p-compare"];
 function foldPanel(p,f){ if(!p) return; p.classList.toggle("folded",!!f); const h=p.querySelector(":scope>h2"); if(h) h.setAttribute("aria-expanded",String(!f));
-  if(!f&&$("tab-globe").classList.contains("onescreen")) FOLDS.forEach(id=>{ const o=$(id); if(o&&o!==p&&!o.classList.contains("folded")){ o.classList.add("folded"); const oh=o.querySelector(":scope>h2"); if(oh) oh.setAttribute("aria-expanded","false") } }) }
+  if(!f&&$("tab-globe").classList.contains("onescreen")) FOLDS.forEach(id=>{ const o=$(id); if(o&&o!==p&&!o.classList.contains("folded")){ o.classList.add("folded"); const oh=o.querySelector(":scope>h2"); if(oh) oh.setAttribute("aria-expanded","false") } });
+  try{ clearTimeout(foldPanel.t); foldPanel.t=setTimeout(fitTrim,0) }catch(e){} }
+function fitTrim(){ try{ const g=$("tab-globe"), lgd=$("legal"); if(!g||!g.classList.contains("onescreen")||(lgd&&lgd.open)) return; const rt=g.querySelector(".right"); if(!rt) return;
+  for(let k=0;k<3;k++){ const over=document.documentElement.scrollHeight-innerHeight; if(over<=0) break; rt.style.maxHeight=Math.max(260,(parseFloat(rt.style.maxHeight)||rt.clientHeight)-over)+"px" } }catch(e){} }
 /* On a computer the Globe tab fits one screen: the globe takes the height that is left, the panels sit folded in a side column. */
 let fitDone=false;
 function placeTabs(){ const desk=!!(window.matchMedia&&matchMedia("(min-width:940px)").matches), t=$("tabs"), top=document.querySelector(".hdr-top"), hd=document.querySelector("header"); if(!t||!top||!hd) return;
@@ -2918,11 +3155,11 @@ function fitGlobe(){ placeTabs(); const g=$("tab-globe"), st=g.querySelector(".s
   if(!fitGlobe.kept){ if(set&&!set.classList.contains("folded")&&spill()){ foldPanel(set,true); if(tiles){ foldPanel(tiles,false); if(spill()) foldPanel(tiles,true) } } }
   fitGlobe.kept=true; trim(); resize() }
 (function(){ const narrow=!(window.matchMedia&&matchMedia("(min-width:940px)").matches), rt=document.querySelector("#tab-globe .right");
-  if(rt){ if(narrow) rt.prepend($("p-research"),$("scope-note"),$("craftbtns"),$("p-craft"),$("settings"),$("p-defs")); else rt.prepend($("scope-note"),$("craftbtns"),$("p-craft"),$("p-research"),$("settings"),$("p-defs")) }
+  if(rt){ if(narrow) rt.prepend($("scope-box"),$("p-research"),$("craftbtns"),$("p-craft"),$("settings"),$("p-defs")); else rt.prepend($("scope-box"),$("craftbtns"),$("p-craft"),$("p-research"),$("settings"),$("p-defs")) }
   document.addEventListener("keydown",e=>{ const p=$("p-research"); if(e.key==="Escape"&&p&&p.classList.contains("wide")){ p.classList.remove("wide"); rsRender() } });
   FOLDS.forEach(id=>{ const p=$(id), h=p&&p.querySelector(":scope>h2"); if(!h) return; h.classList.add("foldh"); h.setAttribute("role","button"); h.tabIndex=0;
     const t=()=>{ foldPanel(p,!p.classList.contains("folded")); if(p.id==="settings") fitGlobe.kept=true }; h.addEventListener("click",t); h.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); t() } });
-    foldPanel(p, narrow&&(id==="p-shells"||id==="p-compare"||id==="p-defs")) });
+    foldPanel(p, narrow&&(id==="p-shells"||id==="p-compare"||id==="p-defs"||id==="p-parties")) });
   const intro=document.querySelector("[data-h=intro]"); if(intro){ intro.tabIndex=0; intro.setAttribute("role","button"); const tg=()=>intro.classList.toggle("open"); intro.addEventListener("click",tg); intro.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); tg() } }) }
   window.addEventListener("resize",()=>{ try{ fitGlobe() }catch(e){} }) })();
 setAuto(S.auto);
@@ -2933,7 +3170,7 @@ initResearch();
 initCapabilities();
 function fromHash(){ const h=(location.hash||"").replace("#","").toUpperCase(); const c=CS.find(x=>x.a3===h); if(c) select(c.i) }
 addEventListener("hashchange",fromHash); fromHash();
-window.__globe={S,CS,TOOLS,localAnswer,groups,WORLD,US,instruments,ask,setLang,NDOTS:()=>NDOTS,lang:()=>LANG};
+window.__globe={S,CS,TOOLS,localAnswer,groups,WORLD,US,instruments,ask,setLang,NDOTS:()=>NDOTS,lang:()=>LANG,TP,TPW,scope:()=>SCOPE,setScope,select};
 </script>
 </body>
 </html>
