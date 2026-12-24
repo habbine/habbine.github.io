@@ -104,3 +104,12 @@
   window.addEventListener('load', fitHero);
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fitHero, 80); });
 })();
+
+/* Counts contact clicks, downloads and outbound links (see traffic-events.js) */
+(function () {
+  var me = document.currentScript;
+  if (!me) return;
+  var s = document.createElement('script');
+  s.src = new URL('traffic-events.js', me.src).href;
+  document.head.appendChild(s);
+})();
