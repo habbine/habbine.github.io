@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Space watch manual · Habbine Estelle Kim</title>
+<link rel="canonical" href="https://www.kimavocat.com/space-watch/manual/">
+<link rel="icon" href="../../favicon.png">
+<meta name="description" content="A moving manual for the Space watch: take it apart into 14 parts, build it in order, practise the controls and learn to read it.">
+<meta name="author" content="Habbine Estelle Kim">
+<meta property="og:type" content="website"><meta property="og:title" content="Space watch manual · Habbine Estelle Kim"><meta property="og:description" content="A moving manual for the Space watch: take it apart into 14 parts, build it in order, practise the controls and learn to read it."><meta property="og:url" content="https://www.kimavocat.com/space-watch/manual/"><meta property="og:image" content="https://www.kimavocat.com/space-watch/preview.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&family=Old+Standard+TT:ital@1&display=swap">
+<style>
+:root{color-scheme:light;--paper:#efeee7;--ink:#17181a;--red:#c23a18}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:600;line-height:1.1;text-wrap:balance}
+button{font:inherit;font-weight:500;color:inherit;background:none;border:1px solid currentColor;border-radius:8px;min-height:44px;padding:8px 15px;cursor:pointer}
+button[aria-pressed=true],button.main{background:var(--ink);color:#fff;border-color:var(--ink)}button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.in{max-width:1180px;margin:auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--ink);color:#fff;padding:16px 0 12px}h1{font-size:34px}
+#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px;max-width:560px}#tabs button{padding:8px 4px;border-color:#ffffff80}#tabs button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+#c{display:block;width:100%;height:clamp(380px,58svh,640px);touch-action:pan-y;cursor:pointer}
+#panel{padding-bottom:30px}#panel h2{font-size:28px;margin:14px 0 6px}#panel p{max-width:62ch}#panel p+p{margin-top:8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#nav{justify-content:space-between;flex-wrap:nowrap}#cnt{font-variant-numeric:tabular-nums;text-align:center}
+#sl{display:block;padding:2px 0 10px}#sl span{display:flex;justify-content:space-between;font-weight:500}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input::-webkit-slider-runnable-track{height:4px;background:var(--ink);border-radius:2px}input::-moz-range-track{height:4px;background:var(--ink);border-radius:2px}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 0 0 1.5px var(--ink)}input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--red);border:3px solid #fff}
+dl{margin:10px 0 0}dt{font-weight:600}dd{margin:0 0 8px;max-width:62ch}#ok{font-weight:600;color:var(--red);margin-top:8px}#ok:empty{display:none}#opts{margin-top:12px}#opts button{min-width:84px;font-variant-numeric:tabular-nums}#more{margin-top:14px}
+@media(min-width:900px){#stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:center}#c{height:min(76vh,760px)}#panel h2{font-size:34px}}
+</style>
+<header><div class="in"><h1>Space watch manual</h1><div id="tabs" role="group" aria-label="Chapters"><button type="button" data-c="parts">Parts</button><button type="button" data-c="build">Build</button><button type="button" data-c="use">Use</button><button type="button" data-c="read">Read</button></div></div></header>
+<main class="in" id="stage"><canvas id="c" role="img" aria-label="Engraved drawing of the watch, which comes apart and goes together"></canvas>
+<div id="panel"><label id="sl"><span><b style="font-weight:600">Take it apart</b><output id="so"></output></span><input id="ex" type="range" min="0" max="1" step="0.005" value="1"></label>
+<div class="row" id="nav"><button type="button" id="prev">Back</button><span id="cnt"></span><button type="button" id="next" class="main">Next</button></div>
+<div id="txt" aria-live="polite"></div><p id="ok" role="status"></p><div class="row" id="opts"></div><div class="row" id="more"></div></div></main>
+<style>
+#all{background:var(--ink);color:#fff;padding:34px 0}#all h2,#notes h2{font-size:30px;margin-bottom:14px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 32px}#list button{display:grid;grid-template-columns:44px minmax(0,1fr);text-align:left;border:0;border-top:1px solid #ffffff4d;border-radius:0;padding:12px 0;font-weight:400;align-items:start}#list i{font:italic 27px/1.1 "Old Standard TT",Georgia,serif;color:#ff8a66}#list b{display:block;font-weight:600;font-size:19px;line-height:1.3}
+#notes{padding:34px 16px 48px}#notes div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px}#notes h3{font-size:20px;font-weight:600;margin-bottom:3px}a{color:inherit;text-underline-offset:3px}
+</style>
+<section id="all"><div class="in"><h2>All 14 parts</h2><div id="list"></div></div></section>
+<section id="notes" class="in"><h2>Good to know</h2><div>
+<div><h3>This is a design</h3><p>The drawing explains the idea. It leaves out the escapement, the winding and setting wheels, and the seals. A watchmaker must design or choose those.</p></div>
+<div><h3>The gears are simplified</h3><p>They turn to show the flow of power. Their sizes and teeth are not a calculated gear train.</p></div>
+<div><h3>If you open a real watch</h3><p>Leave it to a watchmaker. Springs can jump out, and water resistance must be tested again after the case is opened.</p></div>
+<div><h3>The live watch</h3><p>Practise here, then open your <a href="../">Space watch</a> and press Mechanical. The controls match.</p></div>
+</div><p style="margin-top:28px;font-size:15px">© 2027 Habbine Estelle Kim · <a href="../../tools.html">Polymathic Playground</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license noopener" target="_blank">CC BY-NC 4.0</a></p></section>
+<script>
+{
+const $=i=>document.getElementById(i),rad=Math.PI/180,INK='#17181a',RED='#d9431e',calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),at=(d,a)=>[d*Math.sin(a*rad),-d*Math.cos(a*rad)];
+// ---------- Words ----------
+// number, key, name, what it does, what it tells you, what you do with it
+const P=[[1,'bezel','City ring','Carries 24 cities, one for each hour of the day.','The city under the red marker is the one whose time you are reading.','Drag it round. It moves one city at a time.'],
+[2,'crystal','Crystal','A clear cover that keeps out dust and knocks. On a real watch this would be sapphire.','Nothing by itself. You read everything through it.','Nothing. Just keep it clean.'],
+[3,'hands','Hands','Short hand for hours, long hand for minutes, thin red hand for the stopwatch.','The time in the city you chose.','Nothing directly. They follow the city ring.'],
+[4,'earth','Earth','A small engraved globe at the centre.','On the live watch, its light side is where it is daytime right now.','Tap it to switch between your time and space station time, UTC.'],
+[5,'dial','Dial ring','Holds the minute track, the three curved gauges and the date window.','Minutes, seconds, the date, and three readings about where you are.','Tap a gauge to change what it shows. Tap the date to turn the watch over.'],
+[6,'barrel','Mainspring barrel','A drum with a coiled spring inside. Winding tightens it, and it pushes the gears as it slowly uncoils.','Nothing on this design. Some watches add a power reserve gauge.','In a built watch you would wind it with the crown.'],
+[7,'gears','Gear wheels','They carry the push of the spring to the hands. Each small wheel turns faster than the large one that drives it.','Turning wheels mean the watch is running.','Nothing. Never touch them with bare fingers.'],
+[8,'balance','Balance wheel','It swings back and forth at a steady beat, several times a second, and keeps the gears from running away.','Its beat is what makes the time accurate.','Nothing. It is the most delicate part.'],
+[9,'plate','Main plate','The base that every moving part is fixed to. The small red jewels are bearings that cut friction.','Nothing.','Nothing. It is where building starts.'],
+[10,'crown','Crown','The ridged knob on the right side.','Turn it and a label shows what you are setting.','Drag it up or down to change the place. Tap it first to set altitude or depth, then speed.'],
+[11,'pushers','Pushers','Two buttons at the top that control the stopwatch.','The red hand shows the seconds you have timed.','Left starts and stops. Right marks a lap, or clears it when stopped.'],
+[12,'case','Case and strap','The metal body that holds everything in line and protects it.','Nothing.','Wear it with the crown pointing to your hand.'],
+[13,'bridge','Back bridges','Plates that hold the other end of each wheel’s axle, so the wheels stand straight.','Nothing. They are drawn here with the engraved side up.','Nothing. Look at them on the flip side.'],
+[14,'back','Case back','Closes the watch. Its clear centre shows the movement.','Your name and ID number are engraved round the edge.','On the live watch, press Flip side to add your details.']];
+const by=Object.fromEntries(P.map(p=>[p[1],p]));
+const B=[['plate','Start with the main plate','Lay it flat with the dial side up, in a holder that keeps it still.','Clean, and every jewel in place.'],['barrel','Add the mainspring barrel','Set it into its opening at the top. It goes first because it is the largest wheel and the source of power.','It sits flat and turns freely.'],['gears','Add the gear wheels','Place them one by one, starting next to the barrel. Each wheel must mesh with the one before it.','Turn one with a fine tool and the others follow.'],['bridge','Fix the back bridges','Turn the plate over. Guide each axle into its jewel before you tighten any screw.','No wheel is pinched or tilted.'],['balance','Fit the balance wheel','It goes in after the gears because it is the easiest part to damage.','A light push makes it swing smoothly.'],['dial','Fix the dial ring','Line up its red marker with the top, so that the gauges and date window sit in the right place.','The date shows squarely in its window.'],['earth','Seat the Earth','Place the globe at the centre, inside its toothed ring.','It is level and touches no gear.'],['hands','Press on the hands','Hour hand first, then minute, then the red one. Point them all at 12 as you press.','They pass over each other without touching.'],['case','Lower it into the case','The finished movement drops into the metal body.','It does not move when you tilt the case.'],['crown','Fit the crown','Slide its stem in from the right until it clicks.','It turns and springs back.'],['pushers','Fit the two pushers','Left first, then right.','Each one presses and returns.'],['crystal','Seal the crystal','Blow away any dust first. It is the last chance to clean inside.','No dust or fingerprints under it.'],['bezel','Snap on the city ring','Put London at the top and press evenly.','It turns with one click for each city.'],['back','Close the case back','Fit a new seal, then tighten it evenly.','Test for water resistance before it gets wet.']];
+const U=[['bezel','Set your city','Drag the city ring round until your city sits under the red marker at the top.','Your city is set, and the hands moved to its time.'],['crown','Choose where you are','Drag the crown, on the right, up or down. The place changes and so do the gauges.','New place, new readings.'],['mode','Fine-tune with the crown','Tap the crown once. It now sets altitude, or depth if you are in water. Tap again for speed, and again to go back to places.','The crown has changed job.'],['gauge','Swap the three gauges','Tap any curved gauge. One set shows pressure, speed and weight. The other shows gravity, mission time and daylight.','The gauges swapped.'],['utc','See space station time','Tap the Earth. The watch goes to UTC, the time used on the space station. Tap again to return.','Done. Tap the Earth again to go back.'],['run','Time something','Press the left pusher to start the red hand. Press it again to stop.','Stopped. That is your time.'],['zero','Clear the stopwatch','Press the right pusher while the stopwatch is stopped. While it runs, the same button marks a lap.','Back to zero.'],['flip','Turn it over','Tap the date window. The back carries your name and ID number.','That is the back of the watch. You know every control.']];
+const R=[['city','First, the city','Look at the red marker at the top. The time you read belongs to the city below it.'],['hour','Then the hour','The short hand. Take the last hour it has passed: each thick mark is one hour, starting from 12 at the top.'],['minute','Then the minutes','The long hand. Each thick mark counts five minutes, and each thin mark counts one.'],['sec','The seconds','A small black marker travels round the edge once a minute.'],['date','The date','Weekday, day, month and year, on one line.'],['others','Time in another city','Count the cities clockwise from the top. Add one hour for each. Going the other way, take one away. Summer time can shift a city by an hour.'],['gl','Left gauge: pressure','Higher up the arc means more pressure. At the bottom there is no air, as in space.'],['gt','Top gauge: speed or depth','Further right means faster. In water, it shows how deep you are.'],['gr','Right gauge: weight','Higher up means heavier. In orbit it drops to zero, because you float.'],['red','The red hand','It appears only when the stopwatch is used, and shows the seconds.']];
+// ---------- State ----------
+const BZ=['Europe/London','Europe/Paris','Africa/Cairo','Asia/Riyadh','Asia/Dubai','Asia/Karachi','Asia/Dhaka','Asia/Bangkok','Asia/Hong_Kong','Asia/Seoul','Australia/Sydney','Pacific/Noumea','Pacific/Auckland','Pacific/Midway','Pacific/Honolulu','America/Anchorage','America/Los_Angeles','America/Denver','America/Chicago','America/New_York','America/Santiago','America/Sao_Paulo','Atlantic/South_Georgia','Atlantic/Azores'],
+ BN=i=>({21:'Rio',22:'South Georgia'})[i]||BZ[i].split('/').pop().replace(/_/g,' ');
+// Places with the live watch's readings: pressure, speed or depth, weight for 70 kg, then the gauge positions
+const PL=[{n:'Sea level',q:[1,0,1],w:'Full pressure, no speed, full weight.'},{n:'Mars',q:[.01,0,.38]},{n:'Space station',q:[0,.49,0],w:'No air, very fast, and you float.'},{n:'Moon',q:[0,0,.17]},{n:'Deepest ocean',q:[.93,1,0],d:1,w:'Very high pressure, and the water carries your weight.'}];
+const wall=z=>{const q={};for(const x of new Intl.DateTimeFormat('en-GB',{timeZone:z,hourCycle:'h23',weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(Date.now()))q[x.type]=x.value;return q};
+const offm=z=>{const a=wall(z),u=wall('UTC');let d=(+a.hour*60+ +a.minute)-(+u.hour*60+ +u.minute);if(a.day!=u.day)d+=(new Date(`${a.day} ${a.month} ${a.year}`)>new Date(`${u.day} ${u.month} ${u.year}`)?1440:-1440);return d};
+let home=0;{let b=1e9;const o=-new Date().getTimezoneOffset();BZ.forEach((z,i)=>{const d=Math.abs(offm(z)-o);if(d<b){b=d;home=i}})}
+let ch='parts',sel=-1,bi=0,ui=0,ri=0,quiz=null,city=home,utc=0,place=0,cMode=0,lev=0,gm=0,run=0,t0=0,acc=0,flip=0,flipT=0,toast='',toastT=0,uDone={};
+let ex=0,exT=1,th=66,yaw=-20,yawT=-20,foc=0,fx=0,fy=0,fz=0,ring=-city*15,ringT=ring,crA=0,pr=[0,0],mins=null,gp=[0,0,0],flow=0,flowT=0,arr=1,bz=1,W=0,H=0,D=1,M=[],labels=[],last=0,dirty=1,zone=null;
+const al=Object.fromEntries(P.map(p=>[p[1],1]));
+// ---------- Drawing ----------
+const IM={},names=['case','plate','bezel','dial','bridge','cock','back','earth','barrel','balance','hour','minute',...[1,2,3,4,5,6,7,8,9,10].map(i=>'g'+i)];
+const load=n=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>{const w=Math.min(i.width,700),h=Math.round(i.height*w/i.width),mk=c=>{const k=document.createElement('canvas');k.width=w;k.height=h;const g=k.getContext('2d');g.drawImage(i,0,0,w,h);g.globalCompositeOperation='source-in';g.fillStyle=c;g.fillRect(0,0,w,h);return k};IM[n]={i,d:mk(INK),l:mk('#fff')};ok()};i.onerror=no;i.src='img/'+n+'.webp'});
+const cv=$('c'),g=cv.getContext('2d');let S=1,cx=0,cy=0,c1=1,s1=0,cp=1,sp=0,sq=1;
+const pj=(x,y,z)=>{x-=fx*foc;y-=fy*foc;z-=fz;const X=x*c1-y*s1,Y=x*s1+y*c1;return[cx+X*S*sq,cy+(Y*cp-z*sp)*S]};
+const pl=(x,y,z,a=0)=>{const[X,Y]=pj(x,y,z),q=a*rad,c=Math.cos(q),s=Math.sin(q),u=c*c1-s*s1,v=c*s1+s*c1;g.setTransform(u*S*sq*D,v*cp*S*D,-v*S*sq*D,u*cp*S*D,X*D,Y*D)};
+// One engraved part: its edge is a stack of dark and light copies, then the drawing on top
+function im(n,z,t,o={}){const{x=0,y=0,a=0,w=o.w||o.r*2,h=o.h||o.r*2,ox=-w/2,oy=-h/2}=o,I=IM[n];if(!I)return;if(t&&sp>.06&&g.globalAlpha>.9){const k=Math.max(2,Math.min(26,Math.round(t*sp*S*D/1.6)));for(let j=0;j<k;j++){pl(x,y,z-t*(1-j/k),a);g.drawImage(j%3?I.l:I.d,ox,oy,w,h)}}pl(x,y,z,a);g.drawImage(I.i,ox,oy,w,h)}
+// A round metal part lying on its side, such as the crown
+function rod(x,y,z,ang,segs,rib){const dx=Math.sin(ang*rad),dy=-Math.cos(ang*rad),face=(dx*s1+dy*c1)*sp;g.setTransform(D,0,0,D,0,0);
+ const P3=(d,r,q)=>{const e=r*Math.cos(q),u=r*Math.sin(q);return pj(x+dx*d-dy*e,y+dy*d+dx*e,z+u)},disc=(d,r,f)=>{g.beginPath();for(let i=0;i<=40;i++){const p=P3(d,r,i/40*2*Math.PI);i?g.lineTo(...p):g.moveTo(...p)}g.closePath();if(f){g.fillStyle=f;g.fill()}g.stroke()};
+ const vis=q=>{const nx=-dy*Math.cos(q),ny=dx*Math.cos(q);return(nx*s1+ny*c1)*sp+Math.sin(q)*cp};
+ for(const[d0,d1,r,n]of(face>=0?segs:[...segs].reverse())){g.lineWidth=Math.max(1,5*S);g.strokeStyle=INK;const far=face>=0?d0:d1,near=face>=0?d1:d0;disc(far,r,'#fff');
+  let lo=null,hi=null;for(let i=0;i<72;i++){const q=(i*5+.7)*rad,v=vis(q),w=vis(q+5*rad);if(v<0&&w>=0)lo=q;if(v>=0&&w<0)hi=q}
+  if(lo!=null&&hi!=null){if(hi<lo)hi+=2*Math.PI;g.beginPath();g.moveTo(...P3(d0,r,lo));g.lineTo(...P3(d1,r,lo));for(let q=lo;q<=hi+.01;q+=.1)g.lineTo(...P3(d1,r,q));g.lineTo(...P3(d1,r,hi));g.lineTo(...P3(d0,r,hi));for(let q=hi;q>=lo;q-=.1)g.lineTo(...P3(d0,r,q));g.closePath();g.fillStyle='#fff';g.fill();g.stroke();
+   for(let i=0;i<n;i++){const q=i/n*2*Math.PI+(rib||0)*rad,v=vis(q);if(v<=.02)continue;g.lineWidth=Math.max(.7,(8-5*v)*S);g.beginPath();g.moveTo(...P3(d0+5,r,q));g.lineTo(...P3(d1-5,r,q));g.stroke()}}
+  g.lineWidth=Math.max(1,5*S);if(Math.abs(face)>.02)disc(near,r,'#fff')}
+ if(face>.02&&segs.at(-1)){const s=segs.at(-1);g.lineWidth=Math.max(.7,3*S);disc(s[1],s[2]*.72);disc(s[1],s[2]*.3)}}
+const GR=[['g1',372,-38,118,-1],['g3',262,18,44,-1],['g2',360,48,112,1],['g5',300,78,38,-1],['g4',395,90,84,1],['g6',365,128,106,-1],['g7',285,152,42,1],['g8',372,270,98,1],['g9',283,298,40,-1],['g10',290,245,36,-1]];
+// Order from bottom to top: key, height when closed, height when apart
+const ST=[['back',0,0],['bridge',44,250],['case',210,670],['plate',216,870],['barrel',226,1000],['gears',230,1100],['balance',240,1205],['dial',250,1350],['earth',254,1480],['hands',262,1590],['crystal',284,1770],['bezel',274,1910]],ZM=1910;
+const arrive=k=>{if(ch!='build')return 0;const i=B.findIndex(b=>b[0]==k);return i<bi?0:i>bi?2:1-arr};
+function part(k,z,T){const e=ex,ms=k=='hands';
+ if(k=='back'){im('back',z,46,{r:690});return}
+ if(k=='bridge'){im('bridge',z,26,{r:540});im('cock',z+16,14,{r:540});return}
+ if(k=='case'){const out=(q)=>e*q,ca=arrive('crown'),pa=arrive('pushers'),zc=z-85,dr=(f)=>{const A=g.globalAlpha;if(ca<2){g.globalAlpha=al.crown;const fc=(c1*0+s1)*sp>=0;if(fc==f)rod(700+out(150)+ca*420,0,zc,90,[[0,24,42,0],[24,136,100,30]],crA)}if(pa<2){g.globalAlpha=al.pushers;for(const q of[-1,1]){const[px,py]=[q*546,-596],d=at(1,q*24),o=out(170)+pa*380-pr[q<0?0:1]*26,fc=(d[0]*s1+d[1]*c1)*sp>=0;if(fc==f)rod(px+d[0]*o,py+d[1]*o,zc,q*24,[[-40,62,40,0],[62,134,66,26]],0)}}g.globalAlpha=A};
+  dr(false);if(arrive('case')<2){g.globalAlpha=al.case;im('case',z,170,{r:880})}dr(true);return}
+ if(k=='plate')return im('plate',z,30,{r:535});
+ if(k=='barrel'){const[x,y]=at(352,0);return im('barrel',z,34,{r:156,x,y,a:T*6})}
+ if(k=='gears'){for(const[n,d,a,q,w]of GR){const[x,y]=at(d,a);im(n,z+(q<60?8:0),16,{r:Math.trunc(q*1.08)+2,x,y,a:w*T*1400/q})}return}
+ if(k=='balance'){const[x,y]=at(362,226);return im('balance',z,14,{r:150,x,y,a:135*Math.sin(T*Math.PI*3)})}
+ if(k=='dial'){im('dial',z,10,{r:570});dialText(z);return}
+ if(k=='earth')return im('earth',z,12,{r:196});
+ if(k=='hands'){const q=e*70,m=mins??0;pl(0,0,z+q*2,0);im('hour',z,7,{w:120,h:620,oy:-310,a:m/2});im('minute',z+q,6,{w:120,h:980,oy:-490,a:m*6});const sw=run?performance.now()-t0+acc:acc;if(sw||ch=='parts'||ch=='build'||(ch=='read'&&!quiz&&R[ri]?.[0]=='red')){pl(0,0,z+2*q+4,sw?sw/1e3*6:ch=='read'?132:214);g.strokeStyle=RED;g.lineWidth=7;g.beginPath();g.moveTo(0,110);g.lineTo(0,-480);g.stroke()}
+  pl(0,0,z+2*q+5);g.lineWidth=4;g.strokeStyle=INK;g.fillStyle='#fff';g.beginPath();g.arc(0,0,20,0,7);g.fill();g.stroke();g.fillStyle=RED;g.beginPath();g.arc(0,0,8,0,7);g.fill();return}
+ if(k=='crystal'){const A=g.globalAlpha,f=sp>.06;if(!f)return;for(const q of[0,18]){pl(0,0,z-18+q);g.lineWidth=q?5:3;g.strokeStyle=INK;g.beginPath();g.arc(0,0,548,0,7);if(q){g.globalAlpha=A*(.1+.25*e);g.fillStyle='#fff';g.fill();g.globalAlpha=A}g.stroke()}g.lineWidth=3;if(e>.15)for(let i=0;i<7;i++){const o=-250+i*34;g.beginPath();g.moveTo(o-120+i*4,-(260-i*12));g.lineTo(o-210+i*8,-(60-i*10));g.stroke()}return}
+ if(k=='bezel')return im('bezel',z,40,{r:690,a:ring})}
+function dialText(z){const d=zone;pl(0,0,z);g.textAlign='center';g.textBaseline='middle';g.font='600 43px "Barlow Semi Condensed","Arial Narrow",Arial';if(d)for(const[x,t,r]of[[-117,d.weekday.toUpperCase()],[-45,d.day],[25,d.month.slice(0,3).toUpperCase(),1],[114,d.year]]){g.fillStyle=r?RED:INK;g.fillText(t,x,308)}
+ for(const[a]of[[248+49*gp[0]],[-58+41*gp[1]],[112-49*gp[2]]]){pl(0,0,z,a);g.fillStyle=RED;g.beginPath();g.moveTo(0,-497);g.lineTo(-11,-446);g.lineTo(11,-446);g.fill()}
+ pl(0,0,z,(Date.now()/1e3%60)*6);g.fillStyle=INK;g.beginPath();g.moveTo(0,-546);g.lineTo(-13,-566);g.lineTo(13,-566);g.fill()}
+const zOf=i=>ST[i][1]+(ST[i][2]-ST[i][1])*ex;
+// Where each number points: x, y on its part, side of the sheet
+const AN={bezel:[660,0,1],crystal:[-545,0,-1],hands:[0,-330,1],earth:[-190,0,-1],dial:[560,0,1],barrel:[-140,-352,-1],gears:[430,0,1],balance:[-395,251,-1],plate:[500,0,1],crown:[790,0,1],pushers:[-590,-690,-1],case:[-700,160,-1],bridge:[-112,462,1],back:[-680,60,-1]};
+const layer=k=>k=='crown'||k=='pushers'?'case':k;
+function anchor(k){let[x,y,sd]=AN[k],z=zOf(ST.findIndex(s=>s[0]==layer(k)));if(k=='crown'){x+=ex*150;z-=85}if(k=='pushers'){const d=at(1,-24);x+=d[0]*ex*170;y+=d[1]*ex*170;z-=85}if(k=='hands'){z+=ex*70;[x,y]=at(400,(mins??0)*6)}return[...pj(x,y,z),sd]}
+function label(n,x,y,X,Y,on){g.setTransform(D,0,0,D,0,0);g.strokeStyle=on?RED:INK;g.lineWidth=on?2:1;g.beginPath();g.moveTo(x+(X>x?9:-9),y);g.quadraticCurveTo((x+X)/2,y+(y<Y?-7:7),X,Y);g.stroke();g.fillStyle=on?RED:INK;g.beginPath();g.arc(X,Y,on?3.5:2.2,0,7);g.fill();g.font='italic 22px "Old Standard TT",Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillText(n,x,y+1)}
+function numbers(){labels=[];if(ch=='parts'){const on=sel>=0?[P[sel]]:P.filter(()=>ex>.55);for(const sd of[-1,1]){const L=on.map(p=>[p,...anchor(p[1])]).filter(q=>q[3]==sd).sort((a,b)=>a[2]-b[2]);let y=12;const ys=L.map(q=>y=Math.max(y+27,cl(q[2],14,H-14)));for(let i=ys.length-1,m=H-14;i>=0;i--){ys[i]=Math.min(ys[i],m);m=ys[i]-27}L.forEach((q,i)=>{const x=sd<0?17:W-17;label(q[0][0],x,ys[i],q[1],q[2],sel>=0);labels.push([x,ys[i],q[0][0]-1])})}}
+ if(ch=='build'){const k=B[bi][0],[X,Y,sd]=anchor(k);if(arr>.97)label(by[k][0],sd<0?17:W-17,cl(Y-24,16,H-16),X,Y,1)}}
+// Red outline for the thing the text is about, on the flat watch
+function mark(){const t=performance.now()/1e3,a=calm?1:.55+.45*Math.sin(t*4);let k=null;if(ch=='use')k={bezel:'ring',crown:'crown',mode:'crown',gauge:'gauges',utc:'earth',run:'p0',zero:'p1',flip:'date'}[U[ui][0]];if(ch=='read'&&!quiz)k=R[ri][0];if(!k||(ch=='use'&&uDone[ui]))return;g.globalAlpha=a;pl(0,0,300);g.strokeStyle=RED;g.lineWidth=11;g.beginPath();
+ const arc=(r,a0,a1)=>{g.moveTo(...at(r,a0));g.arc(0,0,r,(a0-90)*rad,(a1-90)*rad)},band=(a0,a1)=>{g.moveTo(...at(424,a0));g.arc(0,0,424,(a0-90)*rad,(a1-90)*rad);g.arc(0,0,506,(a1-90)*rad,(a0-90)*rad,true);g.closePath()};
+ if(k=='ring'||k=='others'){arc(700,0,359.9);if(k=='others'){g.moveTo(...at(622,18));const q=at(622,62);g.arc(0,0,622,-72*rad,-28*rad);const b=at(590,58),c=at(654,58);g.moveTo(...b);g.lineTo(...q);g.lineTo(...c)}}
+ if(k=='city')g.roundRect(-92,-700,184,160,20);if(k=='crown')g.roundRect(700,-130,160,260,26);if(k=='earth')arc(210,0,359.9);if(k=='date')g.roundRect(-190,258,380,98,20);if(k=='p0'||k=='p1'){const[x,y]=[k=='p0'?-590:590,-690];g.moveTo(x+105,y);g.arc(x,y,105,0,7)}
+ if(k=='gl'||k=='gauges')band(246,299);if(k=='gt'||k=='gauges')band(-60,-15);if(k=='gr'||k=='gauges')band(61,114);
+ if(k=='hour'||k=='minute'||k=='red'){const q=k=='hour'?(mins??0)/2:k=='minute'?(mins??0)*6:132,r=k=='hour'?290:470;const[x,y]=at(r,q);g.moveTo(x+44,y);g.arc(x,y,44,0,7)}if(k=='sec'){const[x,y]=at(556,(Date.now()/1e3%60)*6);g.moveTo(x+36,y);g.arc(x,y,36,0,7)}g.stroke();g.globalAlpha=1}
+function frame(t){requestAnimationFrame(frame);if(document.hidden||!W)return;const dt=Math.min(.06,(t-last)/1e3);if(dt<.012)return;last=t;const k=calm?1:1-Math.exp(-dt*6),to=(a,b,q=k)=>Math.abs(b-a)<1e-4?b:a+(b-a)*q,flat=ch=='use'||ch=='read',T=calm?0:t/1e3*(sel>=0&&ch=='parts'&&['barrel','gears','hands'].includes(P[sel][1])?2:1);
+ ex=to(ex,ch=='parts'?exT:0,k*.7);th=to(th,flat?0:ch=='build'?57:66);yaw=to(yaw,flat?0:yawT);arr=calm?1:Math.min(1,arr+dt*1.15);const ea=1-(1-arr)**3;
+ if(flow&&t>flowT){flowT=t+2600;flow++;if(flow>FL.length){flow=0;sel=-1}else sel=by[FL[flow-1][0]][0]-1;show()}
+ const fk=ch=='parts'&&sel>=0?P[sel][1]:null;foc=to(foc,fk?1:0);if(fk){const[x,y]=AN[fk],big=!['crown','pushers','barrel','balance'].includes(fk);fx=to(fx,big?0:x*.8+(fk=='crown'?ex*140:0));fy=to(fy,big||fk=='pushers'?(fk=='pushers'?-500:0):y*.8)}
+ const mid=ZM*ex/2+130*(1-ex),li=fk?ST.findIndex(s=>s[0]==layer(fk)):-1;fz=to(fz,fk?zOf(li)-(layer(fk)=='case'?80:0):mid);
+ P.forEach(p=>{const n=p[1];al[n]=to(al[n],!fk||n==fk?1:flow&&FL.slice(0,flow).some(f=>f[0]==n)?.5:.12)});
+ // camera
+ const a=th*rad,y=yaw*rad;cp=Math.cos(a);sp=Math.sin(a);c1=Math.cos(y);s1=Math.sin(y);const pad=ch=='parts'?30*ex:ch=='build'?22:0,hx=890+ex*50,tall=1790*cp+(ZM*ex+230*(1-ex))*sp+620*sp*(1-ex)*.25;S=Math.min((W-2*pad)/(2*hx),(H-16)/tall);bz=to(bz,ch=='build'&&bi<8?1.4:1);S*=bz;S*=1+foc*(fk&&['crown','pushers','barrel','balance','earth'].includes(fk)?1.15:.45);cx=W/2;cy=H/2;if(flat)cy+=0;
+ if(flat&&flip){const q=(t-flipT)/1e3;sq=q<.5?Math.cos(q/.5*Math.PI):q<2.6?-1:q<3.1?-Math.cos((q-2.6)/.5*Math.PI):1;if(q>3.1)flip=0}else sq=1;const behind=sq<0;if(behind)sq=-sq;if(sq<.01)sq=.01;
+ // time and gauges
+ if(t>frame.z||!zone||dirty){frame.z=t+500;zone=wall(utc?'UTC':BZ[city])}const sec=Date.now()/1e3%60;let goal=quiz?quiz.m:(+zone.hour%12)*60+ +zone.minute+sec/60;if(mins==null)mins=goal;let dm=((goal-mins+360)%720+720)%720-360;mins+=Math.abs(dm)<.05?dm:dm*k;
+ const pv=gm?[.9,(Date.now()/864e5)%1,.6]:PL[quiz?.p??place].q;gp=gp.map((v,i)=>to(v,pv[i]));ring=to(ring,ringT);if(fk=='crown'&&!calm)crA+=dt*60;if(fk=='bezel'&&!calm)ringT=-Math.floor(t/900)*15;const pq=fk=='pushers'&&!calm?[t%2400<240,(t+1200)%2400<240]:[0,0];pr=pr.map((v,i)=>to(v,pq[i]||t<(press[i]||0)?1:0,calm?1:.4));
+ if(fk=='back'&&!calm)fz+=0;
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.globalAlpha=1;
+ if(behind){part('case',60,T);im('plate',62,0,{r:535});part('gears',64,T);part('balance',66,T);im('bridge',70,0,{r:540});im('cock',72,0,{r:540});im('back',80,0,{r:712})}
+ else ST.forEach(([n],i)=>{let z=zOf(i);if(ch=='build'){const q=arrive(n);if(q>=2&&n!='case')return;if(q)z+=(1-ea)*(n=='case'||n=='bridge'||n=='back'?-750:750)}g.globalAlpha=al[n];part(n,z,T);g.globalAlpha=1});
+ if(flat&&!flip)mark();if(!flip)numbers();
+ if(toast&&t<toastT){g.setTransform(D,0,0,D,0,0);g.font='600 17px "Barlow Semi Condensed",Arial';g.textAlign='center';g.textBaseline='middle';const w=g.measureText(toast).width+30,Y=cy-58;g.fillStyle=INK;g.beginPath();g.roundRect(cx-w/2,Y-18,w,36,18);g.fill();g.fillStyle='#fff';g.fillText(toast,cx,Y+1)}
+ dirty=0}
+frame.z=0;const press=[0,0],say=x=>{toast=x;toastT=performance.now()+1700};
+// ---------- Chapters ----------
+const FL=[['crown','You wind the crown.'],['barrel','Winding tightens the spring in the barrel.'],['gears','The spring pushes the gears round.'],['balance','The balance lets them move one small step at a time.'],['hands','Those equal steps turn the hands.']];
+const esc=(h,...p)=>{const e=$('txt');e.replaceChildren();const H2=document.createElement('h2');H2.textContent=h;e.append(H2);for(const x of p){if(Array.isArray(x)){const d=document.createElement('dl');for(const[a,b]of x){const q=document.createElement('dt'),r=document.createElement('dd');q.textContent=a;r.textContent=b;d.append(q,r)}e.append(d)}else{const q=document.createElement('p');q.textContent=x;e.append(q)}}};
+const btn=(box,t,fn,c)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(c)b.className=c;b.onclick=()=>fn(b);$(box).append(b);return b};
+function show(){document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==ch));$('sl').style.display=ch=='parts'?'':'none';$('opts').replaceChildren();$('more').replaceChildren();$('ok').textContent='';$('nav').style.display='';const N=$('next'),V=$('prev');V.disabled=false;N.disabled=false;N.textContent='Next';
+ if(ch=='parts'){$('cnt').textContent=sel<0?'14 parts':`Part ${P[sel][0]} of 14`;V.disabled=sel<0;if(sel<0){esc('Tap any part to meet it','Slide to take the watch apart or close it again. Swipe the drawing sideways to turn it.');N.textContent='Part 1'}else if(flow){esc(`${flow}. ${P[sel][2]}`,FL[flow-1][1])}else{const p=P[sel];esc(`${p[0]}. ${p[2]}`,[['What it does',p[3]],['What it tells you',p[4]],['What you do',p[5]]]);N.disabled=false;if(sel==13)N.textContent='All parts'}
+  btn('more',flow?'Stop':'Follow the power',()=>{if(flow){flow=0;sel=-1}else{flow=1;flowT=performance.now()+(calm?4000:2600);sel=by[FL[0][0]][0]-1;exT=1;$('ex').value=1;sl()}show()});if(sel>=0&&!flow)btn('more','Show all parts',()=>{sel=-1;show()})}
+ if(ch=='build'){const b=B[bi];$('cnt').textContent=`Step ${bi+1} of ${B.length}`;V.disabled=!bi;N.textContent=bi==B.length-1?'Now use it':'Next';esc(b[1],b[2],[['Check before you go on',b[3]]]);btn('more','Play this step again',()=>{arr=0});if(bi)btn('more','Start over',()=>{bi=0;arr=0;show()})}
+ if(ch=='use'){const u=U[ui];$('cnt').textContent=`Step ${ui+1} of ${U.length}`;V.disabled=!ui;N.textContent=ui==U.length-1?'Now read it':uDone[ui]?'Next':'Skip';esc(u[1],u[2]);$('ok').textContent=uDone[ui]?u[3]:'Your turn: try it on the drawing.'}
+ if(ch=='read'){if(quiz){$('nav').style.display='none';esc(quiz.h,quiz.t);quiz.o.forEach(o=>btn('opts',o,b=>{if(quiz.done)return;const r=o==quiz.a;quiz.done=1;quiz.n=1;b.className='main';score[1]++;if(r)score[0]++;$('ok').textContent=(r?'Right. ':`Not quite. It is ${quiz.a}. `)+quiz.w+` Score: ${score[0]} of ${score[1]}.`;btn('more','Next question',ask,'main')}));btn('more','Back to reading',()=>{quiz=null;ringT=-city*15;show()})}
+  else{const r=R[ri];$('cnt').textContent=`${ri+1} of ${R.length}`;V.disabled=!ri;N.textContent=ri==R.length-1?'Test yourself':'Next';esc(r[1],r[2]);btn('more','Test yourself',ask)}}dirty=1}
+let score=[0,0],qn=0;const pad=m=>{m=((m%720)+720)%720;const h=Math.floor(m/60)||12;return h+':'+String(m%60).padStart(2,'0')};
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function ask(){const rnd=n=>Math.floor(Math.random()*n),m=rnd(144)*5,kind=qn++%3;utc=0;if(kind==0){const c=rnd(24);ringT=-c*15;quiz={m,h:'What time does it show?',t:'Short hand first, then the long one.',a:pad(m),o:mix([pad(m),pad(m+60),pad(m+35)]),w:'The short hand gives the hour and the long hand the minutes.'}}
+ else if(kind==1){const c=rnd(24),d=1+rnd(3);ringT=-c*15;const a=pad(m+60*d);quiz={m,h:`What time is it in ${BN((c+d)%24)}?`,t:`The marker is on ${BN(c)}. Count clockwise, leaving summer time aside.`,a,o:mix([a,pad(m-60*d),pad(m+60*d+60)]),w:`${BN((c+d)%24)} is ${d} ${d>1?'cities':'city'} clockwise, so add ${d} ${d>1?'hours':'hour'}.`}}
+ else{const p=mix([0,2,4])[0];quiz={m,p,h:'Where is this watch?',t:'Look at the three gauges: pressure on the left, speed or depth at the top, weight on the right.',a:PL[p].n,o:mix([PL[0].n,PL[2].n,PL[4].n]),w:PL[p].w};gm=0}show();if($('stage').getBoundingClientRect().top<0||innerWidth<900)$('stage').scrollIntoView({block:'start'})}
+function go(c){ch=c;flow=0;sel=-1;quiz=null;flip=0;if(c=='parts'){exT=+$('ex').value}if(c=='build')arr=0;ringT=(c=='build'||c=='parts')?Math.round(ringT/360)*360:-city*15;if(c=='use'||c=='read'){ringT+=360*Math.round((ring-ringT)/360)}show()}
+const nav=c=>{if(location.hash!='#'+c)history.replaceState(null,'','#'+c);go(c)};
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>nav(b.dataset.c));addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['parts','build','use','read'].includes(h)&&h!=ch)go(h)});
+const step=q=>{if(ch=='parts'){flow=0;sel+=q;if(sel>13)sel=-1}else if(ch=='build'){if(bi+q>=B.length)return nav('use');bi+=q;arr=q>0?0:1}else if(ch=='use'){if(ui+q>=U.length)return nav('read');ui+=q;if(U[ui][0]=='zero'&&!acc&&!run)acc=17400;if(U[ui][0]!='zero'&&U[ui][0]!='run'){run=0;acc=0}}else{if(ri+q>=R.length)return ask();ri+=q}show()};
+$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
+const sl=()=>{const v=+$('ex').value;$('so').textContent=v<.02?'Closed':v>.98?'Fully apart':Math.round(v*100)+'%'};$('ex').oninput=()=>{exT=+$('ex').value;sl()};
+$('list').innerHTML=P.map(p=>`<button type="button" data-n="${p[0]-1}"><i>${p[0]}</i><span><b>${p[2]}</b>${p[3]}</span></button>`).join('');
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;nav('parts');exT=1;$('ex').value=1;sl();sel=+b.dataset.n;show();$('stage').scrollIntoView({behavior:calm?'auto':'smooth'})};
+// ---------- Touch ----------
+const done=k=>{if(ch=='use'&&U[ui][0]==k&&!uDone[ui]){uDone[ui]=1;$('ok').textContent=U[ui][3];$('next').textContent=ui==U.length-1?'Now read it':'Next'}};
+let dn=null;const loc=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]},un=p=>[(p[0]-cx)/S,(p[1]-cy)/S];
+// In Use, the ring and crown take the finger; elsewhere a vertical swipe still scrolls the page
+const zoneAt=p=>{const[x,y]=un(p),r=Math.hypot(x,y),a=(Math.atan2(x,-y)/rad+360)%360;if(Math.hypot(x+590,y+690)<125)return'p0';if(Math.hypot(x-590,y+690)<125)return'p1';if(x>690&&Math.abs(y)<190)return'crown';if(Math.abs(x)<210&&y>235&&y<375)return'date';if(r<205)return'earth';if(r>545&&r<730)return'ring';if(r>390&&r<545&&((a>240&&a<345)||(a>55&&a<120)))return'gauge'};
+cv.addEventListener('touchstart',e=>{if(ch=='use'&&!flip&&['ring','crown'].includes(zoneAt(loc(e.touches[0]))))e.preventDefault()},{passive:false});
+cv.onpointerdown=e=>{const p=loc(e);dn={p,q:p,mv:0,z:ch=='use'&&!flip?zoneAt(p):null,ac:0,y:yawT,n:city};if(dn.z||ch=='parts'||ch=='build')try{cv.setPointerCapture(e.pointerId)}catch{}};
+cv.onpointermove=e=>{if(!dn)return;const p=loc(e);dn.mv+=Math.hypot(p[0]-dn.q[0],p[1]-dn.q[1]);if(ch=='parts'||ch=='build')yawT=dn.y-(p[0]-dn.p[0])*.35;
+ if(dn.z=='ring'){const A=q=>{const[x,y]=un(q);return Math.atan2(x,-y)/rad};dn.ac+=((A(p)-A(dn.q)+540)%360)-180;const n=Math.round(-dn.ac/15),c=((dn.n+n)%24+24)%24;if(c!=city){ringT-=15*(((c-city+36)%24)-12);city=c;utc=0;frame.z=0;say(BN(c));done('bezel')}}
+ if(dn.z=='crown'){const dy=p[1]-dn.q[1];crA+=dy*1.6;dn.ac+=dy;const st=cMode?5:24;while(Math.abs(dn.ac)>=st){const q=dn.ac<0?1:-1;dn.ac+=q*st;if(!cMode){place=(place+q+PL.length)%PL.length;say(PL[place].n);done('crown')}else{lev=cl(lev+q*.02);const w=PL[place].d;say(cMode==1?(w?'Depth '+Math.round(10935*lev*lev).toLocaleString('en-GB')+' m':'Altitude '+Math.round(500*lev**3)+' km'):'Speed '+Math.round(28000*lev**3).toLocaleString('en-GB')+' km/h')}}}
+ dn.q=p};
+cv.onpointerup=e=>{if(!dn)return;const d=dn;dn=null;if(d.mv>9)return;
+ if(ch=='parts'){const l=labels.find(q=>Math.hypot(q[0]-d.p[0],q[1]-d.p[1])<21);if(flow)flow=0;if(l)sel=sel==l[2]?-1:l[2];else if(sel>=0)sel=-1;else sel=hit(d.p);show()}
+ if(ch=='use')switch(d.z){case'crown':cMode=(cMode+1)%3;say(['Crown sets the place',PL[place].d?'Crown sets depth':'Crown sets altitude','Crown sets speed'][cMode]);done('mode');break;case'gauge':gm=gm?0:1;say(gm?'Gravity, mission, daylight':'Pressure, speed, weight');done('gauge');break;case'earth':utc=utc?0:1;frame.z=0;say(utc?'Space station, UTC':BN(city));done('utc');break;case'date':flip=1;toast='';flipT=performance.now();if(calm)flipT-=500;done('flip');break;
+  case'p0':press[0]=performance.now()+140;if(run){acc+=performance.now()-t0;run=0;say((acc/1e3).toFixed(1)+' seconds');done('run')}else{t0=performance.now();run=1;say('Started')}break;case'p1':press[1]=performance.now()+140;if(run)say('Lap '+((performance.now()-t0+acc)/1e3).toFixed(1)+' s');else{acc=0;say('Cleared');done('zero')}}};
+cv.onpointercancel=()=>{dn=null};
+// Topmost part under the finger: try each layer's own flat plane
+function hit(p){for(let i=ST.length-1;i>=0;i--){const k=ST[i][0],z=zOf(i),[ox,oy]=pj(0,0,z),X=(p[0]-ox)/S,Y=(p[1]-oy)/S/Math.max(cp,.05),x=X*c1+Y*s1,y=-X*s1+Y*c1,r=Math.hypot(x,y),near=(d,a,q)=>{const[u,v]=at(d,a);return Math.hypot(x-u,y-v)<q};
+ if(k=='bezel'?r>545&&r<700:k=='hands'?Math.abs(((Math.atan2(x,-y)/rad-mins*6+540)%360)-180)<9&&r<480:k=='earth'?r<200:k=='dial'?r>500&&r<570:k=='barrel'?near(352,0,150):k=='balance'?near(362,226,150):k=='gears'?GR.some(q=>near(q[1],q[2],q[3]+8)):k=='plate'?r<505&&r>200:k=='case'?r>540&&Math.abs(x)<720&&Math.abs(y)<880:k=='bridge'?r<540&&y<60:k=='back'?r<700&&r>520:false)return by[k][0]-1;if(k=='crystal'&&ex>.6&&r>440&&r<555)return 1}return-1}
+const fit=()=>{const r=cv.getBoundingClientRect();W=r.width;H=r.height;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D};const ro=new ResizeObserver(fit);ro.observe(cv);fit();
+sl();const h0=location.hash.slice(1);if(['build','use','read'].includes(h0))go(h0);else show();
+Promise.all(names.map(load)).then(()=>{last=performance.now();requestAnimationFrame(frame)}).catch(()=>{$('ok').textContent='The drawings did not load. Please reload the page.'});
+}
+</script></body></html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Space watch · Habbine Estelle Kim</title>
+<link rel="canonical" href="https://www.kimavocat.com/space-watch/">
+<link rel="icon" href="../favicon.png">
+<meta name="description" content="A live watch that tells the time over the Earth seen from space, with gravity, pressure, sunrise and signal delay in orbit, on the Moon and Mars, and in the oceans of Earth and other worlds.">
+<meta name="author" content="Habbine Estelle Kim">
+<meta property="og:type" content="website"><meta property="og:title" content="Space watch · Habbine Estelle Kim"><meta property="og:description" content="A live watch that tells the time over the Earth seen from space, with gravity, pressure, sunrise and signal delay in orbit, on the Moon and Mars, and in the oceans of Earth and other worlds."><meta property="og:url" content="https://www.kimavocat.com/space-watch/"><meta property="og:image" content="https://www.kimavocat.com/space-watch/preview.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&family=Pinyon+Script&display=swap">
+<style>
+:root{--sky:#101114;--ink:#15181c;--dial:#eef0ec;--hot:#ff4a1c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--sky);color:#fff;font:17px/1.5 "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;overflow-x:clip;transition:background .5s}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:500;font-size:34px;line-height:1.05}h3{font-size:20px;font-weight:600}
+p{max-width:66ch}a{color:inherit}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button,select,input[type=number],input[type=datetime-local]{font:500 16px "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;min-height:44px;border-radius:10px;border:1px solid #ffffff8c;background:#0000004d;color:#fff;padding:6px 14px}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:default}option{color:#15181c;background:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#hd{display:flex;justify-content:space-between;align-items:center;gap:12px}#hd a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #ffffff99;border-radius:8px;color:#fff;font-weight:500;text-decoration:none}#hd a:focus-visible{outline:3px solid #ff4a1c;outline-offset:2px}</style></head><body>
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px clamp(24px,4vw,60px);align-items:start}
+#w{display:block;width:100%;max-width:560px;margin:14px auto 0}#w text{font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;text-anchor:middle;dominant-baseline:central}
+.push{cursor:pointer}.push:active{transform:translateY(5px)}
+#now{font-size:clamp(68px,10.5vw,112px);font-weight:500;line-height:1;font-variant-numeric:tabular-nums}#date{font-size:clamp(26px,3.4vw,36px);font-weight:500;line-height:1.15;margin-top:8px}#doy{color:#c3c9cd;margin-top:4px}#zone{margin-top:14px}#utc{font-variant-numeric:tabular-nums;color:#c3c9cd}#w .scr{font-family:"Pinyon Script","Snell Roundhand","Apple Chancery",cursive}#w .ser{font-family:"Cormorant Garamond",Garamond,Georgia,serif;font-variant-numeric:lining-nums}#ib:focus{outline:none}#ib:focus-visible{stroke:#15181c;stroke-width:5}#rec{margin-top:26px;border-top:1px solid #ffffff66;padding-top:18px}#rec h2{font-size:27px;margin-bottom:6px}#rec label{display:block;margin:14px 0}#rf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}#rf .w{grid-column:1/-1}#rec input{width:100%;margin-top:4px;font:500 16px "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;min-height:44px;border-radius:10px;border:1px solid #ffffff8c;background:#0000004d;color:#fff;padding:6px 12px}#rec p+div,#ru p{margin-bottom:12px}#rm{margin-top:10px}#owner{margin-top:22px;border-top:1px solid #ffffff66;padding-top:18px}#owner h2{font-size:27px;margin-bottom:6px}#of{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin:16px 0}#of label{display:block}#of input{width:100%;margin-top:4px;font:500 16px "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;min-height:44px;border-radius:10px;border:1px solid #ffffff8c;background:#0000004d;color:#fff;padding:6px 12px}#mr{text-align:center;margin:10px auto 0;color:#e6eaec;font-variant-numeric:tabular-nums;max-width:none}#mech .hit{fill:transparent;cursor:grab;touch-action:none}#mech .tap{fill:transparent;cursor:pointer}#mech .tap:focus-visible{stroke:#d9431e;stroke-width:6}#mode button{flex:1;min-width:150px;max-width:230px}#face button,#bp button{flex:1;max-width:190px;padding-inline:8px}#bp button[aria-pressed=true]{background:#fff;color:var(--ink)}#face button[aria-pressed=true],#mode button[aria-pressed=true],#zone button[aria-pressed=true]{background:#fff;color:var(--ink)}
+#sw{font-size:40px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums;margin:22px 0 12px;border-top:1px solid #ffffff66;padding-top:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row button{min-width:88px}
+#go{background:#fff;color:var(--ink);border-color:#fff;font-weight:600}
+#laps{margin:10px 0 0;padding:0;list-style:none;font-variant-numeric:tabular-nums;max-height:132px;overflow:auto}#laps li{display:flex;justify-content:space-between;border-top:1px solid #ffffff4d;padding:4px 0}
+.set{margin-top:22px;border-top:1px solid #ffffff66;padding-top:16px}.set .row{margin-bottom:10px}#pl button{min-width:0}
+#pl button[aria-pressed=true]{background:#fff;color:var(--ink)}
+label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:500}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
+input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#ffffff73}input::-moz-range-track{height:6px;border-radius:3px;background:#ffffff73}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:var(--hot);border:3px solid #fff}
+input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--hot);border:3px solid #fff}
+#mass{width:96px}
+@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="band"><div class="in top">
+<div><div id="hd"><h1>Space watch</h1><a href="manual/">Manual</a></div><svg id="w" viewBox="-222 -262 444 524" role="img" aria-label="Watch over a live view of Earth from space, showing the time, weekday, day, month and year"></svg><div class="row" id="face" role="group" aria-label="Watch face" style="justify-content:center;margin-top:12px"><button type="button" data-f="0">Hands</button><button type="button" data-f="1">Flip side</button><button type="button" data-f="2">Mechanical</button></div><div class="row" id="bp" role="group" aria-label="Back of the watch" style="justify-content:center;margin-top:8px"><button type="button" data-p="0">Movement</button><button type="button" data-p="1">Identity</button><button type="button" data-p="2">Emergency</button></div><p id="mr" aria-live="off"></p><form id="owner" autocomplete="off"><h2>Owner details</h2><p>These show on the back of the watch. They stay in this browser and are never saved in the page, so people you share it with won’t see them. Anyone using this unlocked device can.</p><div id="of"></div><div class="row"><button type="button" id="oid">New ID number</button><button type="button" id="oclr">Clear everything</button><span id="omsg" role="status"></span></div></form>
+<form id="rec" autocomplete="off"><h2>Private record</h2><p>Linked to ID <b id="rid"></b>. It never shows on the watch. It is encrypted with your passcode and kept only in this browser. If you forget the passcode, nobody can recover it.</p>
+<div id="rl"><label for="rp"><span id="rpl"></span><input id="rp" type="password" autocomplete="off" minlength="8"></label><div class="row"><button id="ro" type="submit"></button></div></div>
+<div id="ru"><div id="rf"></div><p>For social security, keep only the last four digits. They help match you to an official file and give away far less than the full number.</p><div class="row"><button id="rs" type="submit">Save and lock</button><button id="rk" type="button">Lock without saving</button></div></div><p id="rm" role="status"></p></form><div class="row" id="mode" role="group" aria-label="Arcs on the dial" style="justify-content:center;margin-top:8px"><button type="button" data-m="1">Gravity, sunrise, mission</button><button type="button" data-m="0">Pressure, speed, weight</button></div></div>
+<div>
+<div id="now"></div><p id="date"></p><p id="doy"></p><div class="row" id="zone" role="group" aria-label="Time shown on the watch"><button type="button" data-u="">Earth, local</button><button type="button" data-u="UTC">Space station, UTC</button></div><label for="tz" style="margin-top:10px">Time zone <select id="tz" style="flex:1;max-width:300px"></select></label><p id="utc" style="margin-top:8px"></p>
+<div id="sw" role="timer" aria-label="Stopwatch">0:00.00</div>
+<div class="row"><button id="go" type="button">Start</button><button id="lap" type="button">Lap</button><button id="zero" type="button">Reset</button></div>
+<ol id="laps"></ol>
+<div class="row" style="margin-top:12px"><label for="dist">Timed over <select id="dist"><option value="100">100 m</option><option value="400">400 m</option><option value="1000" selected>1 km</option><option value="1609.344">1 mile</option></select></label><span id="tach"></span></div>
+<div class="set"><div class="row" id="pl" role="group" aria-label="Place"></div>
+<label for="alt">Altitude <output id="ao" for="alt"></output></label><input id="alt" type="range" min="0" max="1" step="0.001">
+<label for="dep">Depth in water <output id="dpo" for="dep"></output></label><input id="dep" type="range" min="0" max="1" step="0.001">
+<label for="spd">Speed <output id="so" for="spd"></output></label><input id="spd" type="range" min="0" max="1" step="0.001">
+<label for="mass">Your weight on Earth, in kg (70 is an example)<input id="mass" type="number" min="1" max="400" step="0.5" value="70" inputmode="decimal"></label>
+<label for="launch" style="margin-top:10px;flex-wrap:wrap">Mission started <input id="launch" type="datetime-local" step="1"></label><div class="row" style="justify-content:flex-end;margin-top:8px"><button id="lnow" type="button">Start mission now</button></div>
+<label for="city" style="margin-top:2px">Sunrise on Earth for <select id="city"></select></label></div>
+</div></div></section>
+
+<style>
+.nums{background:var(--dial);color:var(--ink)}.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:28px clamp(20px,3vw,44px)}.nums .four{margin-top:24px;gap:34px clamp(16px,3vw,44px)}@media(max-width:600px){.nums .four{grid-template-columns:repeat(2,minmax(0,1fr))}.nums .four b{font-size:23px!important}.nums h3{font-size:17px}.nums p{font-size:16px;line-height:1.35}}
+.four b{display:block;font-size:clamp(28px,2.7vw,32px);font-weight:500;white-space:nowrap;line-height:1.05;font-variant-numeric:tabular-nums}
+</style>
+<section class="band nums"><div class="in"><h2 id="where"></h2><div class="four">
+<div class="wet"><h3>Depth</h3><b id="dz1"></b><p id="dz2"></p></div>
+<div class="wet"><h3>Breadth of the water</h3><b id="wb1"></b><p id="wb2"></p></div>
+<div><h3>Gravity here</h3><b id="n1"></b><p id="n2"></p></div>
+<div><h3>Felt g-force</h3><b id="u1"></b><p id="u2"></p></div>
+<div><h3>Weight</h3><b id="g1"></b><p id="g2"></p></div>
+<div><h3>Speed</h3><b id="v1"></b><p id="v2"></p></div>
+<div><h3 id="rh">Next sunrise or sunset</h3><b id="r1"></b><p id="r2"></p></div>
+<div><h3>Mission time</h3><b id="k1"></b><p id="k2"></p></div>
+<div><h3>Signal delay to Earth</h3><b id="l1"></b><p id="l2"></p></div>
+<div><h3>Time drift</h3><b id="t1"></b><p id="t2"></p></div>
+<div><h3>Pressure around you</h3><b id="p1"></b><p id="p2"></p></div>
+<div><h3>Oxygen to breathe</h3><b id="o1"></b><p id="o2"></p></div>
+<div><h3>Temperature outside</h3><b id="c1"></b><p id="c2"></p></div>
+<div><h3>Radiation</h3><b id="x1"></b><p id="x2"></p></div>
+</div></div></section>
+
+<style>.how{background:var(--ink)}.how .four{margin-top:22px}.how p{color:#cfd3d6}</style>
+<section class="band how"><div class="in"><h2>How to read it</h2><div class="four">
+<div><h3>Time and date</h3><p>White hands give hours and minutes, and the blue dot on the rim gives seconds. The window spells out weekday, day, month and year. The month also lights up in orange.</p></div>
+<div><h3>Flip side</h3><p>Turns the watch over. The movement runs behind glass, and the ring carries the owner’s name, ID number and role. Tap the back to close an engraved cover with the identity cards, then the emergency cards. The ID number is the key to a private, passcode-locked record. It means nothing outside this browser: no outside service can look it up. The movement is a drawing, not a working calibre. It is not a certified medical ID, so carry a real one if you need it.</p></div>
+<div><h3>Mechanical face</h3><p>Drag the city ring to change the time zone. Drag the crown up or down to change the place, or tap it first for altitude, then speed. Tap the Earth, the gauges or the date window. The gears are drawn to turn, not as a real gear train. The small black marker on the rim gives seconds.</p></div>
+<div><h3>Time zones</h3><p> Both faces show Earth time; UTC is the time the space station crew live by.</p></div>
+<div><h3>Earth</h3><p>NASA satellite imagery, turned to the time zone you choose, or to Greenwich in UTC. Sunlight falls where it really does now, city lights show at night, and the view redraws every minute. The pictures are cloud-free composites, not a live camera.</p></div>
+<div><h3>Stopwatch</h3><p>Press start and an orange hand appears to count seconds. The two buttons on top of the case work too: left starts and stops, right laps or resets.</p></div>
+<div><h3>Limits</h3><p>A web page cannot read your phone’s barometer or GPS, so you set altitude and speed yourself. Pressure is the standard atmosphere, not today’s weather. Weight and time drift ignore Earth’s rotation. The time is only as exact as your device’s clock.</p></div>
+<div><h3>Water</h3><p>Pick an ocean, or slide the depth. Depth, breadth and pressure then lead the readings. Values for other worlds are estimates from models, because nobody has reached those seas. Never use this watch to plan or run a dive.</p></div>
+</div><p style="margin-top:24px">The buttons under the watch switch its blue arcs. The mission arc fills once a day, the sunrise arc fills as the moment nears, and the speed arc is logarithmic, ending at the speed of light. Clocks, gravity, signal delay and sunrise are calculated. Cabin air, radiation, and temperatures in orbit, on the Moon and on Mars are typical published values, not live readings. The starship is imaginary.</p><h3 style="margin-top:28px">Open data behind it</h3><ul style="padding-left:20px;margin:8px 0 0;color:#cfd3d6"><li><a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">NASA Blue Marble: Next Generation</a>: Earth by day. Credit: NASA Earth Observatory</li><li><a href="https://svs.gsfc.nasa.gov/gallery/earthat-night-imagery/">NASA Black Marble</a>: city lights. Credit: NASA Goddard Space Flight Center</li><li><a href="https://ntrs.nasa.gov/search.jsp?R=19770009539">NASA Technical Reports: U.S. Standard Atmosphere, 1976</a>: air pressure and temperature</li><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html">NASA Moon fact sheet</a>: Moon gravity and air pressure; Earth’s mass and radius</li><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html">NASA Mars fact sheet</a>: Mars gravity, air, temperature and day length</li><li><a href="https://oceanexplorer.noaa.gov/facts/ocean-depth.html">NOAA: how deep is the ocean</a>: deepest point and average depth</li><li><a href="https://oceanexplorer.noaa.gov/explainers/marine-life.html">NOAA Ocean Exploration</a>: light, temperature and pressure with depth</li><li><a href="https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts">NASA Europa facts</a>: ice and ocean depth</li><li><a href="https://www.nasa.gov/press/2014/april/nasa-space-assets-detect-ocean-inside-saturn-moon/">NASA on Enceladus’ ocean</a>: ice and ocean depth</li><li><a href="https://news.cornell.edu/node/320797">Cornell on Titan’s Kraken Mare</a>: depth and composition</li><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html">NASA Jupiter and Saturn moon fact sheets</a>: mass and size, used for gravity</li><li><a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">JPL planet positions</a>: distance to Mars, Jupiter and Saturn, good enough for the delay in minutes</li><li><a href="https://science.nasa.gov/wp-content/uploads/2024/01/lrolitho7temperaturevariation27may2014.pdf">NASA Lunar Reconnaissance Orbiter</a>: Moon temperatures</li><li><a href="https://www.nasa.gov/wp-content/uploads/2023/12/ochmo-tb-003-habitable-atmosphere.pdf">NASA Habitable atmosphere brief</a>: oxygen and sea-level air</li><li><a href="https://www.nasa.gov/?p=841628">NASA Carbon dioxide brief</a>: the 3 mmHg limit</li><li><a href="https://ntrs.nasa.gov/api/citations/20250006168/downloads/ASCEND%20Simonsen%20draft%201.pdf">NASA space radiation paper</a>: dose on the space station</li><li><a href="https://www.nasa.gov/sites/default/files/atoms/files/radiation_protection_technical_brief_ochmo.pdf">NASA radiation brief</a>: the 600 mSv career limit</li><li><a href="https://www.jpl.nasa.gov/images/pia17600-radiation-measurements-on-mars/">JPL Curiosity radiation</a>: dose on Mars</li><li><a href="https://www.science.org/doi/10.1126/sciadv.aaz1334">Science Advances, 2020</a>: dose on the Moon</li><li><a href="https://www.astronomy.com/space-exploration/radiation-measured-by-curiosity-on-voyage-to-mars-has-implications-for-future-human-missions/">Astronomy magazine</a>: dose between Earth and Mars, measured by Curiosity</li><li><a href="https://www.spacedaily.com/news/iss-01n.html">SpaceDaily report</a>: space station outside temperatures</li><li><a href="https://www.nist.gov/node/1899781">NIST: time on Mars</a>: clock drift on Mars, an average that can shift by 226 microseconds a day</li></ul></div></section>
+<p style="margin-top:28px;font-size:15px">© 2027 Habbine Estelle Kim · <a href="../tools.html">Polymathic Playground</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license noopener" target="_blank">CC BY-NC 4.0</a>. NASA images and data remain under their own terms.</p></main>
+<script>
+{
+const $=i=>document.getElementById(i),C=299792458,GM=3.986004418e14,RE=6.371e6,G0=9.80665,rad=Math.PI/180;
+// Seas of this world and others. g from NASA mass and radius; lid = pressure at the top of the liquid, bar
+const WA={wsea:{n:'Earth’s ocean',g:9.81,lid:1.01325,max:10935,rho:1025},weur:{n:'Europa’s ocean',g:1.315,ice:20,lid:920*1.315*2e4/1e5,max:1e5,rho:1030},wenc:{n:'Enceladus’ ocean',g:.1135,ice:35,lid:920*.1135*3.5e4/1e5,max:1e4,rho:1010},wtit:{n:'Titan’s sea',g:1.354,lid:1.5,max:300,rho:550}};
+// Pressure in bar at a depth in metres. Seawater is fitted to the UNESCO depth and pressure check value
+const wbar=(k,z)=>WA[k].lid+(k=='wsea'?z*(1.0057+2.46e-6*z)/10:WA[k].rho*WA[k].g*z/1e5);
+const PL=[['Sea level',0,0],['Everest summit',8849,0],['Airliner',11000,900],['Supersonic jet',18000,2150],['High balloon',39000,0],['Space station',420000,27576],['Moon',0,0,'moon'],['Mars',0,0,'mars'],['Starship',0,.8*C*3.6,'ship'],['Reef',0,0,'wsea',20],['Deepest ocean',0,0,'wsea',10935],['Europa’s ocean',0,0,'weur',10000],['Enceladus’ ocean',0,0,'wenc',5000],['Titan’s sea',0,0,'wtit',100]];
+const isP=p=>p[1]==s.h&&p[2]==s.v&&(p[3]||'')==s.body&&(p[4]||0)==(WA[s.body]?s.dp:0);
+let s={dp:0,z:2,h:420000,v:27576,body:'',m:70,run:0,t0:0,acc:0,laps:[],dist:1000,tz:'',flip:0,mode:1,launch:+new Date(new Date().getFullYear(),0,1),own:0,city:''};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const n=(v,d=0)=>v.toLocaleString('en-GB',{maximumFractionDigits:d,minimumFractionDigits:0});
+// U.S. Standard Atmosphere 1976: base height m, pressure Pa, temperature K, lapse K/m
+const L=[[0,101325,288.15,-.0065],[11000,22632.06,216.65,0],[20000,5474.889,216.65,.001],[32000,868.0187,228.65,.0028],[47000,110.9063,270.65,0],[51000,66.93887,270.65,-.0028],[71000,3.95642,214.65,-.002]];
+function air(h){if(h>86000)return[0,0];const H=6356766*h/(6356766+h),[b,P,T,l]=L.filter(a=>H>=a[0]).pop(),t=T+l*(H-b),k=G0*.0289644/8.31446;return[(l?P*(T/t)**(k/l):P*Math.exp(-k*(H-b)/T))/100,t]}
+function calc(){const v=s.v/3.6,r=RE+s.h;
+ if(WA[s.body])return{p:1000*wbar(s.body,s.dp),T:0,f:Math.max(0,1-WA[s.body].rho/985)*WA[s.body].g/G0,d:s.body=='wsea'?-9.81*s.dp/C**2:0};
+ if(s.body=='moon')return{p:0,T:0,f:1.62/G0,d:56e-6/86400};if(s.body=='mars')return{p:6.36,T:0,f:3.73/G0,d:477e-6/86400};if(s.body=='ship')return{p:0,T:0,f:0,d:Math.sqrt(1-.64)-1};
+ const[p,T]=air(s.h);return{p,T,f:Math.max(0,GM/r**2-v*v/r)/(GM/RE**2),d:GM/C**2*(1/RE-1/r)-v*v/(2*C*C)}}
+const pol=(r,a)=>[r*Math.sin(a*rad),-r*Math.cos(a*rad)].map(x=>x.toFixed(2)).join(' ');
+const arc=(r,a,b)=>`M${pol(r,a)}A${r} ${r} 0 0 ${b>a?1:0} ${pol(r,b)}`;
+const GA={p:[-118,-62],v:[-48,48],g:[62,118]},MO='JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ');
+// Split-flap cards: x, y, width, height, type size
+const FL={},now0={};for(let i=0;i<5;i++)FL['r'+i]=[-52,-91+i*38,184,33,25];
+// Owner details: two pages of five. Kept only in this browser, never in the page's own files.
+const ID=[['Identity',[['name','Name'],['num','ID number'],['role','Role'],['nat','Nationality'],['mis','Mission']]],['Emergency',[['blood','Blood type'],['all','Allergies'],['med','Medicines'],['con','Contact'],['tel','Phone']]]];
+let own={},idp=0;try{own=JSON.parse(localStorage.getItem('spacewatch-owner'))||{}}catch{}
+function flap(k){const[x,y,w,H,fs]=FL[k],cy=y+H/2,half=(n,top)=>`<g clip-path="url(#c${top?'t':'b'}${k})"><rect x="${x}" y="${y}" width="${w}" height="${H}" rx="${H>60?9:5}" fill="${top?'#fbfaf7':'#f1efe9'}" stroke="#17181a" stroke-width="1.100"/><text id="${n}" x="${x+w/2}" y="${cy+fs*.04}" font-size="${fs}" font-weight="500" class="ser" fill="#17181a"></text></g>`;
+ return`<clipPath id="ct${k}"><rect x="${x}" y="${y}" width="${w}" height="${H/2}"/></clipPath><clipPath id="cb${k}"><rect x="${x}" y="${cy}" width="${w}" height="${H/2}"/></clipPath>${half('T'+k,1)}${half('B'+k,0)}<g id="A${k}">${half('a'+k,1)}</g><g id="Z${k}">${half('z'+k,0)}</g><path d="M${x} ${cy}h6M${x+w} ${cy}h-6" stroke="#17181a" stroke-width="1.200"/>`}
+function flipTo(k,v,t){const o=now0[k],q=i=>$(i+k),cy=FL[k][1]+FL[k][3]/2,sc=(i,a)=>{q(i).style.display=a>0?'':'none';q(i).setAttribute('transform',`translate(0 ${cy}) scale(1 ${Math.max(a,.001).toFixed(3)}) translate(0 ${-cy})`)};
+ if(!o||o.v!=v){const was=o?o.v:v;now0[k]={v,t:o&&!calm?t:-1e9};{const fs=x=>Math.min(FL[k][4],FL[k][2]*1.95/Math.max(1,x.length),FL[k][2]*2.05/Math.max(1,x.length)).toFixed(1);for(const i of['T','z'])q(i).setAttribute('font-size',fs(v));for(const i of['B','a'])q(i).setAttribute('font-size',fs(was))}q('T').textContent=q('z').textContent=v;q('B').textContent=q('a').textContent=was}
+ const p=Math.min(1,(t-now0[k].t)/420);if(now0[k].done&&p==1&&o&&o.v==v)return;sc('A',p<.5?1-4*p*p:0);sc('Z',p<.5?0:1-4*(1-p)**2);if(p==1){q('B').textContent=v;q('B').setAttribute('font-size',q('T').getAttribute('font-size'));now0[k].done=1}}
+function idcards(t){const[ti,F]=ID[idp];$('it').textContent=ti;$('ih').textContent=own.name?idp?'Open the cover':'Emergency':'Add your details below';F.forEach(([k,l],i)=>{$('il'+i).textContent=l;flipTo('r'+i,own[k]||'–',t+i*-0)});const a=ti+'. '+F.map(([k,l])=>l+': '+(own[k]||'not given')).join(', ')+(idp?'. Tap to see the movement.':'. Tap for emergency details.');if($('ib').getAttribute('aria-label')!=a)$('ib').setAttribute('aria-label',a)}
+// Back of the watch: movement behind glass, owner's details engraved on the ring, and a hinged cover with the cards
+const BG=[['g1',-235,-165,118,1],['g3',-88,-262,44,-1],['g2',70,-285,112,1],['g6',-265,205,106,-1],['g8',-40,330,98,1]];let cov=0;
+function back(){if($('bR'))return;const sq=(n,z)=>`<image href="mech/${n}.webp" x="${-z}" y="${-z}" width="${2*z}" height="${2*z}"/>`,ra=(r,a,b,f)=>`M${pol(r,a)}A${r} ${r} 0 0 ${f} ${pol(r,b)}`;
+ $('bk').innerHTML=`<g transform="scale(.275)"><g transform="scale(-1 1)">${[-1,1].map(q=>`<g transform="translate(${q*546} -596) rotate(${q*24})"><image href="mech/pusher.webp" x="-80" y="-150" width="160" height="160"/></g>`).join('')}<g transform="translate(735 0)"><rect x="18" y="-104" width="112" height="208" rx="16" fill="#fff"/>${[...Array(15)].map((_,i)=>{const a=(i+.5)*12*rad;return`<path d="M24 ${(-100*Math.cos(a)).toFixed(1)}H110" stroke="#17181a" stroke-width="${(7-5*Math.sin(a)+2*Math.sin(a)).toFixed(1)}"/>`}).join('')}<rect x="18" y="-104" width="112" height="208" rx="16" fill="none" stroke="#17181a" stroke-width="5"/></g>${sq('base',880)}</g>
+ <circle r="700" fill="#fff"/>${sq('b_under',540)}${BG.map(([n,x,y,q])=>`<g transform="translate(${x} ${y})"><g id="b_${n}">${sq(n,Math.trunc(q*1.08)+2)}</g></g>`).join('')}<g transform="translate(215 255)"><g id="bW">${sq('balance',150)}</g></g>${sq('b_over',540)}${sq('b_cock',540)}<g id="bR">${sq('b_ring',712)}
+ <path id="bt" d="${ra(590,-58,58,1)}" fill="none"/><path id="bb" d="${ra(640,238,122,0)}" fill="none"/><text class="scr" fill="#17181a" style="dominant-baseline:auto"><textPath href="#bt" startOffset="50%" id="bT"></textPath></text><text class="ser" font-weight="600" letter-spacing="1.500" fill="#17181a" style="dominant-baseline:auto"><textPath href="#bb" startOffset="50%" id="bB"></textPath></text></g>
+ <circle id="bH" r="700" fill="transparent" style="cursor:pointer"/></g><g id="bC"></g>`;
+ $('bC').append($('flip'));$('bH').onclick=()=>page(1)}
+// 0 shows the movement, 1 identity, 2 emergency
+let bpg=0;const page=n=>{bpg=n;if(n)idp=n-1;document.querySelectorAll('#bp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==n))};
+function bframe(t,dt){const on=Object.values(own).some(Boolean),J=(...a)=>a.map(k=>own[k]).filter(Boolean).join('  ·  '),top=own.name||'Space Watch',bot=own.name?J('num','role'):own.num||'';
+ for(const[i,x]of[['bT',top],['bB',bot]])if($(i).textContent!=x){$(i).textContent=x;$(i).parentNode.setAttribute('font-size',Math.min(i=='bT'?104:58,1080/Math.max(1,x.length)/(i=='bT'?.42:.46)).toFixed(0))}
+ if(!calm){BG.forEach(([n,,,q,w])=>$('b_'+n).setAttribute('transform',`rotate(${(w*t/1e3*1400/q%360).toFixed(2)})`));$('bW').setAttribute('transform',`rotate(${(135*Math.sin(t/1e3*Math.PI*3)).toFixed(1)})`)}
+ const go=bpg?1:0;cov=calm?go:cov+Math.sign(go-cov)*Math.min(Math.abs(go-cov),dt*3.2);const e=cov*cov*(3-2*cov),c=$('bC');c.style.display=cov?'':'none';c.setAttribute('transform',`translate(-194 0) scale(${Math.max(e,.001).toFixed(3)} 1) translate(194 0) scale(1.04)`)}
+let wasFlip=null,bLast=0;
+const face=()=>{const turn=wasFlip!=null&&(wasFlip==1)!=(s.flip==1)&&!calm&&$('w').animate;wasFlip=s.flip;if(!turn){side();return}const o={duration:190,easing:'ease-in',fill:'forwards'},a=$('w').animate([{transform:'perspective(900px) rotateY(0)'},{transform:'perspective(900px) rotateY(90deg)'}],o);a.onfinish=()=>{side();a.cancel();$('w').animate([{transform:'perspective(900px) rotateY(-90deg)'},{transform:'perspective(900px) rotateY(0)'}],{duration:240,easing:'ease-out'})}};
+// Private record: AES-GCM, key stretched from the passcode. Only ciphertext is ever stored.
+const RF=[['dob','Date of birth','date'],['pob','Place of birth'],['addr','Home address','text',1],['ptel','Personal phone','tel'],['mail','Email','email'],['ec1','Emergency contact'],['ec1t','Their phone','tel'],['rel','Their relationship to you'],['doc','Doctor and phone'],['ins','Health insurer'],['note','Other notes','text',1]];
+const B64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),U64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));let rKey=null,rSalt=null,rIdle=0;
+const rGet=()=>{try{return JSON.parse(localStorage.getItem('spacewatch-record'))}catch{return null}};
+async function rDerive(p,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+function lock(){rKey=rSalt=null;if(!$('rf'))return;RF.forEach(([k])=>{const e=$('r_'+k);if(e)e.value=''});$('rp').value='';rview()}
+function rview(){const has=rGet(),open=!!rKey;$('rl').style.display=open?'none':'';$('ru').style.display=open?'':'none';$('rpl').textContent=has?'Passcode':'Choose a passcode, 8 characters or more';$('ro').textContent=has?'Unlock':'Create private record';$('rid').textContent=own.num||'not set'}
+const newId=()=>{const A='23456789ABCDEFGHJKMNPQRSTVWXYZ',b=crypto.getRandomValues(new Uint8Array(64)),o=[...b].filter(x=>x<240).slice(0,8).map(x=>A[x%30]).join('');return'SW-'+o.slice(0,4)+'-'+o.slice(4)};
+const side=()=>{$('owner').style.display=$('rec').style.display=s.flip==1?'':'none';if(s.flip!=1)lock();const m=s.flip==2,k=s.flip==1,pl=m||k;$('old').style.display=pl?'none':'';$('mech').style.display=m?'':'none';$('bk').style.display=k?'':'none';$('w').setAttribute('viewBox',pl?'-250 -242 500 484':'-222 -262 444 524');$('w').style.background=pl?'#fff':'';$('w').style.borderRadius=pl?'14px':'';$('mr').style.display=m?'':'none';$('bp').style.display=k?'':'none';if(m)mech();if(k)back();
+ $('ana').style.display=s.flip==1?'none':'';$('flip').style.display=s.flip==1?'':'none';$('mode').style.display=s.flip==1?'none':'';document.querySelectorAll('#face button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==s.flip))};
+function build(){let t='',stars='';
+ for(let i=0;i<110;i++){const a=i*137.508,q=82+((i*61)%100);stars+=`<circle cx="${pol(q,a).split(' ')[0]}" cy="${pol(q,a).split(' ')[1]}" r="${.5+(i*7%5)*.22}" fill="#fff" opacity="${.3+(i*3%6)*.1}"/>`}
+ for(let i=0;i<60;i++)t+=`<path d="M${pol(i%5?173:168,i*6)}L${pol(179,i*6)}" stroke="#fff" stroke-width="${i%5?1:4}"/>`;
+ MO.forEach((m,i)=>{const[x,y]=pol(148,(i+1)*30).split(' ');t+=`<g id="m${i}" transform="translate(${x} ${y})"><rect x="-21" y="-12" width="42" height="24" rx="12" fill="none"/><text font-size="16" font-weight="500" fill="#c3c9cd">${m}</text></g>`});
+ for(const k in GA){const[a,b]=GA[k];t+=`<path d="${arc(126,a,b)}" fill="none" stroke="#454b50" stroke-width="4"/><path id="a${k}" fill="none" stroke="#7fd0ff" stroke-width="4"/><path id="l${k}" d="${arc(107,a-25,b+25)}" fill="none"/><text font-size="15" font-weight="500" fill="#fff" stroke="#0a0b0d" stroke-width="4" paint-order="stroke" style="dominant-baseline:auto"><textPath href="#l${k}" startOffset="50%" id="d${k}"></textPath></text>`}
+ $('w').innerHTML=`<defs><linearGradient id="ti" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9dbda"/><stop offset=".5" stop-color="#9da2a3"/><stop offset="1" stop-color="#6e7476"/></linearGradient><linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#2b3136"/><stop offset=".5" stop-color="#454d54"/><stop offset="1" stop-color="#22272b"/></linearGradient></defs><g id="old">
+ <path d="M-112 -262H112L124 -170H-124ZM-112 262H112L124 170H-124Z" fill="url(#st)"/><path d="M-98 -262L-108 -190M98 -262L108 -190M-98 262L-108 190M98 262L108 190" stroke="#8d9599" stroke-width="2" stroke-dasharray="8 6"/>
+ <g class="push" id="b1"><rect x="-176" y="-240" width="56" height="66" fill="transparent"/><rect x="-164" y="-218" width="38" height="42" rx="8" fill="url(#ti)"/><rect x="-164" y="-218" width="38" height="5" rx="2.5" fill="#ff4a1c"/></g><g class="push" id="b2"><rect x="120" y="-240" width="56" height="66" fill="transparent"/><rect x="126" y="-218" width="38" height="42" rx="8" fill="url(#ti)"/><rect x="126" y="-218" width="38" height="5" rx="2.5" fill="#eef0ec"/></g>
+ <path d="M0 -212C150 -212 212 -150 212 0S150 212 0 212S-212 150 -212 0S-150 -212 0 -212Z" fill="url(#ti)"/><path d="M0 -206C146 -206 206 -146 206 0S146 206 0 206S-206 146 -206 0S-146 -206 0 -206Z" fill="none" stroke="#f3f4f3" stroke-opacity=".6" stroke-width="1.5"/>
+ <circle r="191" fill="#3a4043"/><circle r="186" fill="#0a0b0d"/>${stars}<clipPath id="cd"><circle r="186"/></clipPath><g clip-path="url(#cd)"><image id="earth" x="-92" y="-92" width="184" height="184"/></g><g id="ana">${t}
+ <g id="dd" role="img"><rect x="-34" y="97" width="68" height="18" rx="2" fill="#14171a" stroke="url(#ti)" stroke-width="1"/><path d="M-9 97.5V114.5" stroke="#9da2a3" stroke-width=".7"/><text id="ddd" x="-21.5" y="106.4" font-size="15" font-weight="500" fill="#e4e7e6"></text><text id="ddy" x="12.5" y="106.4" font-size="15" font-weight="500" fill="#e4e7e6"></text></g><g id="hh"><path d="M-3.5 16L-5 -74L0 -88L5 -74L3.5 16Z" fill="#fff" stroke="#0a0b0d" stroke-width="1.5"/></g><g id="mh"><path d="M-2.5 20L-3.8 -146L0 -162L3.8 -146L2.5 20Z" fill="#fff" stroke="#0a0b0d" stroke-width="1.5"/></g>
+ <g id="ss"><circle cy="-174" r="5" fill="#7fd0ff" stroke="#0a0b0d" stroke-width="1.500"/></g>
+ <g id="cs"><path d="M0 34V-166" stroke="#ff4a1c" stroke-width="2.500"/></g><circle r="6" fill="#fff"/><circle r="2.5" fill="#0a0b0d"/></g><g id="flip"><image href="mech/b_cover.webp" x="-188.3" y="-188.3" width="376.6" height="376.6"/><text id="it" y="-119" font-size="39" fill="#17181a" class="scr"></text>${Object.keys(FL).map(flap).join('')}${Object.keys(FL).map((k,i)=>`<text id="il${i}" x="-64" y="${-74+i*38}" font-size="18" font-weight="600" fill="#17181a" class="ser" style="text-anchor:end"></text>`).join('')}<path d="M-52 113H-8M8 113H52M0 108L5 113L0 118L-5 113Z" fill="none" stroke="#17181a" stroke-width="1.1"/><text y="134" font-size="18" font-weight="500" fill="#17181a" class="ser" id="ih"></text><circle id="ib" r="186" fill="transparent" style="cursor:pointer" role="button" tabindex="0"/></g></g><g id="mech"></g><g id="bk"></g>`}
+// NASA Blue Marble (day) and Black Marble (city lights), equirectangular, 2048x1024
+const TW=2048,TH=1024;let day0,night0;
+async function tex(u){const b=await createImageBitmap(await(await fetch(u)).blob()),c=document.createElement('canvas');c.width=TW;c.height=TH;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(b,0,0,TW,TH);return g.getImageData(0,0,TW,TH).data}
+// Point on Earth with the Sun overhead (low-precision almanac formula, good to a fraction of a degree)
+function sun(t){const d=t/864e5-10957.5,g=(357.529+.98560028*d)*rad,q=280.459+.98564736*d,l=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*rad,e=23.439*rad,ra=Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l))/rad,gm=280.46062+360.98564737*d;return[Math.asin(Math.sin(e)*Math.sin(l)),((ra-gm)%360+540)%360-180]}
+function earth(){if(!day0)return;const N=640,R=N/2*84/92,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),im=g.createImageData(N,N),o=im.data;
+ const lo0=off(Date.now())/4*rad,la0=25*rad,[sd,sl]=sun(Date.now()),sx=Math.cos(sd)*Math.cos(sl*rad),sy=Math.cos(sd)*Math.sin(sl*rad),sz=Math.sin(sd),S=Math.sin(la0),K=Math.cos(la0);
+ const at=(T,u,v,m)=>{const x=Math.floor(u),y=Math.min(TH-2,Math.max(0,Math.floor(v))),a=u-x,b=Math.min(1,Math.max(0,v-y)),x0=(x+TW)%TW,x1=(x0+1)%TW,i=y*TW,k=i+TW;return(T[(i+x0)*4+m]*(1-a)+T[(i+x1)*4+m]*a)*(1-b)+(T[(k+x0)*4+m]*(1-a)+T[(k+x1)*4+m]*a)*b};
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=(i+.5-N/2)/R,y=-(j+.5-N/2)/R,q=x*x+y*y,k=(j*N+i)*4;
+  if(q>=1){const D=Math.sqrt(q),gl=Math.max(0,1-(D-1)/.085),lit=.35+.65*Math.max(0,Math.min(1,.5+(x*(-Math.sin(lo0)*sx+Math.cos(lo0)*sy)+y*(-S*Math.cos(lo0)*sx-S*Math.sin(lo0)*sy+K*sz))/D));o[k]=110;o[k+1]=185;o[k+2]=255;o[k+3]=gl*gl*170*lit;continue}
+  const z=Math.sqrt(1-q),la=Math.asin(y*K+z*S),lo=lo0+Math.atan2(x,z*K-y*S),L=Math.cos(la)*(Math.cos(lo)*sx+Math.sin(lo)*sy)+Math.sin(la)*sz;
+  const u=(((lo/rad+180)%360+360)%360)/360*TW-.5,v=(90-la/rad)/180*TH-.5,f=Math.min(1,Math.max(0,(L+.1)/.2)),b=f*(.55+.75*Math.sqrt(Math.max(0,L))),rim=(1-z)**3*.55*f;
+  for(let m=0;m<3;m++)o[k+m]=Math.min(255,(at(day0,u,v,m)*(b+.05)+at(night0,u,v,m)*(1-f)*1.15)*(1-rim)+[130,195,255][m]*rim);o[k+3]=255*Math.min(1,(1-Math.sqrt(q))*R)}
+ g.putImageData(im,0,0);$('earth').setAttribute('href',c.toDataURL())}
+const now=()=>performance.timeOrigin+performance.now(),el=()=>s.acc+(s.run?now()-s.t0:0);
+const f=ms=>{const c=Math.floor(ms/10),h=Math.floor(c/36e4),m=Math.floor(c/6e3)%60,z=x=>String(x).padStart(2,'0');return(h?h+':'+z(m):m)+':'+z(Math.floor(c/100)%60)+'.'+z(c%100)};
+const save=()=>{try{localStorage.setItem('altchrono',JSON.stringify(s))}catch{}};
+function chrono(){$('go').textContent=s.run?'Stop':el()?'Resume':'Start';$('lap').disabled=!s.run;$('zero').disabled=!!s.run||!el();
+ $('laps').innerHTML=s.laps.map((l,i)=>`<li><span>Lap ${i+1}</span><span>${f(l-(s.laps[i-1]||0))}</span><span>${f(l)}</span></li>`).reverse().join('')}
+const go=()=>{if(s.run){s.acc=el();s.run=0}else{s.t0=now();s.run=1}chrono();save()},lap=()=>{if(s.run&&s.laps.length<200){s.laps.push(el());chrono();save()}},zero=()=>{if(!s.run){s.acc=0;s.laps=[];chrono();save()}};
+const sp=v=>v>1e7?n(v/3.6/C*100,1)+'% c':n(v)+' km/h';
+function gauge(k,q){const[a,b]=GA[k];$('a'+k).setAttribute('d',q>.002?arc(124,a,a+(b-a)*Math.min(q,1)):'')}
+function mix(a,b,t){return'rgb('+[0,1,2].map(i=>Math.round(a[i]+(b[i]-a[i])*t)).join()+')'}
+function ui(){const r=calc(),us=r.d*86400e6,kg=s.m*r.f,e=!s.body;
+ const pv=!r.p?'0':r.p<.1?'<0.1':n(r.p,r.p<10?1:0);
+ $('p1').textContent=pv+' hPa';
+ const boil=r.p>6.2?1/(1/373.15-8.31446*Math.log(r.p/1013.25)/40660)-273.15:0;
+ $('p2').textContent=!r.p?(s.body=='ship'||e?'Practically a vacuum outside.':'Practically a vacuum.'):s.body=='mars'?'Under 1% of sea level on Earth. Open water would soon freeze or boil away.':r.p>1013?'Normal pressure at sea level. Water boils at 100 °C.':n(r.p/10.1325,r.p<100?1:0)+'% of sea level'+(s.v>0?' outside. ':'. ')+(boil?'Water boils near '+n(boil)+' °C.':'Liquid water cannot last.');
+ $('v1').textContent=sp(s.v);
+ const a=r.T?Math.sqrt(1.4*287.053*r.T):0;$('v2').textContent=!s.v?'Standing still on the local ground or air.':s.body=='ship'?'A metre along your path measures 60 cm to those you pass.':a?'Mach '+n(s.v/3.6/a,2)+', against a local speed of sound of '+n(a*3.6)+' km/h.':'One lap of Earth in '+n(2*Math.PI*(RE+s.h)/(s.v/3.6)/60)+' minutes. No air, so no speed of sound.';
+ const kt=n(kg,1);$('g1').textContent=kt+' kg';
+ $('g2').textContent=s.body=='ship'?'Coasting with engines off, you float.':!e?'What a bathroom scale from Earth would read. Your mass stays '+n(s.m,1)+' kg.':r.f<.002?'You float, though gravity here is still '+n(GM/(RE+s.h)**2/(GM/RE**2)*100)+'% as strong. You and the floor fall together.':r.f>.99999?'What a scale reads at sea level.':'A scale reads '+n((1-r.f)*100,2)+'% less: gravity weakens with height'+(s.v?', and speed around the curved Earth lifts you':'')+'.';
+ const A=Math.abs(us);$('t1').textContent=s.body=='ship'?'14 h 24 min':A<1e-4?'In step':(us>0?'+':'−')+(A<1?n(A*1e3,A<.01?1:0)+' ns':n(A,A<10?1:0)+' µs');
+ $('t2').textContent=s.body=='ship'?'passes here while a full day passes on Earth.':A<1e-4?'This is the reference clock.':(us>0?'gained':'lost')+' each day against a clock at sea level, in '+(A<1?'billionths':'millionths')+' of a second.';
+ extra(r,pv,kt);if(WA[s.body])water(r);document.querySelectorAll('.wet').forEach(x=>x.style.display=WA[s.body]?'':'none');live();
+
+ document.documentElement.style.setProperty('--sky',s.body=='mars'?'#8a4a22':s.body=='wtit'?mix([38,24,8],[120,74,18],Math.exp(-s.dp/120)):WA[s.body]?mix([2,14,26],[10,104,140],s.body=='wsea'?Math.exp(-s.dp/160):.12*Math.exp(-s.dp/4e4)):mix([16,17,20],[23,102,166],Math.min(1,(r.p/1013)**.35)));
+ $('ao').textContent=e?(s.h<1e4?n(s.h)+' m':n(s.h/1e3,1)+' km'):s.body=='ship'?'deep space':WA[s.body]?'below the surface':'on the surface';{const w=WA[s.body]||WA.wsea;$('dpo').textContent=WA[s.body]?(s.dp<11000?n(s.dp)+' m':n(s.dp/1e3,2)+' km'):'not in water';$('dep').value=WA[s.body]?Math.sqrt(s.dp/w.max):0}$('so').textContent=sp(s.v);
+ $('alt').value=Math.cbrt(s.h/5e5);$('spd').value=Math.min(1,Math.cbrt(s.v/28000));
+ document.querySelectorAll('#pl button').forEach((b,i)=>b.setAttribute('aria-pressed',isP(PL[i])))}
+let dial={};const MQ={p:0,v:0,g:0};
+const DEG='°',hm=x=>{const m=Math.round(x/6e4);return m>=60?Math.floor(m/60)+' h '+m%60+' min':m+' min'};
+const hms=x=>{const t=Math.floor(Math.abs(x)/1e3),d=Math.floor(t/86400),z=q=>String(q).padStart(2,'0');return(d?d+' d ':'')+z(Math.floor(t/3600)%24)+':'+z(Math.floor(t/60)%60)+':'+z(t%60)};
+const inOrbit=()=>!s.body&&s.h>=15e4&&Math.abs(s.v/3.6-Math.sqrt(GM/(RE+s.h)))<150;
+function extra(r,pv,kt){const e=!s.body,orb=inOrbit(),iss=orb&&s.h>3e5&&s.h<5e5,jet=s.h==11000&&s.v==900&&e;
+ const g=s.body=='moon'?1.62:s.body=='mars'?3.73:s.body=='ship'?0:GM/(RE+s.h)**2;
+ $('where').textContent='Readings: '+((PL.find(isP)||[WA[s.body]?WA[s.body].n:'your settings'])[0]);
+ $('n1').textContent=s.body=='ship'?'≈ 0':n(g,2)+' m/s²';$('n2').textContent=s.body=='ship'?'Assumed far from any star or planet.':n(g/(GM/RE**2)*100,g>9.7?1:0)+'% of the pull at sea level.';
+ const fg=r.f*(e?1:1);$('u1').textContent=(fg<.002?'0':n(fg,2))+' g';$('u2').textContent=s.body=='ship'?'Engines off, nothing pushes on you.':fg<.002?'Free fall: you and the cabin drop together, so nothing presses on you.':'What your body feels '+(s.v?'in steady level flight.':'standing still.');
+ const o2=e?r.p*.2095:0;
+ if(iss){$('o1').textContent='21%';$('o2').textContent='Typical cabin: sea-level pressure. NASA’s limit for carbon dioxide is 3 mmHg, averaged over an hour.'}
+ else if(s.body=='mars'){$('o1').textContent='0.16%';$('o2').textContent='The air is 95% carbon dioxide. You would need a pressure suit.'}
+ else if(o2<.1){$('o1').textContent='None';$('o2').textContent='Cabin or spacesuit only.'}
+ else{$('o1').textContent=n(o2,o2<10?1:0)+' hPa';$('o2').textContent=(o2>212?'Normal oxygen pressure at sea level.':n(o2/2.123,0)+'% of the oxygen pressure at sea level'+(s.h>10000?', in the outside air. Survival needs a pressurised cabin or suit.':'.'))}
+ const K=r.T-273.15;
+ if(s.body=='moon'){$('c1').textContent='120 / −130 °C';$('c2').textContent='Typical day and night near the equator.'}
+ else if(s.body=='mars'){$('c1').textContent='−59 °C';$('c2').textContent='Average. At one landing site it ran from −89 to −31 °C in a day.'}
+ else if(s.body=='ship'){$('c1').textContent='No set value';$('c2').textContent='Depends on the nearest star and the hull.'}
+ else if(r.T){$('c1').textContent=n(K)+' °C';$('c2').textContent='Standard atmosphere, not today’s weather.'}
+ else if(iss){$('c1').textContent='121 / −157 °C';$('c2').textContent='Sunlit side and dark side of the station, without thermal control.'}
+ else{$('c1').textContent='No set value';$('c2').textContent='Almost no air, so it depends on sunlight and surface.'}
+ const X=iss?['0.2–0.5 mSv','A day, for a typical crew member. NASA’s career limit is 600 mSv.']:s.body=='moon'?['1.37 mSv','A day, measured on the surface by Chang’e 4 in 2019.']:s.body=='mars'?['0.21 mGy','A day, absorbed dose measured by Curiosity. A different unit from mSv.']:s.body=='ship'?['1.8 mSv','A day, the average inside Curiosity’s capsule between Earth and Mars, used here as a stand-in.']:!s.h&&e?['Very low','The Moon’s surface gets 200 to 1,000 times more.']:['No figure','No checked measurement for this height.'];
+ $('x1').textContent=X[0];$('x2').textContent=X[1];
+ dial={p:['Air '+pv+' hPa',r.p/1000],v:[sp(s.v),s.v>1?Math.log10(s.v)/Math.log10(C*3.6):0],g:['Weight '+kt+' kg',r.f],G:[s.body=='ship'?'Gravity ≈ 0':'Gravity '+n(g,2)+' m/s²',g/9.82]}}
+function water(r){const k=s.body,w=WA[k],z=s.dp,b=r.p/1000,sea=k=='wsea',B=b<10?n(b,1):n(b),buoy=w.rho>985;
+ $('dz1').textContent=z<11000?n(z)+' m':n(z/1e3,2)+' km';$('dz2').textContent=sea?(z>=10935?'The deepest point measured in Earth’s ocean.':n(z/10935*100,z<1100?1:0)+'% of the way to the deepest point. The average ocean floor is at 3,682 m.'):k=='weur'?'Below about 20 km of ice. The ocean may go down 60 to 150 km.':k=='wenc'?'Below about 35 km of ice. The ocean is thought to be about 10 km deep near the south pole.':'Kraken Mare, the largest sea on Titan: at least 100 m deep, perhaps 300 m or more.';
+ const br=sea?(z>=8000?['2,550 × 69 km','The Mariana Trench: very long, but narrow.']:['71% of Earth','Salt water covers most of the planet’s surface, as one connected ocean.']):k=='weur'?['Whole moon','A global ocean inside a world 3,122 km wide. It may hold twice the water of Earth’s ocean.']:k=='wenc'?['Whole moon','A global ocean inside a world only 504 km wide.']:['1,170 km','Across its widest part. It is liquid methane and ethane, not water.'];$('wb1').textContent=br[0];$('wb2').textContent=br[1];
+ $('p1').textContent=B+' bar';$('p2').textContent=n(b/1.01325,b<10?1:0)+' times sea-level air pressure: about '+n(b*1.0197,b<10?1:0)+' kg on every square centimetre.'+(sea?' Not a dive computer.':w.ice?' Estimated, mostly from the weight of the ice.':'');
+ $('n1').textContent=n(w.g,w.g<1?3:2)+' m/s²';$('n2').textContent=n(w.g/9.82*100,w.g<1?1:0)+'% of the pull at sea level on Earth'+(sea?'.':', taken at the surface.');
+ $('g1').textContent=buoy?'About 0 kg':n(s.m*r.f,1)+' kg';$('g2').textContent=buoy?'Water is nearly as dense as a body, so it carries you. Deeper down, squeezed lungs would make you sink. Your mass stays '+n(s.m,1)+' kg.':'What a scale would read as you sink: liquid methane is too light to float in.';
+ $('u1').textContent=buoy?'Buoyant':n(r.f,2)+' g';$('u2').textContent=buoy?'The water carries you, which is why astronauts train in pools. Gravity still acts inside your body.':'The pull you feel, after the lift of the liquid.';
+ $('v1').textContent=sea||w.ice?'0 km/h':'0 km/h';$('v2').textContent=sea?'At rest. Sound travels about 1.5 km each second here, over four times faster than in air.':'At rest.';
+ if(!sea){$('t1').textContent='No figure';$('t2').textContent='No checked clock rate for this place.'}else if(z)$('t2').textContent='lost each day against a clock at sea level, in billionths of a second. Deeper means slower time.';
+ $('o1').textContent='None';$('o2').textContent=sea?'None that you can breathe. Carry your own gas, and a submersible at this kind of depth is another matter below 100 m.':'Sealed vehicle only.';if(sea)$('o2').textContent='None that lungs can use. Divers carry their gas. Far down, only a submersible will do.';
+ const c=sea?(z<200?['Varies','Warm or cold by place and season.']:['About 4 °C','The average below 200 m.']):w.ice?['Near freezing','Assumed: liquid water touching ice.']:['−179 °C','Cold enough for methane to be liquid.'];$('c1').textContent=c[0];$('c2').textContent=c[1];
+ const x=sea?['Very low','Water is a good shield against radiation.']:w.ice?['Shielded','Kilometres of ice lie above you. No measured dose exists.']:['No figure','No checked measurement for this place.'];$('x1').textContent=x[0];$('x2').textContent=x[1];
+ dial={p:[B+' bar',Math.log10(Math.max(1,b))/Math.log10(2000)],v:['Depth '+$('dz1').textContent,z/w.max],g:[buoy?'Weight ≈ 0 kg':'Weight '+n(s.m*r.f,1)+' kg',buoy?0:r.f],G:['Gravity '+n(w.g,w.g<1?3:2)+' m/s²',w.g/9.82]}}
+// Approximate planet positions: JPL Keplerian elements, 1800 to 2050
+const EL={e:[1.00000261,5.62e-6,.01671123,-4.392e-5,-1.531e-5,-.01294668,100.46457166,35999.37244981,102.93768193,.32327364,0,0],m:[1.52371034,1.847e-5,.0933941,7.882e-5,1.84969142,-.00813131,-4.55343205,19140.30268499,-23.94362959,.44441088,49.55953891,-.29257343],j:[5.202887,-.00011607,.04838624,-.00013253,1.30439695,-.00183714,34.39644051,3034.74612775,14.72847983,.21252668,100.47390909,.20469106],s:[9.53667594,-.0012506,.05386179,-.00050991,2.48599187,.00193609,49.95424423,1222.49362201,92.59887831,-.41897216,113.66242448,-.28867794]};
+function helio(k,t){const T=(t/864e5-10957.5)/36525,[a,e,I,L,w,O]=[0,1,2,3,4,5].map(i=>EL[k][2*i]+EL[k][2*i+1]*T);let M=((L-w)%360)*rad,E=M;for(let i=0;i<12;i++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+ const x=a*(Math.cos(E)-e),y=a*Math.sqrt(1-e*e)*Math.sin(E),W=(w-O)*rad,N=O*rad,i=I*rad,c=Math.cos,q=Math.sin;
+ return[(c(W)*c(N)-q(W)*q(N)*c(i))*x+(-q(W)*c(N)-c(W)*q(N)*c(i))*y,(c(W)*q(N)+q(W)*c(N)*c(i))*x+(-q(W)*q(N)+c(W)*c(N)*c(i))*y,q(W)*q(i)*x+c(W)*q(i)*y]}
+const marsAU=(t,w='m')=>{const a=helio('e',t),b=helio(w,t);return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])};
+const CITY={Paris:[48.86,2.35],Seoul:[37.57,126.98],'Hong Kong':[22.32,114.17],London:[51.51,-.13],'New York':[40.71,-74.01],'Los Angeles':[34.05,-118.24],Tokyo:[35.68,139.69],Singapore:[1.35,103.82],Dubai:[25.2,55.27],Sydney:[-33.87,151.21],'São Paulo':[-23.55,-46.63],Nairobi:[-1.29,36.82]};
+// Sun height above the horizon at a place, degrees
+function sunAlt(t,la,lo){const[d,l]=sun(t);return Math.asin(Math.sin(la*rad)*Math.sin(d)+Math.cos(la*rad)*Math.cos(d)*Math.cos((lo-l)*rad))/rad+.833}
+// Lit or not, for a sample circular orbit tilted 51.6 degrees like the space station's
+function lit(t){const a=RE+s.h,w=Math.sqrt(GM/a**3),i=51.6*rad,T=t/1e3-1.7e9,O=-1.5*w*1.08263e-3*(6378137/a)**2*Math.cos(i)*T,u=w*T%(2*Math.PI),[d,l]=sun(t),ra=(l+280.46062+360.98564737*(t/864e5-10957.5))*rad;
+ const X=a*(Math.cos(O)*Math.cos(u)-Math.sin(O)*Math.sin(u)*Math.cos(i)),Y=a*(Math.sin(O)*Math.cos(u)+Math.cos(O)*Math.sin(u)*Math.cos(i)),Z=a*Math.sin(u)*Math.sin(i),q=X*Math.cos(d)*Math.cos(ra)+Y*Math.cos(d)*Math.sin(ra)+Z*Math.sin(d);return q>0?1:Math.sqrt(a*a-q*q)-RE}
+let ev=null,ek='';
+function nextSun(t){const o=inOrbit(),k=[o,s.h,s.city].join();if(ev&&k==ek&&t<ev.t)return ev;ek=k;const f=o?lit:x=>sunAlt(x,...CITY[s.city]),st=o?15e3:3e5,end=t+(o?7.2e6:864e5*2);let a=f(t)>0;
+ for(let x=t;x<end;x+=st)if(f(x+st)>0!=a){let p=x,q=x+st;while(q-p>200){const m=(p+q)/2;f(m)>0==a?p=m:q=m}return ev={t:q,up:!a}}return ev={t:end,none:1,up:a}}
+function live(){const t=Date.now(),T=s.launch-t,sg=T>0?'T−':'T+',ms=sg+' '+hms(T);
+ $('k1').textContent=ms;$('k2').textContent=(T>0?'Until ':'Since ')+new Date(s.launch).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+(s.own?'.':'. Example start: set your own above.');
+ let ds='',dq=0;$('rh').textContent=WA[s.body]?'Light':'Next sunrise or sunset';
+ if(!s.body){const o=inOrbit(),e=nextSun(t);if(e.none){$('r1').textContent='None soon';$('r2').textContent='The Sun stays '+(e.up?'up':'down')+' on this path.';ds='No sunset'}
+  else{const w=e.up?'Sunrise':'Sunset';$('r1').textContent=hms(e.t-t);ds=w+' '+hms(e.t-t);dq=1-(e.t-t)/(o?33e5:54e6);
+   $('r2').textContent=o?'to '+w.toLowerCase()+', on a sample orbit tilted like the station’s. Not its real position.':w+' in '+s.city+' at '+new Date(e.t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:zid()})+(zid()=='UTC'?' UTC':', '+zcity(zid())+' time')+', at ground level.'}}
+ else if(WA[s.body]){const k=s.body,z=s.dp,q=k=='wsea'?(z<200?['Sunlit','Sunlight rarely gets past 200 m.']:z<1000?['Twilight','Only a trace of sunlight reaches here.']:['Darkness','Sunlight does not reach below 1,000 m.']):WA[k].ice?['Darkness','The ice above lets no sunlight through.']:['Dim','Thick orange haze, far from the Sun.'];$('r1').textContent=q[0];$('r2').textContent=q[1];ds=q[0];dq=k=='wsea'?Math.exp(-z/90):0}
+ else if(s.body=='moon'){$('r1').textContent='29.5 days';$('r2').textContent='from one sunrise to the next.';ds='Day 29.5 d'}
+ else if(s.body=='mars'){$('r1').textContent='24 h 40 min';$('r2').textContent='from one sunrise to the next.';ds='Day 24 h 40'}
+ else{$('r1').textContent='None';$('r2').textContent='No planet to rise over.';ds='No sunrise'}
+ if(s.body=='mars'){const au=marsAU(t);$('l1').textContent=n(au*499.00478/60,1)+' min';$('l2').textContent='One way right now: Mars is '+n(au*149.5978707)+' million km away.'}
+ else if(s.body=='wsea'){const q=s.dp/1500;$('l1').textContent=q<.1?n(q*1e3)+' ms':n(q,1)+' s';$('l2').textContent='By sound, straight up to the surface. Radio barely passes through salt water.'}
+ else if(WA[s.body]){const j=s.body=='weur',au=marsAU(t,j?'j':'s');$('l1').textContent=n(au*499.00478/60,0)+' min';$('l2').textContent='One way right now from '+(j?'Jupiter':'Saturn')+', '+n(au*149.5978707)+' million km away. First the signal would have to get out of the '+(WA[s.body].ice?'ice.':'sea.')}
+ else if(s.body=='moon'){$('l1').textContent='1.28 s';$('l2').textContent='One way, at the Moon’s mean distance of 384,400 km.'}
+ else if(s.body=='ship'){$('l1').textContent='Growing';$('l2').textContent='Each hour of Earth time at this speed adds 48 minutes of delay.'}
+ else{const m=s.h/C*1e3;$('l1').textContent=!s.h?'0 ms':(m<.1?n(m,3):n(m,1))+' ms';$('l2').textContent=s.h?'Straight down to the ground, one way.':'You are on Earth.'}
+ const D=s.mode?[dial.G,[ms,(((t-s.launch)%864e5)+864e5)%864e5/864e5],[ds,Math.max(0,dq)]]:[dial.p,dial.v,dial.g];['p','v','g'].forEach((k,i)=>{$('d'+k).textContent=D[i][0];gauge(k,D[i][1]);MQ[k]=Math.max(0,Math.min(1,D[i][1]||0))});$('mr').textContent=D.map(q=>q[0]).join('  ·  ')}
+const loc=t=>{const d=new Date(t);return new Date(t-d.getTimezoneOffset()*6e4).toISOString().slice(0,19)};
+const mode=()=>document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==s.mode));
+const rot=(i,a)=>$(i).setAttribute('transform',`rotate(${(a%360).toFixed(2)})`);
+let day='',last=0,mn=-1,ls=-1;
+const home=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',zid=()=>s.tz||home;
+// Minutes ahead of UTC in the chosen zone, daylight saving included
+let ok='',ov=0,of=null,oz='';
+function off(t){const z=zid(),k=z+Math.floor(t/6e4);if(k!=ok){if(oz!=z){oz=z;of=new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'})}
+ const p={};for(const x of of.formatToParts(t))p[x.type]=+x.value;ov=Math.round((Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)-Math.floor(t/1e3)*1e3)/6e4);ok=k}return ov}
+const offs=m=>'UTC'+(m<0?'−':'+')+Math.floor(Math.abs(m)/60)+(m%60?':'+String(Math.abs(m%60)).padStart(2,'0'):'');
+const zcity=z=>z.split('/').pop().replace(/_/g,' '),zname=()=>zid()=='UTC'?'Space station time, UTC':'Earth time, '+zcity(zid());
+function frame(t){requestAnimationFrame(frame);if(t-last<(calm?200:30))return;last=t;const d0=new Date(),d=new Date(+d0+off(+d0)*6e4),sec=d.getUTCSeconds()+(calm?0:d.getUTCMilliseconds()/1e3),m=d.getUTCMinutes()+sec/60,e=el();
+ if(s.flip==1&&$('bR')){bframe(t,Math.min(.1,(t-bLast)/1e3));bLast=t;idcards(t)}
+ rot('hh',(d.getUTCHours()%12+m/60)*30);rot('mh',m*6);rot('cs',e/1e3*6);$('cs').style.display=e?'':'none';rot('ss',sec*6);$('now').textContent=d.toLocaleTimeString('en-GB',{timeZone:'UTC'});const iso=d0.toISOString();$('utc').textContent=(zid()=='UTC'?'':zcity(zid())+' is '+offs(off(+d0))+'. ')+'UTC now: '+iso.slice(0,10)+' '+iso.slice(11,19);if(d0.getSeconds()!=ls){ls=d0.getSeconds();live()}if(s.flip==2&&$('mE'))mframe(t,d,e);if(d.getUTCMinutes()!=mn){mn=d.getUTCMinutes();earth();mearth()}$('sw').textContent=f(e);
+ $('tach').textContent=e>500?'is '+n(s.dist/(e/1e3)*3.6,1)+' km/h on average':'to get your average speed';
+ if(d.toISOString().slice(0,10)!=day){day=d.toISOString().slice(0,10);const y=d.getUTCFullYear(),doy=Math.round((Date.UTC(y,d.getUTCMonth(),d.getUTCDate())-Date.UTC(y,0,0))/864e5),len=Math.round((Date.UTC(y,11,31)-Date.UTC(y,0,0))/864e5);
+  const th=new Date(Date.UTC(y,d.getUTCMonth(),d.getUTCDate()+4-(d.getUTCDay()||7))),wk=Math.ceil(((th-Date.UTC(th.getUTCFullYear(),0,1))/864e5+1)/7);
+  {const q=[d.toLocaleDateString('en-GB',{timeZone:'UTC',weekday:'short'}).toUpperCase(),d.getUTCDate(),MO[d.getUTCMonth()],y];$('ddd').textContent=q[1];$('ddy').textContent=y;$('dd').setAttribute('aria-label',q.join(' '))}
+  $('date').textContent=d.toLocaleDateString('en-GB',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'});$('doy').textContent=`Day ${doy} of ${len}, week ${wk}`;
+  MO.forEach((_,i)=>{const o=i==d.getUTCMonth(),g=$('m'+i);g.firstChild.setAttribute('fill',o?'#ff4a1c':'none');g.lastChild.setAttribute('fill',o?'#15181c':'#c3c9cd')})}}
+build();$('pl').innerHTML=PL.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('');
+$('pl').onclick=e=>{const p=PL[e.target.dataset.i];if(p){s.h=p[1];s.v=p[2];s.body=p[3]||'';s.dp=p[4]||0;ui();save()}};
+$('alt').oninput=e=>{if(s.body)s.v=0;s.body='';s.h=Math.round(5e5*e.target.value**3);ui();save()};
+$('spd').oninput=e=>{if(s.body)s.h=0;s.body='';s.v=Math.round(28000*e.target.value**3);ui();save()};
+$('dep').oninput=e=>{if(!WA[s.body]){s.body='wsea';s.h=s.v=0}s.dp=Math.round(WA[s.body].max*e.target.value**2);ui();save()};
+$('mass').oninput=e=>{const m=+e.target.value;if(m>0&&m<=400){s.m=m;ui();save()}};
+// ---------- Mechanical face: engraved parts from mech/, drawn in the plan's own units ----------
+const BZ=['Europe/London','Europe/Paris','Africa/Cairo','Asia/Riyadh','Asia/Dubai','Asia/Karachi','Asia/Dhaka','Asia/Bangkok','Asia/Hong_Kong','Asia/Seoul','Australia/Sydney','Pacific/Noumea','Pacific/Auckland','Pacific/Midway','Pacific/Honolulu','America/Anchorage','America/Los_Angeles','America/Denver','America/Chicago','America/New_York','America/Santiago','America/Sao_Paulo','Atlantic/South_Georgia','Atlantic/Azores'];
+const BN=z=>({'America/Sao_Paulo':'Rio'})[z]||zcity(z);
+// id, distance, angle, radius, turning direction
+const GR=[['barrel',352,0,142,1],['g1',372,-38,118,-1],['g3',262,18,44,-1],['g2',360,48,112,1],['g5',300,78,38,-1],['g4',395,90,84,1],['g6',365,128,106,-1],['g7',285,152,42,1],['g8',372,270,98,1],['g9',283,298,40,-1],['g10',290,245,36,-1]];
+const at=(d,a)=>[d*Math.sin(a*rad),-d*Math.cos(a*rad)];
+let bA=0,bT=0,cT=0,cA=0,cMode=0,cOut=0,cIdle=0,say0=0,landM=null,mLast=0;
+function mech(){if($('mE'))return;const im=(n,x,y,w,hh,id='')=>`<image ${id&&`id="${id}"`} href="mech/${n}.webp" x="${x}" y="${y}" width="${w}" height="${hh}"/>`,sq=(n,z,id)=>im(n,-z,-z,2*z,2*z,id),tap=(id,l,shape)=>shape.replace('<','<').replace('/>',` id="${id}" class="tap" role="button" tabindex="0" aria-label="${l}"/>`);
+ const [bx,by]=at(362,226),pus=[-1,1].map(q=>`<g transform="translate(${q*546} -596) rotate(${q*24})"><g id="mP${q<0?1:2}">${im('pusher',-80,-150,160,160)}</g></g>`).join('');
+ const plate=(r0,r1,a0,a1)=>{const p=(q,a)=>at(q,a).map(v=>v.toFixed(1)).join(' ');return`M${p(r1,a0)}A${r1} ${r1} 0 0 1 ${p(r1,a1)}L${p(r0,a1)}A${r0} ${r0} 0 0 0 ${p(r0,a0)}Z`};
+ $('mech').innerHTML=`<g transform="scale(.275)">${pus}<g id="mC"></g>${sq('base',880)}<g id="mB">${sq('bezel',690)}</g>${sq('movement',535)}
+ ${GR.map(([n,d,a,q])=>{const z=n=='barrel'?156:Math.trunc(q*1.08)+2,[x,y]=at(d,a);return`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g id="m_${n}">${sq(n,z)}</g></g>`}).join('')}
+ <g transform="translate(${bx} ${by})"><g id="mW">${sq('balance',150)}</g></g>${sq('top',570)}<image id="mE" x="-196" y="-196" width="392" height="392"/>
+ ${['p','v','g'].map(k=>`<path id="mq${k}" d="M0 -497L-11 -446L11 -446Z" fill="#d9431e"/>`).join('')}
+ ${[[-117,'w'],[-45,'d'],[25,'m'],[114,'y']].map(([x,k])=>`<text id="mt${k}" x="${x}" y="305" font-size="43" font-weight="600" fill="${k=='m'?'#c23a18':'#17181a'}"></text>`).join('')}
+ <path id="mS" d="M0 -546L-13 -566L13 -566Z" fill="#17181a"/>
+ <g id="mH">${im('hour',-60,-310,120,620)}</g><g id="mM">${im('minute',-60,-490,120,980)}</g><g id="mK"><path d="M0 110V-480" stroke="#d9431e" stroke-width="5"/><circle cy="84" r="13" fill="#fff" stroke="#d9431e" stroke-width="8"/></g><circle r="20" fill="#fff" stroke="#17181a" stroke-width="4"/><circle r="8" fill="#d9431e"/>
+ <path class="hit" id="hB" fill-rule="evenodd" d="M0 -690A690 690 0 1 1 -.1 -690ZM0 -548A548 548 0 1 0 .1 -548Z"/><rect class="hit" id="hC" x="700" y="-150" width="240" height="300"/>
+ ${tap('tE','Switch between your time and space station time','<circle r="194"/>')}${tap('tD','Turn the watch over','<rect x="-180" y="250" width="360" height="105"/>')}
+ ${[[-58,-17],[63,112],[248,297]].map(([a,b],i)=>tap('tG'+i,'Swap the gauge readings',`<path d="${plate(420,500,a,b)}"/>`)).join('')}
+ ${tap('tP1','Stopwatch: start or stop','<circle cx="-590" cy="-690" r="105"/>')}${tap('tP2','Stopwatch: lap or reset','<circle cx="590" cy="-690" r="105"/>')}
+ <g id="mY" style="pointer-events:none;opacity:0"><rect x="-330" y="-150" width="660" height="110" rx="55" fill="#17181a"/><text id="mYt" y="-93" font-size="54" font-weight="600" fill="#fff"></text></g></g>`;
+ const act=(id,fn)=>{$(id).onclick=fn;$(id).onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();fn()}}},press=q=>{$('mP'+q).setAttribute('transform','translate(0 12)');setTimeout(()=>$('mP'+q).removeAttribute('transform'),140)};
+ act('tE',()=>{setTz(zid()=='UTC'?'':'UTC');tell(zid()=='UTC'?'Space station, UTC':zcity(zid())+', '+offs(off(Date.now())))});act('tD',()=>{s.flip=1;face();save()});[0,1,2].forEach(i=>act('tG'+i,()=>{s.mode=s.mode?0:1;mode();live();save();tell(s.mode?'Gravity, sunrise, mission':'Pressure, speed, weight')}));
+ act('tP1',()=>{press(1);go()});act('tP2',()=>{press(2);s.run?lap():zero()});
+ // bezel: drag round, one click per city
+ const ang=e=>{const b=$('w').getBoundingClientRect();return Math.atan2(e.clientX-b.left-b.width/2,-(e.clientY-b.top-b.height/2))/rad};let a0=null,acc=0,n0=0;
+ const hb=$('hB');hb.onpointerdown=e=>{hb.setPointerCapture(e.pointerId);a0=ang(e);acc=0;n0=Math.round(-bT/15)};
+ hb.onpointermove=e=>{if(a0==null)return;const a=ang(e);acc+=((a-a0+540)%360)-180;a0=a;const n=n0-Math.round(acc/15);if(n!=Math.round(-bT/15)){bT=-n*15;pick(BZ[((n%24)+24)%24])}};hb.onpointerup=hb.onpointercancel=()=>{a0=null};
+ // crown: drag up or down to turn, tap to change what it sets
+ const hc=$('hC');let y0=null,mv=0,ac=0;hc.onpointerdown=e=>{hc.setPointerCapture(e.pointerId);y0=e.clientY;mv=ac=0};
+ hc.onpointermove=e=>{if(y0==null)return;const dy=e.clientY-y0;y0=e.clientY;mv+=Math.abs(dy);ac+=dy;cT+=dy*1.6;const st=cMode?4:24;while(Math.abs(ac)>=st){turn(ac<0?1:-1);ac-=Math.sign(ac)*st}};
+ hc.onpointerup=()=>{if(y0!=null&&mv<6){cMode=(cMode+1)%3;tell(['Crown sets the place','Crown sets altitude','Crown sets speed'][cMode]);cIdle=performance.now()}y0=null};hc.onpointercancel=()=>{y0=null};
+ tex('mech/land.png').then(d=>{landM=d;mearth()}).catch(()=>{});syncBezel(1);ui();mn=-1}
+function pick(z){s.tz=z==home?'':z;const c=zcity(z);if(CITY[c]){s.city=c;$('city').value=c}zone();live();save();tell(BN(z)+', '+offs(off(Date.now())))}
+function turn(q){cIdle=performance.now();if(!cMode){const i=PL.findIndex(isP),p=PL[((i<0?0:i+q)+PL.length)%PL.length];s.h=p[1];s.v=p[2];s.body=p[3]||'';s.dp=p[4]||0;tell(p[0])}
+ else if(cMode==1&&WA[s.body]){const M=WA[s.body].max;s.dp=Math.round(M*Math.min(1,Math.max(0,Math.sqrt(s.dp/M)+q*.01))**2)}
+ else if(cMode==1){if(s.body)s.v=0;s.body='';s.h=Math.round(5e5*Math.min(1,Math.max(0,Math.cbrt(s.h/5e5)+q*.01))**3);tell('Altitude '+$('ao').textContent)}
+ else{if(s.body)s.h=0;s.body='';s.v=Math.round(28000*Math.min(1,Math.max(0,Math.cbrt(s.v/28000)+q*.01))**3)}
+ ui();save();if(cMode)tell(cMode==1?(WA[s.body]?'Depth '+$('dpo').textContent:'Altitude '+$('ao').textContent):'Speed '+$('so').textContent)}
+function tell(x){if(!$('mYt'))return;$('mYt').textContent=x;say0=performance.now()}
+// Put the chosen zone's city at the marker, or else a city now on the same clock
+function syncBezel(now){const z=zid();let i=BZ.indexOf(z);if(i<0){const o=off(Date.now()),q=x=>{const p={};for(const y of new Intl.DateTimeFormat('en-US',{timeZone:x,hourCycle:'h23',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(0+Date.now()))p[y.type]=+y.value;return p},me=q(z);let best=1e9;BZ.forEach((c,n)=>{const p=q(c),d=Math.abs((((p.day-me.day)*1440+(p.hour-me.hour)*60+p.minute-me.minute+720+1440*40)%1440)-720)+(c=='Europe/London'?-.1:0);if(d<best){best=d;i=n}})}
+ const t=-i*15;bT=t+360*Math.round((bT-t)/360);if(now)bA=bT}
+// The Earth, engraved line by line: tone follows the real sunlight
+function mearth(){if(!landM||s.flip!=2||!$('mE'))return;const N=620,R=N/2*194/196,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),im=g.createImageData(N,N),o=im.data,ld=new Uint8Array(N*N),lo0=off(Date.now())/4*rad,la0=25*rad,[sd,sl]=sun(Date.now()),sx=Math.cos(sd)*Math.cos(sl*rad),sy=Math.cos(sd)*Math.sin(sl*rad),sz=Math.sin(sd),S=Math.sin(la0),K=Math.cos(la0),ink=(q,w)=>Math.min(1,Math.max(0,(w/2-Math.abs(((q%1)+1)%1-.5))*9+.5)),T=new Float32Array(N*N);
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=(i+.5-N/2)/R,y=-(j+.5-N/2)/R,q=x*x+y*y,k=j*N+i;if(q>=1)continue;const z=Math.sqrt(1-q),la=Math.asin(y*K+z*S),lo=lo0+Math.atan2(x,z*K-y*S),u=Math.floor((((lo/rad+180)%360+360)%360)/360*TW),v=Math.min(TH-1,Math.floor((90-la/rad)/180*TH)),L=Math.cos(la)*(Math.cos(lo)*sx+Math.sin(lo)*sy)+Math.sin(la)*sz,f=Math.min(1,Math.max(0,(L+.12)/.5)),l=landM[(v*TW+u)*4]>127;ld[k]=l?2:1;T[k]=l?ink((i+j)/11,.07+.62*(1-f)):ink(j/8.5,.2+.66*(1-f))}
+ for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const k=j*N+i;if(!ld[k])continue;if((ld[k+1]&&ld[k+1]!=ld[k])||(ld[k+N]&&ld[k+N]!=ld[k])||(ld[k-1]&&ld[k-1]!=ld[k]))T[k]=1;const q=Math.hypot(i-N/2,j-N/2);if(q>R-5)T[k]=1;const w=255-232*T[k];o[k*4]=o[k*4+1]=o[k*4+2]=w;o[k*4+3]=255}
+ g.putImageData(im,0,0);$('mE').setAttribute('href',c.toDataURL())}
+function mframe(t,d,e){const dt=Math.min(.1,(t-mLast)/1e3);mLast=t;const sec=d.getUTCSeconds()+(calm?0:d.getUTCMilliseconds()/1e3),m=d.getUTCMinutes()+sec/60,R=(i,a)=>$(i).setAttribute('transform',`rotate(${a.toFixed(2)})`);
+ R('mH',(d.getUTCHours()%12+m/60)*30);R('mM',m*6);R('mS',sec*6);R('mK',e/1e3*6);$('mK').style.display=e?'':'none';
+ if(!calm){GR.forEach(([n,,,q,w])=>R('m_'+n,w*t/1e3*1400/q%360));R('mW',135*Math.sin(t/1e3*Math.PI*3))}
+ bA=calm?bT:bA+(bT-bA)*Math.min(1,dt*14);R('mB',bA);
+ R('mqp',248+49*MQ.p);R('mqv',-58+41*MQ.v);R('mqg',112-49*MQ.g);
+ if(cMode&&t-cIdle>1e4){cMode=0;tell('Back to time')}
+ const out=cMode?36:0;cOut+=(out-cOut)*(calm?1:Math.min(1,dt*14));cA+=(cT-cA)*(calm?1:Math.min(1,dt*18));
+ const cs=`${cOut.toFixed(1)},${cA.toFixed(1)}`;if(cs!=mframe.c){mframe.c=cs;let x='';for(let i=0;i<30;i++){const a=((i*12+cA*.55)%360+360)%360;if(a<180){const y=-100*Math.cos(a*rad),w=Math.sin(a*rad);x+=`<path d="M24 ${y.toFixed(1)}H110" stroke="#17181a" stroke-width="${(2+5*(1-w)+2*w).toFixed(1)}"/>`}}
+  $('mC').innerHTML=`<path d="M700 -24H${760+cOut}V24H700Z" fill="#fff" stroke="#17181a" stroke-width="3"/><path d="M700 15H${760+cOut}" stroke="#17181a" stroke-width="6"/><g transform="translate(${735+cOut} 0)"><rect x="18" y="-104" width="112" height="208" rx="16" fill="#fff"/>${x}<rect x="18" y="-104" width="112" height="208" rx="16" fill="none" stroke="#17181a" stroke-width="5"/><path d="M114 -96V96" stroke="#17181a" stroke-width="2.500"/></g>`}
+ const p=d.toISOString().slice(0,10)+zid();if(p!=mframe.p){mframe.p=p;$('mtw').textContent=d.toLocaleDateString('en-GB',{timeZone:'UTC',weekday:'short'}).toUpperCase();$('mtd').textContent=d.getUTCDate();$('mtm').textContent=MO[d.getUTCMonth()];$('mty').textContent=d.getUTCFullYear()}
+ const a=t-say0;$('mY').style.opacity=say0&&a<1900?Math.min(1,(1900-a)/300):0}
+$('of').innerHTML=ID.flatMap(p=>p[1]).map(([k,l])=>`<label for="o_${k}">${l}<input id="o_${k}" maxlength="26" ${k=='tel'?'type="tel" inputmode="tel"':'type="text"'} autocomplete="off"></label>`).join('');
+const ofill=()=>ID.flatMap(p=>p[1]).forEach(([k])=>{$('o_'+k).value=own[k]||''}),osave=()=>{try{localStorage.setItem('spacewatch-owner',JSON.stringify(own));return 1}catch{return 0}};ofill();
+$('owner').onsubmit=e=>e.preventDefault();
+if(!own.num){own.num=newId();osave();ofill()}
+$('oid').onclick=()=>{own.num=newId();ofill();osave();rview();page(1);$('omsg').textContent='New ID number set. Your private record moves with it.'};
+$('rf').innerHTML=RF.map(([k,l,t,w])=>`<label for="r_${k}"${w?' class="w"':''}>${l}<input id="r_${k}" type="${t||'text'}" maxlength="${k=='ss4'?4:k=='note'||k=='addr'?160:60}" ${k=='ss4'?'inputmode="numeric" pattern="[0-9]{4}"':''} autocomplete="off"></label>`).join('');
+$('rec').oninput=()=>{rIdle=performance.now()};$('rk').onclick=()=>{lock();$('rm').textContent='Locked. Nothing was changed.'};
+$('rec').onsubmit=async e=>{e.preventDefault();const M=x=>{$('rm').textContent=x};if(!window.crypto?.subtle){M('This browser can’t encrypt, so the private record is switched off.');return}
+ if(rKey){const o={};RF.forEach(([k])=>{const v=$('r_'+k).value.trim();if(v)o[k]=v});const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},rKey,new TextEncoder().encode(JSON.stringify(o)));
+  try{localStorage.setItem('spacewatch-record',JSON.stringify({v:1,salt:B64(rSalt),iv:B64(iv),ct:B64(ct)}))}catch{M('This browser blocks saving, so the record was not stored.');return}lock();M('Saved, encrypted and locked.');return}
+ const p=$('rp').value,has=rGet();if(p.length<8){M('Use at least 8 characters.');return}$('ro').disabled=true;M('Checking…');
+ try{const salt=has?U64(has.salt):crypto.getRandomValues(new Uint8Array(16)),k=await rDerive(p,salt);let o={};if(has)o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:U64(has.iv)},k,U64(has.ct))));rKey=k;rSalt=salt;rIdle=performance.now();RF.forEach(([f])=>{$('r_'+f).value=o[f]||''});M(has?'Unlocked. It locks itself after two minutes without typing.':'Add your details, then save.');rview()}catch{M('That passcode doesn’t match.')}$('ro').disabled=false;$('rp').value=''};
+setInterval(()=>{if(rKey&&performance.now()-rIdle>12e4){lock();$('rm').textContent='Locked after two minutes. Unsaved changes were dropped.'}},5e3);document.addEventListener('visibilitychange',()=>{if(document.hidden&&rKey){lock();$('rm').textContent='Locked when you left the page. Unsaved changes were dropped.'}});rview();
+$('of').oninput=e=>{const k=e.target.id.slice(2);own[k]=e.target.value.trim();page(ID[1][1].some(x=>x[0]==k)?2:1);rview();$('omsg').textContent=osave()?'Saved in this browser.':'This browser blocks saving, so details last until you close the page.'};
+let cl=0;$('oclr').onclick=()=>{if(performance.now()-cl>5e3||!cl){cl=performance.now();$('omsg').textContent='This deletes the cards and the private record. Tap again to confirm.';return}cl=0;own={num:newId()};try{localStorage.removeItem('spacewatch-record');localStorage.setItem('spacewatch-owner',JSON.stringify(own))}catch{}ofill();lock();$('rm').textContent='';$('omsg').textContent='Everything cleared. You have a new ID number.'};
+{const t=()=>page((bpg+1)%3);$('bp').onclick=e=>{const n=e.target.dataset.p;if(n)page(+n)};page(0);$('ib').onclick=t;$('ib').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();t()}}}
+$('face').onclick=e=>{const v=e.target.dataset.f;if(v){s.flip=+v;face();save()}};
+$('mode').onclick=e=>{const m=e.target.dataset.m;if(m){s.mode=+m;mode();live();save()}};
+$('launch').onchange=e=>{const t=new Date(e.target.value).getTime();if(t){s.launch=t;s.own=1;live();save()}};
+$('lnow').onclick=()=>{s.launch=Math.floor(Date.now()/1e3)*1e3;s.own=1;$('launch').value=loc(s.launch);live();save()};
+$('city').innerHTML=Object.keys(CITY).map(c=>`<option>${c}</option>`).join('');$('city').onchange=e=>{s.city=e.target.value;live();save()};
+const zone=()=>{document.querySelectorAll('#zone button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u==s.tz));$('tz').value=zid();day='';mn=-1};
+const setTz=z=>{s.tz=z;syncBezel();const c=zcity(z||home);if(CITY[c]){s.city=c;$('city').value=c}zone();save()};
+$('zone').onclick=e=>{const u=e.target.dataset.u;if(u!=null)setTz(u)};
+{const pop=['Europe/Paris','Asia/Seoul','America/New_York','Europe/London','Asia/Hong_Kong','Asia/Tokyo','Asia/Singapore','Asia/Dubai','America/Los_Angeles','America/Sao_Paulo','Africa/Nairobi','Asia/Kolkata','Australia/Sydney'],all=[...new Set([...(Intl.supportedValuesOf?Intl.supportedValuesOf('timeZone'):pop),home,'UTC'])].sort(),o=(z,l)=>{const e=document.createElement('option');e.value=z;e.textContent=l;return e},g=(l,a,f)=>{const e=document.createElement('optgroup');e.label=l;a.forEach(z=>e.append(o(z,f(z))));return e};
+ $('tz').append(g('Major cities',pop,zcity),g('All time zones',all.filter(z=>!pop.includes(z)),z=>z.replace(/_/g,' ').replace(/\//g,', ')))}
+$('tz').onchange=e=>setTz(e.target.value==home?'':e.target.value);
+$('dist').onchange=e=>{s.dist=+e.target.value;save()};
+$('go').onclick=$('b1').onclick=go;$('lap').onclick=lap;$('zero').onclick=zero;$('b2').onclick=()=>s.run?lap():zero();
+const boot=d=>{let o=d&&typeof d.h=='number'?d:null;if(!o)try{o=JSON.parse(localStorage.getItem('altchrono'))}catch{}
+ if(o&&typeof o.h=='number'&&Array.isArray(o.laps))s={...s,...o,...(o.utc===1&&!('tz' in o)?{tz:'UTC'}:{}),...(o.z==2?{}:{z:2,h:420000,v:27576,body:''})};if(!CITY[s.city]){const z=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').split('/').pop().replace(/_/g,' ');s.city=CITY[z]?z:'Paris'}$('city').value=s.city;$('launch').value=loc(s.launch);mode();face();$('mass').value=s.m;$('dist').value=s.dist;try{off(Date.now())}catch{s.tz=''}chrono();zone();ui();requestAnimationFrame(frame);Promise.all([tex('earth-day.jpg'),tex('earth-night.jpg')]).then(a=>{[day0,night0]=a;earth()}).catch(()=>{$('dd').parentNode.dataset.globe='missing'})};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>s);hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>
